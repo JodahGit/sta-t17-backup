@@ -9,9 +9,9 @@ import java.io.FileInputStream;
 import java.util.*;
 
 public class FileReader {
-		//String filePath = "data/Default Configuration.xlsx";
-		public static ConfigurationData readConfig(String filePath) {
-			ConfigurationData data;
+		//Contributing Authors: Charlie Clayman
+		public ConfigurationData readConfig(String filePath) {
+			ConfigurationData data = null;
 			HashMap<String, ArrayList<String>> replacementsMap = new HashMap<String, ArrayList<String>>();
 			HashMap<String, String> areaMap = new HashMap<String, String>();
 			try {
@@ -32,7 +32,6 @@ public class FileReader {
 				while (row.hasNext()) {
 					curr = row.next();
 					Iterator<Cell> cells = curr.iterator();
-				    // Again, bad, it could definitely be improved, but these values will exist.
 					try {
 						courseNum = getCellValue(cells.next()).get();				
 						area = getCellValue(cells.next()).get();
@@ -56,7 +55,10 @@ public class FileReader {
 				System.out.println("IO error! See below:");
 				e.printStackTrace();
 			}
-		}
+			
+		return data;
+	}
+		
 	//we only want name values. either notify error or just assume other type is name (as below)
 	private static Optional<String> getCellValue(Cell cell) {
 		if (cell == null) {
@@ -78,5 +80,4 @@ public class FileReader {
                 return Optional.empty();
         }
     }
-
 }

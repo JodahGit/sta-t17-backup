@@ -6,6 +6,11 @@ public class ConfigurationData {
 	private HashMap<String, ArrayList<String>> replacements;
 	private HashMap<String, String> area;
 	
+	public ConfigurationData(HashMap<String, ArrayList<String>> replacementsIn, HashMap<String, String> areaIn) {
+		replacements = replacementsIn;
+		area = areaIn;
+	}
+	
 	public ArrayList<String> getReplacements(String courseNum) {
 		return replacements.get(courseNum);
 	}
