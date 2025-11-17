@@ -62,9 +62,10 @@ public class FileReader {
 		return data;
 	}
 		
-
+	//Authors: Charlie Clayman, Alex Benton
 	public ArrayList<ArrayList<Course>> readTranscripts(ArrayList<String> filePaths) {
-		ArrayList<Course> data = new ArrayList<Course>;
+		ArrayList<ArrayList<Course>> transcriptList = new ArrayList<>();
+		ArrayList<Course> transcript = new ArrayList<Course>();
 		boolean first = true;
 		String[] splitData;
 		String line;
@@ -87,14 +88,16 @@ public class FileReader {
 							course.setAdditionalTags(flags);
 						}
 						
-						data.add(course);
+						transcript.add(course);
 					}
 				}
 			} catch (FileNotFoundException e) {
                 e.printStackTrace();
             }
 			first = false;
-		}
+			transcriptList.add(transcript);
+		} 
+		return transcriptList;
 	}
 
 	//Authors: Alex Benton	
