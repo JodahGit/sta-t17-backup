@@ -11,6 +11,7 @@ import java.io.FileInputStream;
 import java.util.*;
 //Authors: Alex Benton, Charlie Clayman
 public class FileReader {
+	
 		//Contributing Authors: Charlie Clayman
 		public ConfigurationData readConfig(String filePath) {
 			ConfigurationData data = null;
@@ -87,7 +88,7 @@ public class FileReader {
 		return schema;
 	}
 		
-	//we only want name values. either notify error or just assume other type is name (as below)
+	//Contributing Authors: Charlie Clayman
 	private static Optional<String> getCellValue(Cell cell) {
 		if (cell == null) {
 			throw new IllegalArgumentException("Missing course number or area");
