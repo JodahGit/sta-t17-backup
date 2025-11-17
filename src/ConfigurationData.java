@@ -1,3 +1,6 @@
+import java.util.HashMap;
+import java.util.ArrayList;
+
 public class ConfigurationData {
 	private HashMap<String, ArrayList<String>> replacements;
 	private HashMap<String, String> area;
