@@ -50,6 +50,26 @@ public class Course {
 		return gradeLetter;
 	}
 	
+	//Author Judah Dairo- hashcode and equals
+	@Override
+	public int hashCode() {
+		return Objects.hash(additionalTags, campus, courseNum, creditHour, term);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Course other = (Course) obj;
+		return Objects.equals(additionalTags, other.additionalTags) && Objects.equals(campus, other.campus)
+				&& courseNum == other.courseNum
+				&& Double.doubleToLongBits(creditHour) == Double.doubleToLongBits(other.creditHour)
+				&& Objects.equals(term, other.term);
+		}
 	
 	
 
