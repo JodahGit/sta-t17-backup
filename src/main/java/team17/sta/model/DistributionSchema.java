@@ -1,0 +1,29 @@
+package team17.sta.model;
+
+import java.util.ArrayList;
+//Author: Alex Benton
+public class DistributionSchema {
+	private ArrayList<Bin> bins;
+	
+	public DistributionSchema() {
+	}
+	
+	public boolean addBin(Bin bin) {
+		if (!bins.contains(bin)) {
+			bins.add(bin);
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
+	public int findBin(String grade) {
+		for (int i = 0; i < bins.size(); ++i) {
+			if (bins.get(i).isInBin(grade)) {
+				return i;
+			}
+		}
+		return -1;
+	}
+	
+}
