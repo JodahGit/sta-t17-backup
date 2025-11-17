@@ -7,6 +7,8 @@ import team17.sta.model.ConfigurationData;
 import org.apache.poi.ss.usermodel.*;
 import java.io.FileInputStream;
 import java.util.*;
+import java.io.File;
+import java.io.FileNotFoundException;
 
 public class FileReader {
 		//Contributing Authors: Charlie Clayman
@@ -54,6 +56,40 @@ public class FileReader {
 			}
 			
 		return data;
+	}
+		
+	public ArrayList<ArrayList<Course>> readTranscript(ArrayList<String> filePaths) {
+		ArrayList<Course> data = new ArrayList<Course>;
+		boolean first = true;
+		String[] splitData;
+		String line;
+		Course course;
+		ArrayList<String> flags;
+		
+		for (int i = 0; i < filePaths.size(); i++) {
+			try (Scanner scanner = new Scanner(new File(filePaths.get(i)))) {
+				while (scanner.hasNextLine()) {
+					if (!first) {
+						line = scanner.nextLine();
+						splitData = line.split(",");
+						course = new Course(splitData[2], splitData[0], splitData[1], splitData[5], splitData[4]);
+						
+						if (splitData.length > 6) {
+							flags = new ArrayList<String>();
+							for (int j = 5; j < splitData.length; j++) {
+								flags.add(splitData[j]);
+							}
+							course.setAdditionalTags(flags);
+						}
+						
+						data.add(course);
+					}
+				}
+			} catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+			first = false;
+		}
 	}
 		
 	//Contributing Authors: Charlie Clayman
