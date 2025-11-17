@@ -1,3 +1,4 @@
+package team17.sta.model;
 import java.util.HashMap;
 import java.util.ArrayList;
 
