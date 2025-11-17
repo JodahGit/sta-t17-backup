@@ -9,13 +9,10 @@ import team17.sta.model.DistributionSchema;
 import org.apache.poi.ss.usermodel.*;
 import java.io.FileInputStream;
 import java.util.*;
-<<<<<<< HEAD
 import java.io.File;
 import java.io.FileNotFoundException;
 
-=======
 //Authors: Alex Benton, Charlie Clayman
->>>>>>> branch 'FIle_Reader' of git@github.com:myUNB-CSCourses/sta-t17.git
 public class FileReader {
 	
 		//Contributing Authors: Charlie Clayman
