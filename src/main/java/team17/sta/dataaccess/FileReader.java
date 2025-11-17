@@ -21,10 +21,8 @@ public class FileReader {
 				Sheet sheet = workbook.getSheetAt(0);
 				
 				Iterator<Row> row = sheet.iterator();
-				//skips headers (we don't need them since it's standardized below)
 				row.next();
 				
-				// Read it.
 				String courseNum;
 				String area;
 				ArrayList<String> replacements = new ArrayList<String>();
@@ -36,7 +34,6 @@ public class FileReader {
 						courseNum = getCellValue(cells.next()).get();				
 						area = getCellValue(cells.next()).get();
 						while(cells.hasNext()) {
-							//hasNext automatically accounts for null values
 							replacements.add(cells.next().getStringCellValue());
 						}
 						
