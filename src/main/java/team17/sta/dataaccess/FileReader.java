@@ -63,7 +63,7 @@ public class FileReader {
 	}
 		
 
-	public ArrayList<ArrayList<Course>> readTranscript(ArrayList<String> filePaths) {
+	public ArrayList<ArrayList<Course>> readTranscripts(ArrayList<String> filePaths) {
 		ArrayList<Course> data = new ArrayList<Course>;
 		boolean first = true;
 		String[] splitData;
@@ -95,6 +95,7 @@ public class FileReader {
             }
 			first = false;
 		}
+	}
 
 	//Authors: Alex Benton	
 	public DistributionSchema readSchema(String filePath) throws IOException {
