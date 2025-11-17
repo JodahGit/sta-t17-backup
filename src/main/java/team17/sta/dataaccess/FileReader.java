@@ -78,7 +78,7 @@ public class FileReader {
 				}
 				schema.addBin(bin);
 			}
-		} catch	(java.lang.IllegalArgumentException e) {
+		} catch	(IllegalArgumentException e) {
 			System.out.println("Missing schema sheet: " + e.getMessage());
 		} catch (IOException e) {
 			System.out.println("Error parsing schema: " + e.getMessage());
