@@ -1,7 +1,7 @@
 package team17.sta.model;
 
 import java.util.ArrayList;
-//Author: Alex Benton
+//Authors: Alex Benton
 public class DistributionSchema {
 	private ArrayList<Bin> bins;
 	

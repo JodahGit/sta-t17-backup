@@ -4,8 +4,10 @@ import java.util.ArrayList;
 //Authors: Alex Benton
 public class Bin {
 	private ArrayList<String> values;
+	private String title;
 	
-	public Bin() {
+	public Bin(String title) {
+		this.title = title;
 	}
 	
 	public boolean addValue(String grade) {

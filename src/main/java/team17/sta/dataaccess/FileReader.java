@@ -2,12 +2,14 @@ package team17.sta.dataaccess;
 import java.io.IOException;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import team17.sta.model.Bin;
 import team17.sta.model.ConfigurationData;
+import team17.sta.model.DistributionSchema;
 
 import org.apache.poi.ss.usermodel.*;
 import java.io.FileInputStream;
 import java.util.*;
-
+//Authors: Alex Benton, Charlie Clayman
 public class FileReader {
 		//Contributing Authors: Charlie Clayman
 		public ConfigurationData readConfig(String filePath) {
@@ -54,6 +56,28 @@ public class FileReader {
 			}
 			
 		return data;
+	}
+		
+	//Authors: Alex Benton	
+	public DistributionSchema readSchema(String filePath) {
+		DistributionSchema schema = new DistributionSchema();
+		try {
+			FileInputStream f = new FileInputStream(filePath);
+			Workbook workbook = new XSSFWorkbook(f);
+			Sheet sheet = workbook.getSheetAt(1);
+			Iterator<Row> row = sheet.iterator();
+			Row curr;
+			while (row.hasNext()) {
+				curr = row.next();
+				Iterator<Cell> cells = curr.iterator();
+				Bin bin = new Bin(cells.next().getStringCellValue());
+			}
+		} catch	(java.lang.IllegalArgumentException e) {
+			System.out.println("Missing schema sheet: " + e.getMessage());
+		} catch (IOException e) {
+			System.out.println("Error parsing schema: " + e.getMessage());
+		}
+		return schema;
 	}
 		
 	//we only want name values. either notify error or just assume other type is name (as below)
