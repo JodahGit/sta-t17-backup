@@ -59,7 +59,7 @@ public class FileReader {
 		return data;
 	}
 		
-	//we only want name values. either notify error or just assume other type is name (as below)
+	//Contributing Authors: Charlie Clayman
 	private static Optional<String> getCellValue(Cell cell) {
 		if (cell == null) {
 			throw new IllegalArgumentException("Missing course number or area");
