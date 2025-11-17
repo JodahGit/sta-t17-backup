@@ -2,15 +2,22 @@ package team17.sta.dataaccess;
 import java.io.IOException;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import team17.sta.model.Bin;
 import team17.sta.model.ConfigurationData;
+import team17.sta.model.DistributionSchema;
 
 import org.apache.poi.ss.usermodel.*;
 import java.io.FileInputStream;
 import java.util.*;
+<<<<<<< HEAD
 import java.io.File;
 import java.io.FileNotFoundException;
 
+=======
+//Authors: Alex Benton, Charlie Clayman
+>>>>>>> branch 'FIle_Reader' of git@github.com:myUNB-CSCourses/sta-t17.git
 public class FileReader {
+	
 		//Contributing Authors: Charlie Clayman
 		public ConfigurationData readConfig(String filePath) {
 			ConfigurationData data = null;
@@ -58,6 +65,7 @@ public class FileReader {
 		return data;
 	}
 		
+
 	public ArrayList<ArrayList<Course>> readTranscript(ArrayList<String> filePaths) {
 		ArrayList<Course> data = new ArrayList<Course>;
 		boolean first = true;
@@ -90,6 +98,34 @@ public class FileReader {
             }
 			first = false;
 		}
+
+	//Authors: Alex Benton	
+	public DistributionSchema readSchema(String filePath) throws IOException {
+		DistributionSchema schema = new DistributionSchema();
+		Workbook workbook = null;
+		try {
+			FileInputStream f = new FileInputStream(filePath);
+			workbook = new XSSFWorkbook(f);
+			Sheet sheet = workbook.getSheetAt(1);
+			Iterator<Row> row = sheet.iterator();
+			Row curr;
+			while (row.hasNext()) {
+				curr = row.next();
+				Iterator<Cell> cells = curr.iterator();
+				Bin bin = new Bin(cells.next().getStringCellValue());
+				while(cells.hasNext()) {
+					bin.addValue(cells.next().getStringCellValue());
+				}
+				schema.addBin(bin);
+			}
+		} catch	(IllegalArgumentException e) {
+			System.out.println("Missing schema sheet: " + e.getMessage());
+		} catch (IOException e) {
+			System.out.println("Error parsing schema: " + e.getMessage());
+		} finally {
+			workbook.close();
+		}
+		return schema;
 	}
 		
 	//Contributing Authors: Charlie Clayman
