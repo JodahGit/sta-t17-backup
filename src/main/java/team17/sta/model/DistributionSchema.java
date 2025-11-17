@@ -26,4 +26,7 @@ public class DistributionSchema {
 		return -1;
 	}
 	
+	public int getNumBins() {
+		return bins.size();
+	}
 }
