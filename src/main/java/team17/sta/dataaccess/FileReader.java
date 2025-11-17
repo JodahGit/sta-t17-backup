@@ -59,11 +59,12 @@ public class FileReader {
 	}
 		
 	//Authors: Alex Benton	
-	public DistributionSchema readSchema(String filePath) {
+	public DistributionSchema readSchema(String filePath) throws IOException {
 		DistributionSchema schema = new DistributionSchema();
+		Workbook workbook = null;
 		try {
 			FileInputStream f = new FileInputStream(filePath);
-			Workbook workbook = new XSSFWorkbook(f);
+			workbook = new XSSFWorkbook(f);
 			Sheet sheet = workbook.getSheetAt(1);
 			Iterator<Row> row = sheet.iterator();
 			Row curr;
@@ -71,11 +72,17 @@ public class FileReader {
 				curr = row.next();
 				Iterator<Cell> cells = curr.iterator();
 				Bin bin = new Bin(cells.next().getStringCellValue());
+				while(cells.hasNext()) {
+					bin.addValue(cells.next().getStringCellValue());
+				}
+				schema.addBin(bin);
 			}
 		} catch	(java.lang.IllegalArgumentException e) {
 			System.out.println("Missing schema sheet: " + e.getMessage());
 		} catch (IOException e) {
 			System.out.println("Error parsing schema: " + e.getMessage());
+		} finally {
+			workbook.close();
 		}
 		return schema;
 	}
