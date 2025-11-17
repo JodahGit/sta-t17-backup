@@ -1,10 +1,14 @@
+package team17.sta.dataaccess;
 import java.io.IOException;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;	
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import team17.sta.model.ConfigurationData;
+
 import org.apache.poi.ss.usermodel.*;
 import java.io.FileInputStream;
 import java.util.*;
 
-public class FIleReader {
+public class FileReader {
 		//String filePath = "data/Default Configuration.xlsx";
 		public static ConfigurationData readConfig(String filePath) {
 			ConfigurationData data;
