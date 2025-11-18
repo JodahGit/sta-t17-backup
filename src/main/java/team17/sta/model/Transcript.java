@@ -8,15 +8,7 @@ public class Transcript {
 		courses = coursesIn;
 	}
 	
-	public Transcript() {
-		courses = new ArrayList<Course>();
-	}
-	
 	public Course getCourses() {
 		return courses;
-	}
-	
-	public void add(Course course) {
-		courses.add(course);
 	}
 }
