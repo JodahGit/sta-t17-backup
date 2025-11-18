@@ -12,8 +12,8 @@ public class Transcript {
 		courses = new ArrayList<Course>();
 	}
 	
-	public Course getCourseAt(int index) {
-		return courses.get(index);
+	public Course getCourses() {
+		return courses;
 	}
 	
 	public void add(Course course) {
