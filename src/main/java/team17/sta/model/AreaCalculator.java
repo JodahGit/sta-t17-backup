@@ -18,6 +18,7 @@ public class AreaCalculator {
 			
 			currentCourse = transcriptList.get(i).getCourses().get(0).getCourseNum();
 			courseLetters = currentCourse.replaceAll("[^0-9]", "");
+			areaDistributions.put(courseLetters + "*", new int[5]);
 			
 			for(int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
 				DistributionSchema ds = ss.getSchema();
@@ -34,6 +35,8 @@ public class AreaCalculator {
 				}
 				
 				if (transcriptList.get(i).getCourses().get(j).getCourseNum().replaceAll("[^0-9]", "").equals(courseLetters)) {
+					
+				} else {
 					
 				}
 			
