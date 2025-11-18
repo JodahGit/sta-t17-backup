@@ -63,9 +63,9 @@ public class FileReader {
 	}
 		
 	//Authors: Charlie Clayman, Alex Benton
-	public ArrayList<ArrayList<Course>> readTranscripts(ArrayList<String> filePaths) {
-		ArrayList<ArrayList<Course>> transcriptList = new ArrayList<>();
-		ArrayList<Course> transcript = new ArrayList<Course>();
+	public ArrayList<Transcript> readTranscripts(ArrayList<String> filePaths) {
+		ArrayList<Transcript> transcriptList = new ArrayList<Transcript>();
+		Transcript transcript;
 		boolean first = true;
 		String[] splitData;
 		String line;
@@ -73,6 +73,7 @@ public class FileReader {
 		ArrayList<String> flags;
 		
 		for (int i = 0; i < filePaths.size(); i++) {
+			transcript = new Transcript();
 			try (Scanner scanner = new Scanner(new File(filePaths.get(i)))) {
 				while (scanner.hasNextLine()) {
 					if (!first) {
@@ -96,6 +97,7 @@ public class FileReader {
             }
 			first = false;
 			transcriptList.add(transcript);
+			
 		} 
 		return transcriptList;
 	}
