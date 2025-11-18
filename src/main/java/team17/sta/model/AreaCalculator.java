@@ -7,13 +7,13 @@ import java.util.HashMap;
 public class AreaCalculator {
 	
 	//Authors: Judah Dairo Charlie Clayman
-	public static HashMap<String, int[]> calculateAreaDistribution(ArrayList<String> filepaths, TranscriptReader tr) {
+	public static HashMap<String, int[]> calculateAreaDistribution(ArrayList<String> filepaths, TranscriptReader tr, SchemaReader sr) {
 		
 		ArrayList<Transcipt> transcriptList = tr.readTranscripts(filepaths);
 		HashMap<String, int[]> distributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
 			for(int j = 0; j < transcriptList.get(i).getCourses().size; j++) {
-				DistributionSchema ds = readSchema();
+				DistributionSchema ds = sr.readSchema();
 				
 				if(!distributions.containsKey(transcriptList.get(i).getCourses().get(j).getCourseNum )) {
 					distributions.put(transcriptList.get(i).getCourses().get(j).getCourseNum, new int[ds.getNumBins() + 1]);
