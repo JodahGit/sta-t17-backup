@@ -11,7 +11,14 @@ public class AreaCalculator {
 		
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> distributions = new HashMap<>();
+		HashMap<String, int[]> areaDistributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
+			String courseLetters;
+			String currentCourse;
+			
+			currentCourse = transcriptList.get(i).getCourses().get(0).getCourseNum();
+			courseLetters = currentCourse.replaceAll("[^0-9]", "");
+			
 			for(int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
 				DistributionSchema ds = ss.getSchema();
 				
@@ -19,12 +26,17 @@ public class AreaCalculator {
 					distributions.put(transcriptList.get(i).getCourses().get(j).getCourseNum(), new int[ds.getNumBins() + 1]);
 				}
 				
-				int bin = ds.findBin(transcriptList.get(i).getCourses().get(j).getGradeLetter()); 
+				int bin = ds.findBin(transcriptList.get(i).getCourses().get(j).getGradeLetter());
 				if (bin != -1) {
 					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[bin] += 1;
 				} else {
 					System.out.printf("Error");
 				}
+				
+				if (transcriptList.get(i).getCourses().get(j).getCourseNum().replaceAll("[^0-9]", "").equals(courseLetters)) {
+					
+				}
+			
 				for (int k = 1; k < ds.getNumBins(); k++) {
 					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[ds.getNumBins()] += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[k];
 				}
