@@ -1,6 +1,5 @@
 package team17.sta.model;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 
