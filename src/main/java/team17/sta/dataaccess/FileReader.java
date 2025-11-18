@@ -61,17 +61,11 @@ public class FileReader {
 			
 		return data;
 	}
-<<<<<<< HEAD
-	
-	public ArrayList<ArrayList<Course>> readTranscript(ArrayList<String> filePaths) {
-		ArrayList<Course> data = new ArrayList<Course>;
-=======
 		
 	//Authors: Charlie Clayman, Alex Benton
 	public ArrayList<ArrayList<Course>> readTranscripts(ArrayList<String> filePaths) {
 		ArrayList<ArrayList<Course>> transcriptList = new ArrayList<>();
 		ArrayList<Course> transcript = new ArrayList<Course>();
->>>>>>> branch 'FIle_Reader' of git@github.com:myUNB-CSCourses/sta-t17.git
 		boolean first = true;
 		String[] splitData;
 		String line;
