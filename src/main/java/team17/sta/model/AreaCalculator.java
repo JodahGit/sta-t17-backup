@@ -16,7 +16,7 @@ public class AreaCalculator {
 				DistributionSchema ds = readSchema();
 				
 				if(!distributions.containsKey(transcriptList.get(i).getCourses().get(j).getCourseNum )) {
-					distributions.put(transcriptList.get(i).getCourses().get(j).getCourseNum, new int[ds.getNumBins()]);
+					distributions.put(transcriptList.get(i).getCourses().get(j).getCourseNum, new int[ds.getNumBins() + 1]);
 				}
 				
 				int bin = findBin(transcriptList.get(i).getCourses().get(j).getGradeLetter());
@@ -24,6 +24,10 @@ public class AreaCalculator {
 					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[bin] += 1;
 				} else {
 					System.out.printf("Error");
+				}
+				
+				for (int k = 1; k <= 3; k++) {
+					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[4] += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[k];
 				}
 			}
 		}
