@@ -15,19 +15,10 @@ public class CalculateRawDistribution {
 			for(int j = 0; j < transcriptList.get(i).getCourseList().size; j++) {
 				DistributionSchema ds = FileReader.readSchema();
 				
-				if(!distributions.containsKey(  transcriptList.get(i).getCourseList().get(j).getCourseNum )) {
-					distributions.put(transcriptList.get(i).getCourseList().get(j).getCourseNum, new int[ds.getNumBins()]);
-				}
-				
-				int bin = findBin(transcriptList.get(i).getCourseList().get(j).getGradeLetter());
-				if (bin != -1) {
-					distributions.get(transcriptList.get(i).getCourseList().get(j).getCourseNum())[bin] += 1;
-				} else {
-					System.out.printf("Error");
-				}
+
 			}
 		}
-		
+		//Return
 		return distributions;
 	}
 }
