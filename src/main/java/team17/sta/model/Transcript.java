@@ -11,7 +11,7 @@ public class Transcript {
 	}
 	
 	//Contributing Authors: Charlie Clayman
-	public Course getCourses() {
+	public ArrayList<Course> getCourses() {
 		return courses;
 	}
 }
