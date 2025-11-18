@@ -35,7 +35,7 @@ public class AreaCalculator {
 				}
 				
 				if (transcriptList.get(i).getCourses().get(j).getCourseNum().replaceAll("[^0-9]", "").equals(courseLetters)) {
-					
+					areaDistributions.get(courseLetters + "*") += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum());
 				} else {
 					
 				}
