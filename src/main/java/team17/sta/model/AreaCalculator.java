@@ -9,7 +9,7 @@ public class AreaCalculator {
 	//Authors: Judah Dairo Charlie Clayman
 	public static HashMap<String, int[]> calculateAreaDistribution(ArrayList<String> filepaths, TranscriptReader tr) {
 		
-		Arraylist<Transcipt> transcriptList = tr.readTranscripts(filepaths);
+		ArrayList<Transcipt> transcriptList = tr.readTranscripts(filepaths);
 		HashMap<String, int[]> distributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
 			for(int j = 0; j < transcriptList.get(i).getCourses().size; j++) {
