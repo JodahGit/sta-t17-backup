@@ -13,7 +13,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 //Authors: Alex Benton, Charlie Clayman
-public class FileReader {
+public class TranscriptReader {
 	
 		//Contributing Authors: Charlie Clayman
 		public ConfigurationData readConfig(String filePath) {
