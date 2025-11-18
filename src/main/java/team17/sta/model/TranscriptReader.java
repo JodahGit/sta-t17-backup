@@ -5,5 +5,5 @@ import java.util.ArrayList;
 
 //Authors: Alex Benton
 public interface TranscriptReader {
-	public ArrayList<Transcript> readTranscripts(File filePath);
+	public ArrayList<Transcript> readTranscripts(File[] filePath);
 }

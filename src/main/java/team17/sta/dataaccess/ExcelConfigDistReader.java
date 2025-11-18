@@ -1,0 +1,120 @@
+package team17.sta.dataaccess;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Optional;
+
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.DateUtil;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import team17.sta.model.Bin;
+import team17.sta.model.ConfigurationData;
+import team17.sta.model.ConfigurationReader;
+import team17.sta.model.DistributionSchema;
+import team17.sta.model.SchemaReader;
+
+//Authors: Alex Benton, Charlie Clayman
+public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
+
+	//Contributing Authors: Charlie Clayman
+	public ConfigurationData readConfig(File filePath) {
+		ConfigurationData data = null;
+		HashMap<String, ArrayList<String>> replacementsMap = new HashMap<String, ArrayList<String>>();
+		HashMap<String, String> areaMap = new HashMap<String, String>();
+		try {
+			FileInputStream f = new FileInputStream(filePath);
+			Workbook workbook = new XSSFWorkbook(f);
+			
+			Sheet sheet = workbook.getSheetAt(0);
+			
+			Iterator<Row> row = sheet.iterator();
+			row.next();
+			
+			String courseNum;
+			String area;
+			ArrayList<String> replacements = new ArrayList<String>();
+			Row curr;
+			while (row.hasNext()) {
+				curr = row.next();
+				Iterator<Cell> cells = curr.iterator();
+				try {
+					courseNum = getCellValue(cells.next()).get();				
+					area = getCellValue(cells.next()).get();
+					while(cells.hasNext()) {
+						replacements.add(cells.next().getStringCellValue());
+					}
+					
+					replacementsMap.put(courseNum, replacements);
+					areaMap.put(courseNum, area);
+					replacements.clear();
+					
+					data = new ConfigurationData(replacementsMap, areaMap);
+				} catch (IllegalArgumentException e) {
+					System.out.println("Error parsing configuration at this line: "+ e.getMessage());
+				}
+			}
+			
+			workbook.close();
+		} catch (IOException e) {
+			System.out.println("IO error! See below:");
+			e.printStackTrace();
+		}
+				
+		return data;
+	}
+	
+	//Authors: Alex Benton	
+	public DistributionSchema readSchema(File filePath) {
+		DistributionSchema schema = new DistributionSchema();
+		try (FileInputStream f = new FileInputStream(filePath);
+			Workbook workbook = new XSSFWorkbook(f);) {
+			Sheet sheet = workbook.getSheetAt(1);
+			Iterator<Row> row = sheet.iterator();
+			Row curr;
+			while (row.hasNext()) {
+				curr = row.next();
+				Iterator<Cell> cells = curr.iterator();
+				Bin bin = new Bin(cells.next().getStringCellValue());
+				while(cells.hasNext()) {
+					bin.addValue(cells.next().getStringCellValue());
+				}
+				schema.addBin(bin);
+			}
+		} catch	(IllegalArgumentException e) {
+			System.out.println("Missing schema sheet: " + e.getMessage());
+		} catch (IOException e) {
+			System.out.println("Error parsing schema: " + e.getMessage());
+		}
+		return schema;
+	}
+	
+	//Contributing Authors: Charlie Clayman
+	private static Optional<String> getCellValue(Cell cell) {
+		if (cell == null) {
+			throw new IllegalArgumentException("Missing course number or area");
+		}
+        switch (cell.getCellType()) {
+            case STRING:
+                return Optional.of(cell.getStringCellValue());
+            case NUMERIC:
+                if (DateUtil.isCellDateFormatted(cell))
+                    return Optional.of(cell.getStringCellValue());
+                else
+                    return Optional.of(cell.getStringCellValue());
+            case BOOLEAN:
+                return Optional.of(cell.getStringCellValue());
+            case FORMULA:
+                return Optional.of(cell.getStringCellValue()); // not raw formula
+            default:
+                return Optional.empty();
+        }
+	}
+}
