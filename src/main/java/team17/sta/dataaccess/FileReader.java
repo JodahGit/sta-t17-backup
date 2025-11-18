@@ -9,13 +9,10 @@ import team17.sta.model.DistributionSchema;
 import org.apache.poi.ss.usermodel.*;
 import java.io.FileInputStream;
 import java.util.*;
-<<<<<<< HEAD
 import java.io.File;
 import java.io.FileNotFoundException;
 
-=======
 //Authors: Alex Benton, Charlie Clayman
->>>>>>> branch 'FIle_Reader' of git@github.com:myUNB-CSCourses/sta-t17.git
 public class FileReader {
 	
 		//Contributing Authors: Charlie Clayman
@@ -64,9 +61,17 @@ public class FileReader {
 			
 		return data;
 	}
+<<<<<<< HEAD
 	
 	public ArrayList<ArrayList<Course>> readTranscript(ArrayList<String> filePaths) {
 		ArrayList<Course> data = new ArrayList<Course>;
+=======
+		
+	//Authors: Charlie Clayman, Alex Benton
+	public ArrayList<ArrayList<Course>> readTranscripts(ArrayList<String> filePaths) {
+		ArrayList<ArrayList<Course>> transcriptList = new ArrayList<>();
+		ArrayList<Course> transcript = new ArrayList<Course>();
+>>>>>>> branch 'FIle_Reader' of git@github.com:myUNB-CSCourses/sta-t17.git
 		boolean first = true;
 		String[] splitData;
 		String line;
@@ -89,14 +94,17 @@ public class FileReader {
 							course.setAdditionalTags(flags);
 						}
 						
-						data.add(course);
+						transcript.add(course);
 					}
 				}
 			} catch (FileNotFoundException e) {
                 e.printStackTrace();
             }
 			first = false;
-		}
+			transcriptList.add(transcript);
+		} 
+		return transcriptList;
+	}
 
 	//Authors: Alex Benton	
 	public DistributionSchema readSchema(String filePath) throws IOException {

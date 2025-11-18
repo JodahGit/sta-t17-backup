@@ -26,5 +26,8 @@ public class Bin {
 			return false;
 		}
 	}
-
+	
+	public String getBinTitle() {
+		return title;
+	}
 }
