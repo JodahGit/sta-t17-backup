@@ -4,15 +4,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import team17.sta.model.AllTranscripts;
 
 public class ViewModel {
-	private final AllTranscripts transcripts;
 	private final StringProperty filePath;
 	private final ObservableList<String> files;
 	
-	public ViewModel(AllTranscripts transcripts) {
-		this.transcripts = transcripts;
+	public ViewModel() {
 		this.filePath = new SimpleStringProperty("");
 		this.files = FXCollections.observableArrayList();
 	}
