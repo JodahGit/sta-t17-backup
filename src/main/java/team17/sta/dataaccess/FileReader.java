@@ -27,9 +27,11 @@ public class FileReader {
 			ConfigurationData data = null;
 			HashMap<String, ArrayList<String>> replacementsMap = new HashMap<String, ArrayList<String>>();
 			HashMap<String, String> areaMap = new HashMap<String, String>();
+			FileInputStream f = null;
+			Workbook workbook = null;
 			try {
-				FileInputStream f = new FileInputStream(filePath);
-				Workbook workbook = new XSSFWorkbook(f);
+				f = new FileInputStream(filePath);
+				workbook = new XSSFWorkbook(f);
 				
 				Sheet sheet = workbook.getSheetAt(0);
 				
@@ -64,6 +66,14 @@ public class FileReader {
 			} catch (IOException e) {
 				System.out.println("IO error! See below:");
 				e.printStackTrace();
+			} finally {
+				try {
+					f.close();
+					workbook.close();
+				} catch (IOException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
 			}
 			
 		return data;
