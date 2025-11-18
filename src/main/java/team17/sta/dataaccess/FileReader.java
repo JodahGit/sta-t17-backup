@@ -64,8 +64,8 @@ public class FileReader {
 		
 	//Authors: Charlie Clayman, Alex Benton
 	public ArrayList<Transcript> readTranscripts(ArrayList<String> filePaths) {
-		ArrayList<Transcript> transcriptList = new ArrayList<Transcript>();
-		Transcript transcript;
+		ArrayList<ArrayList<Course>> transcriptList = new ArrayList<ArrayList<Course>>();
+		ArrayList<Course> transcript = new ArrayList<Course>();
 		boolean first = true;
 		String[] splitData;
 		String line;
@@ -99,7 +99,7 @@ public class FileReader {
 			transcriptList.add(transcript);
 			
 		} 
-		return transcriptList;
+		return new Transcript(transcriptList);
 	}
 
 	//Authors: Alex Benton	
