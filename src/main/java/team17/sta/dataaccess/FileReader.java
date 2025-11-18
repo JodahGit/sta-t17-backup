@@ -64,8 +64,7 @@ public class FileReader {
 			
 		return data;
 	}
-		
-
+	
 	public ArrayList<ArrayList<Course>> readTranscript(ArrayList<String> filePaths) {
 		ArrayList<Course> data = new ArrayList<Course>;
 		boolean first = true;
