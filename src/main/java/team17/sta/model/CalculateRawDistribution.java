@@ -1,4 +1,4 @@
-package main.java.team17.sta.model;
+package team17.sta.model;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -7,7 +7,7 @@ import java.util.HashMap;
 public class CalculateRawDistribution {
 	
 	//Authors: Judah Dairo Daniel Ogunrinde 
-	public static HashMap<String, int[]> calculateRawDistribution(ArrayList<String> filepaths) {
+	public static HashMap<String, int[]> calculateRawDistribution(ArrayList<String> filepaths, TranscriptReader tr) {
 		
 		Arraylist<Transcipt> transcriptList = readTranscriptFile(filepaths);//make sure to change this method to charlie's method
 		HashMap<String, int[]> distributions = new HashMap<>();
