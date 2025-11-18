@@ -1,4 +1,4 @@
-package main.java.team17.sta.model;
+package team17.sta.model;
 
 import java.util.ArrayList;
 import java.util.Objects;
