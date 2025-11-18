@@ -12,7 +12,7 @@ public class AreaCalculator {
 		Arraylist<Transcipt> transcriptList = readTranscripts(filepaths);
 		HashMap<String, int[]> distributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
-			for(int j = 0; j < transcriptList.get(i).getCourseList().size; j++) {
+			for(int j = 0; j < transcriptList.get(i).getCourses().size; j++) {
 				DistributionSchema ds = readSchema();
 				
 				if(!distributions.containsKey(transcriptList.get(i).getCourses().get(j).getCourseNum )) {
