@@ -26,8 +26,8 @@ public class AreaCalculator {
 					System.out.printf("Error");
 				}
 				
-				for (int k = 1; k <= 3; k++) {
-					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[4] += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[k];
+				for (int k = 1; k < ds.getNumBins(); k++) {
+					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[ds.getNumBins()] += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[k];
 				}
 			}
 		}
