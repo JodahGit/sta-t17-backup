@@ -13,15 +13,15 @@ public class AreaCalculator {
 		HashMap<String, int[]> distributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
 			for(int j = 0; j < transcriptList.get(i).getCourseList().size; j++) {
-				DistributionSchema ds = FileReaderClass.readSchema();
+				DistributionSchema ds = readSchema();
 				
-				if(!distributions.containsKey(transcriptList.get(i).getCourseList().get(j).getCourseNum )) {
-					distributions.put(transcriptList.get(i).getCourseList().get(j).getCourseNum, new int[ds.getNumBins()]);
+				if(!distributions.containsKey(transcriptList.get(i).getCourses().get(j).getCourseNum )) {
+					distributions.put(transcriptList.get(i).getCourses().get(j).getCourseNum, new int[ds.getNumBins()]);
 				}
 				
-				int bin = findBin(transcriptList.get(i).getCourseList().get(j).getGradeLetter());
+				int bin = findBin(transcriptList.get(i).getCourses().get(j).getGradeLetter());
 				if (bin != -1) {
-					distributions.get(transcriptList.get(i).getCourseList().get(j).getCourseNum())[bin] += 1;
+					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[bin] += 1;
 				} else {
 					System.out.printf("Error");
 				}
