@@ -1,16 +1,9 @@
 package team17.sta.dataaccess;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Optional;
 import java.util.Scanner;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-
 import team17.sta.model.Course;
 import team17.sta.model.Transcript;
 import team17.sta.model.TranscriptReader;
-import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.DateUtil;
-import java.io.FileInputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 
