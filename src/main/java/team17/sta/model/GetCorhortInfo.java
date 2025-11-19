@@ -12,12 +12,11 @@ public class GetCorhortInfo {
 	private final int cohortDataSize = 6;
 	
 	// Contributing Authors: Charlie Clayman
-	public HashMap<Integer, int[]> getCohortData(TranscriptService ts) {
+	public HashMap<String, int[]> getCohortData(TranscriptService ts) {
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> cohortDataByYear = new HashMap<String, int[]>();
 		int[] cohortData = new int[cohortDataSize];
 		
-		int totalStudents = 0;
 		int totalCoop = 0;
 		int totalFredericton = 0;
 		int totalSaintJohn = 0;
@@ -47,8 +46,14 @@ public class GetCorhortInfo {
 				if (currentCourse.getCourseNum().equals(coopName)) {
 					totalCoop++;
 				}
+				
+				cohortDataByYear.get(termToYear(currentCourse.getTerm()))[1] += totalCoop;
+				cohortDataByYear.get(termToYear(currentCourse.getTerm()))[2] += totalFredericton;
+				cohortDataByYear.get(termToYear(currentCourse.getTerm()))[3] += totalSaintJohn;
+				cohortDataByYear.get(termToYear(currentCourse.getTerm()))[4] += totalSwe;
+				cohortDataByYear.get(termToYear(currentCourse.getTerm()))[5] += totalEng1;
 			}
-			totalStudents++;
+			cohortDataByYear.get(termToYear(currentCourse.getTerm()))[1] += 1;
 		}
 		
 		return cohortDataByYear;
