@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 //Contributing Authors: Charlie Clayman
 public class GetCorhortInfo {
-	private final String coopName = "CO-OP WORK TERM";
+	private final String coopName = "CSCOOP";
 	private final String frederictonName = "FR";
 	private final String saintJohnName = "SJ";
 	private final String softwareEngineeringName = "SWE";
@@ -15,7 +15,6 @@ public class GetCorhortInfo {
 	public HashMap<Integer, int[]> getCohortData(TranscriptService ts) {
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> cohortDataByYear = new HashMap<String, int[]>();
-		ArrayList<String> previousYears = new ArrayList<String>();
 		int[] cohortData = new int[cohortDataSize];
 		
 		int totalStudents = 0;
@@ -30,10 +29,8 @@ public class GetCorhortInfo {
 			for (int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
 				currentCourse = transcriptList.get(i).getCourses().get(j);
 				
-				if (!previousYears.isEmpty()) {
-					if (previousYears.contains(currentCourse.getTerm())) {
-						
-					}
+				if (!cohortDataByYear.containsKey(termToYear(currentCourse.getTerm()))) {
+					cohortDataByYear.put(termToYear(currentCourse.getTerm()), new int[cohortDataSize]);
 				}
 				
 				if (currentCourse.getCampus().equals(frederictonName)) {
@@ -47,9 +44,9 @@ public class GetCorhortInfo {
 				if (currentCourse.getAdditionalTags().contains(engineeringName)) {
 					totalEng1++;
 				}
-				/*if (currentCourse.get) {
-					
-				}*/
+				if (currentCourse.getCourseNum().equals(coopName)) {
+					totalCoop++;
+				}
 			}
 			totalStudents++;
 		}
