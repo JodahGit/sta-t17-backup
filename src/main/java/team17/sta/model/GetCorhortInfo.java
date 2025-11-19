@@ -24,7 +24,7 @@ public class GetCorhortInfo {
 		HashMap<String, int[]> cohortDataByYear = new HashMap<String, int[]>();
 		int[] cohortData = new int[cohortDataSize];
 		
-		Course currentCourse;
+		Course currentCourse = null;
 		
 		for (int i = 0; i < transcriptList.size(); i++) {
 			for (int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
