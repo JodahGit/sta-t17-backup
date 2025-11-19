@@ -1,7 +1,7 @@
 package team17.sta.model;
 
 import java.io.File;
-
+//Authors: Alex B., Judah D., Charlie C., Daniel O.
 public class SchemaService {
 	private DistributionSchema schema;
 	
