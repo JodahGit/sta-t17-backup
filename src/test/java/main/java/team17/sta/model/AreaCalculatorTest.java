@@ -33,6 +33,7 @@ class AreaCalculatorTest {
         TranscriptReader fakeTrans = new FakeTranscriptReader(allTranscripts);
         TranscriptService ts = new TranscriptService(?, fakeTrans);
         
+        
         DistributionSchema fakeSchema = new FakeDistributionSchema();
         SchemaReader fakeSchRead = new FakeSchemaReader(fakeSchema);
         SchemaService schSer = new SchemaService(?, fakeSchRead);
