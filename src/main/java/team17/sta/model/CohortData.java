@@ -78,10 +78,10 @@ public class CohortData {
 	}
 	
 	// Contributing Authors: Charlie Clayman
-	private int sumData(int dataType) {
+	private int sumData(int dataIndex) {
 		int temp = 0;
 		for (int[] arr : cohortDataByYear.values()) {
-			temp += arr[dataType];
+			temp += arr[dataIndex];
 		}
 		return temp;
 	}
