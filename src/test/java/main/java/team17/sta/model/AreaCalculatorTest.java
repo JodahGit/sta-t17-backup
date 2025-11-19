@@ -29,7 +29,32 @@ class AreaCalculatorTest {
         ArrayList<Transcript> allTranscripts = new ArrayList<>();
         allTranscripts.add(t1); 
         allTranscripts.add(t2); 
-   
+        
+        TranscriptReader fakeTrans = new FakeTranscriptReader(allTranscripts);
+        TranscriptService ts = new TranscriptService(?, fakeTrans);
+        
+        DistributionSchema fakeSchema = new FakeDistributionSchema();
+        SchemaReader fakeSchRead = new FakeSchemaReader(fakeSchema);
+        SchemaService schSer = new SchemaService(?, fakeSchRead);
+        
+        HashMap<String, int[]> result = AreaCalculator.calculateAreaDistribution(ts, schSer);
+        
+        int[] csCount = result.get("CS*");
+        int[] mathCount = result.get("MATH*");
+        
+        assertEquals(2, csCount[0]);
+        assertEquals(1, mathCount[0]);
+	}
+	public static class FakeDistributionSchema extends DistributionSchema{
+		
+	}
+	
+	private static class FakeDistributionSchema extends DistributionSchema{
+		
+	}
+	
+	private static class FakeSchemaReader implements SchemaReader{ 
+		
 	}
 
 }
