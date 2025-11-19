@@ -19,7 +19,7 @@ public class GetCorhortInfo {
 	 * [4] is totalSWE
 	 * [5] is totalENG1
 	*/
-	public HashMap<String, int[]> getCohortData(TranscriptService ts) {
+	public CohortData getCohortData(TranscriptService ts) {
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> cohortDataByYear = new HashMap<String, int[]>();
 		int[] cohortData = new int[cohortDataSize];
@@ -53,7 +53,7 @@ public class GetCorhortInfo {
 			cohortDataByYear.get(termToYear(currentCourse.getTerm()))[1] += 1;
 		}
 		
-		return cohortDataByYear;
+		return new CohortData(cohortDataByYear);
 	}
 	
 	// Contributing Authors: Charlie Clayman
