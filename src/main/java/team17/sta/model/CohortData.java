@@ -23,6 +23,31 @@ public class CohortData {
 	}
 	
 	// Contributing Authors: Charlie Clayman
+	public int getTotalCoop() {
+		return sumData(totalCoopIndex);
+	}
+	
+	// Contributing Authors: Charlie Clayman
+	public int getTotalFredericton() {
+		return sumData(totalFrederictonIndex);
+	}
+	
+	// Contributing Authors: Charlie Clayman
+	public int getTotalSaintJohn() {
+		return sumData(totalSaintJohnIndex);
+	}
+
+	// Contributing Authors: Charlie Clayman
+	public int getTotalSwe() {
+		return sumData(totalSweIndex);
+	}
+	
+	// Contributing Authors: Charlie Clayman
+	public int getTotalEng1() {
+		return sumData(totalEng1Index);
+	}
+	
+	// Contributing Authors: Charlie Clayman
 	public int getTotalStudents(String year) {
 		return cohortDataByYear.get(year)[totalStudentsIndex];
 	}
