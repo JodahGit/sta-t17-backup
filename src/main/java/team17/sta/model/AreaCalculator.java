@@ -21,7 +21,7 @@ public class AreaCalculator {
 				Course course = t.getCourses().get(j);
 				
 				String currentCourse = course.getCourseNum();
-				String courseLetters = currentCourse.replaceAll("[^0-9]", "");
+				String courseLetters = currentCourse.replaceAll("[^0-9]", ""); //was "[^A-Z]", ""
 				String areaKey = courseLetters + "*";
 
 				
