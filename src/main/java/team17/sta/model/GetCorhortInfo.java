@@ -22,7 +22,6 @@ public class GetCorhortInfo {
 	public CohortData getCohortData(TranscriptService ts) {
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> cohortDataByYear = new HashMap<String, int[]>();
-		int[] cohortData = new int[cohortDataSize];
 		
 		Course currentCourse = null;
 		
