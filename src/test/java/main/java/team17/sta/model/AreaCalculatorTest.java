@@ -47,7 +47,7 @@ class AreaCalculatorTest {
         assertEquals(1, mathCount[0]);
 	}
 	public static class FakeDistributionSchema extends DistributionSchema{
-		
+	
 	}
 	
 	private static class FakeDistributionSchema extends DistributionSchema{
