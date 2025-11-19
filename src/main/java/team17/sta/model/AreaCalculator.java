@@ -17,7 +17,7 @@ public class AreaCalculator {
 		for(int i = 0; i < transcriptList.size(); i++) {
 			Transcript t = transcriptList.get(i);
 			
-			for(int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
+			for(int j = 0; j < t.getCourses().size(); j++) {
 				Course course = t.getCourses().get(j);
 				
 				String currentCourse = course.getCourseNum();
@@ -25,7 +25,7 @@ public class AreaCalculator {
 				String areaKey = courseLetters + "*";
 
 				
-				if(!areaDistributions.containsKey(arerKey) {
+				if(!areaDistributions.containsKey(areaKey) {
 					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
 				}
 				int [] counts = areaDistributions.get(areaKey);
@@ -42,6 +42,6 @@ public class AreaCalculator {
 				}
 			}
 		}
-		return distributions;
+		return areaDistributions;
 	}
 }
