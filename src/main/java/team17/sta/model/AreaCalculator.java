@@ -25,7 +25,7 @@ public class AreaCalculator {
 				String areaKey = courseLetters + "*";
 
 				
-				if(!areaDistributions.containsKey(areaKey) {
+				if(!areaDistributions.containsKey(areaKey)) {
 					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
 				}
 				int [] counts = areaDistributions.get(areaKey);
