@@ -10,9 +10,12 @@ public class AreaCalculator {
 	public static HashMap<String, int[]> calculateAreaDistribution(TranscriptService ts, SchemaService ss) {
 		
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
-		HashMap<String, int[]> distributions = new HashMap<>();
+		
+		DistributionSchema ds = ss.getSchema();//1 This gets schema once
+		// HashMap<String, int[]> distributions = new HashMap<>();  2 Not Needed
 		HashMap<String, int[]> areaDistributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
+			Transcript t = transcriptList.get(i);
 			String courseLetters;
 			String currentCourse;
 			
