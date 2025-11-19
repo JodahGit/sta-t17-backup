@@ -16,35 +16,29 @@ public class AreaCalculator {
 		HashMap<String, int[]> areaDistributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
 			Transcript t = transcriptList.get(i);
-			String courseLetters;
-			String currentCourse;
-			
-			currentCourse = transcriptList.get(i).getCourses().get(0).getCourseNum();
-			courseLetters = currentCourse.replaceAll("[^0-9]", "");
-			areaDistributions.put(courseLetters + "*", new int[5]);
 			
 			for(int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
-				DistributionSchema ds = ss.getSchema();
+				Course course = t.getCourses().get(j);
 				
-				if(!distributions.containsKey(transcriptList.get(i).getCourses().get(j).getCourseNum() )) {
-					distributions.put(transcriptList.get(i).getCourses().get(j).getCourseNum(), new int[ds.getNumBins() + 1]);
+				String currentCourse = course.getCourseNum();
+				String courseLetters = currentCourse.replaceAll("[^0-9]", "");
+				String areaKey = courseLetters + "*";
+
+				
+				if(!areaDistributions.containsKey(arerKey) {
+					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
 				}
+				int [] counts = areaDistributions.get(areaKey);
 				
-				int bin = ds.findBin(transcriptList.get(i).getCourses().get(j).getGradeLetter());
+				int bin = ds.findBin(course.getGradeLetter());
 				if (bin != -1) {
-					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[bin] += 1;
+					counts[bin] += 1;
+					counts[ds.getNumBins()] = 0;
+					for(int k = 0; k < ds.getNumBins(); k++) {
+						counts[ds.getNumBins()] += counts[k];
+					}
 				} else {
 					System.out.printf("Error");
-				}
-				
-				if (transcriptList.get(i).getCourses().get(j).getCourseNum().replaceAll("[^0-9]", "").equals(courseLetters)) {
-					areaDistributions.get(courseLetters + "*") += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum());
-				} else {
-					
-				}
-			
-				for (int k = 1; k < ds.getNumBins(); k++) {
-					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[ds.getNumBins()] += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[k];
 				}
 			}
 		}
