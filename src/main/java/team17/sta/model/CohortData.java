@@ -18,6 +18,11 @@ public class CohortData {
 	}
 	
 	// Contributing Authors: Charlie Clayman
+	public int getTotalStudents() {
+		return sumData(totalStudentsIndex);
+	}
+	
+	// Contributing Authors: Charlie Clayman
 	public int getTotalStudents(String year) {
 		return cohortDataByYear.get(year)[totalStudentsIndex];
 	}
@@ -45,5 +50,14 @@ public class CohortData {
 	// Contributing Authors: Charlie Clayman
 	public int getTotalEng1(String year) {
 		return cohortDataByYear.get(year)[totalEng1Index];
+	}
+	
+	// Contributing Authors: Charlie Clayman
+	private int sumData(int dataType) {
+		int temp = 0;
+		for (int[] arr : cohortDataByYear.values()) {
+			temp += arr[dataType];
+		}
+		return temp;
 	}
 }
