@@ -18,7 +18,7 @@ import team17.sta.model.TranscriptReader;
 import team17.sta.model.TranscriptService; 
 
   
-
+//Authors: Judah Dairo
 class AreaCalculatorTest {
 
 	@Test
