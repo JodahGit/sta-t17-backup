@@ -4,11 +4,23 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import team17.sta.model.Course; 
 
+//Authors: Judah Dairo
 class CourseTest {
 
 	@Test
 	void testGetter() {
-		fail("Not yet implemented");
+		String courseNum = "CS2383"; 
+        String term      = "FA"; 
+        String campus    = "FR"; 
+        double credits   = 3.0; 
+        String grade     = "A-";
+
+        Course c = new Course(courseNum, term, campus, credits, grade); 
+        assertEquals(courseNum, c.getCourseNum()); 
+        assertEquals(term,      c.getTerm()); 
+        assertEquals(campus,    c.getCampus()); 
+        assertEquals(credits,   c.getCreditHour()); 
+        assertEquals(grade,     c.getGradeLetter()); 
 	}
 
 }
