@@ -23,9 +23,42 @@ public class ViewBuilder implements Builder<Region>{
 	
 	@Override
 	public Region build() {
+		GridPane inputGrid = new GridPane();
+		inputGrid.setHgap(10);
+		inputGrid.setVgap(10);
 		
-
-
+		//Transcript Row
+		inputGrid.add(transcriptFileLabel(), 0, 0);
+		inputGrid.add(transcriptFileValue(), 1, 0);
+		inputGrid.add(browseTranscriptButton(), 2, 0);
+		
+		//Config Row
+		inputGrid.add(programConfigLabel(), 0, 1);
+		inputGrid.add(programConfigValue(), 1, 1);
+		inputGrid.add(browseConfigButton(), 2, 1);
+		
+		//Cohortt Row
+		inputGrid.add(cohortLabel(), 0, 2);
+		inputGrid.add(cohortComboBox(), 1, 2);
+		
+		//Middle Section
+		HBox viewButtons = new HBox(20, viewAreaDistButton(), viewRawDistButton());
+		viewButtons.setAlignment(Pos.CENTER_LEFT);
+		
+		//Bottom Section
+		HBox manageButtons = new HBox(10, getCohortStatsButton(), manageProgramConfigButton(), manageDistSchemaButton());
+		manageButtons.setAlignment(Pos.CENTER_LEFT);
+		
+		VBox result = new VBox(20, 
+		    titleLabel(), 
+		    inputGrid, 
+		    viewButtons, 
+		    manageButtons,
+		    infoLabel()
+		);
+		
+		result.setPadding(new Insets(20));
+		return result;
 	}
 
 	//Title
