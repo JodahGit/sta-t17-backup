@@ -79,6 +79,41 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Middle Buttons
+		public Node viewAreaDistButton() {
+		    Button result = new Button("View Area Distribution");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    HBox.setHgrow(result, Priority.ALWAYS);
+		    return result;
+		}
+		
+		public Node viewRawDistButton() {
+		    Button result = new Button("View Raw Distribution");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    HBox.setHgrow(result, Priority.ALWAYS);
+		    return result;
+		}
+		
+		// Bottom Buttons
+		public Node getCohortStatsButton() {
+		    Button result = new Button("Get Cohort Stats");
+		    return result;
+		}
+		
+		public Node manageProgramConfigButton() {
+		    Button result = new Button("Manage Program Config");
+		    return result;
+		}
+		
+		public Node manageDistSchemaButton() {
+		    Button result = new Button("Manage Distribution Schema");
+		    return result;
+		}
+		
+		public Node infoLabel() {
+		    Label result = new Label("Info");
+		    return result;
+		}
 	
 
 }
