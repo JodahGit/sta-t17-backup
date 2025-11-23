@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 //Authors: Daniel Ogunrinde, Judah Dairo
 public class Course {
-	private int courseNum;
+	private String courseNum;
 	private String term;
 	private String campus;
 	private double creditHour;
@@ -12,7 +12,7 @@ public class Course {
 	private String gradeLetter;
 
 	//Author Judah Dairo
-	public Course(int courseNum, String term, String campus, double creditHour, String gradeLetter) {
+	public Course(String courseNum, String term, String campus, double creditHour, String gradeLetter) {
 		this.courseNum = courseNum;
 		this.term = term;
 		this.campus = campus;
@@ -30,7 +30,7 @@ public class Course {
 		this.additionalTags = additionalTags;
 	}
 
-	public int getCourseNum() {
+	public String getCourseNum() {
 		return courseNum;
 	}
 
