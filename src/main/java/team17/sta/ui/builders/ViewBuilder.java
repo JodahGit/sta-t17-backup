@@ -14,6 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.util.Builder;
 import team17.sta.ui.viewmodels.ViewModel;
 
+//Author - Oluwaseun Daniel Ogunrinde
 public class ViewBuilder implements Builder<Region>{
 	ViewModel viewModel;
 	
@@ -73,7 +74,7 @@ public class ViewBuilder implements Builder<Region>{
 	}
 	
 	public Node transcriptFileValue() {
-	    Label result = new Label("transcripts_2024transcripts_2024.csv");
+	    Label result = new Label("transcripts_2024");
 	    result.setStyle("-fx-font-family: 'Monospaced';");
 	    return result;
 	}
@@ -106,7 +107,9 @@ public class ViewBuilder implements Builder<Region>{
 	
 	public Node cohortComboBox() {
 	    ComboBox<String> result = new ComboBox<>();
-	    result.getItems().add("2025");
+	    for(int i = 2025; i >= 1785; i--) {
+	    	result.getItems().add(String.valueOf(i));	    	
+	    }
 	    result.getSelectionModel().select("2025");
 	    result.setMaxWidth(Double.MAX_VALUE);
 	    return result;
