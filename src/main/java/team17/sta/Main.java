@@ -14,12 +14,14 @@ public class Main extends Application{
 			launch(args);
 		}
 		@Override
-		public void start(Stage primStage) throws IOException {
+		public void start(Stage primaryStage) throws IOException {
 			ViewModel viewModel = new ViewModel();
-			ViewBuilder viewBuilder = new ViewBuilder();
-			primStage.setTitle("MainScreen");
-			Scene scene = new Scene(ViewBuilder.build(primStage), 400, 300);
-			primStage.setScene(scene);
-			primStage.show();
+			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
+			
+			
+			Scene scene = new Scene(viewBuilder.build(), 250, 100);
+	        primaryStage.setTitle("Main Screen");
+	        primaryStage.setScene(scene);
+	        primaryStage.show();
 		}
 }
