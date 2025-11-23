@@ -19,7 +19,7 @@ public class Main extends Application{
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
 			
 			
-			Scene scene = new Scene(viewBuilder.build(), 250, 100);
+			Scene scene = new Scene(viewBuilder.build(), 500, 300);
 	        primaryStage.setTitle("Main Screen");
 	        primaryStage.setScene(scene);
 	        primaryStage.show();
