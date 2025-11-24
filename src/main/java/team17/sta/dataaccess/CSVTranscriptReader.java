@@ -36,7 +36,6 @@ public class CSVTranscriptReader implements TranscriptReader{
 							}
 							course.setAdditionalTags(flags);
 						}
-						
 						courseList.add(course);
 					}
 				}
