@@ -7,14 +7,31 @@ import java.util.ArrayList;
 public class TranscriptService {
 	
 	private ArrayList<Transcript> transcriptList;
+	private TranscriptReader tReader;
+	private File[] filepaths;
 	
-	public TranscriptService(File[] filepaths, TranscriptReader tr) {
-		transcriptList = tr.readTranscripts(filepaths);
+	public TranscriptService(TranscriptReader tr) {
+		transcriptList = null;
 	}
-
+	//Author Daniel
+	public void syncTranscriptList() {
+		if(transcriptList != null) return;
+		transcriptList = tReader.readTranscripts(filepaths);
+		System.out.println(":" + transcriptList.size());
+	}
+	
+	//Author Daniel
+	public void updateTranscriptFiles(File[] filepaths) {
+		if(filepaths != null && filepaths.length > 0) {
+			this.filepaths = filepaths;
+		}
+	}
+	
 	public ArrayList<Transcript> getTranscriptList() {
+		syncTranscriptList();
 		return transcriptList;
 	}
+	
 	
 
 }

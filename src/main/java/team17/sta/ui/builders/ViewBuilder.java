@@ -1,0 +1,192 @@
+package team17.sta.ui.builders;
+
+import java.io.File;
+import java.util.List;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import javafx.util.Builder;
+import team17.sta.ui.viewmodels.ViewModel;
+
+//Author - Oluwaseun Daniel Ogunrinde
+public class ViewBuilder implements Builder<Region>{
+	ViewModel viewModel;
+	
+	public ViewBuilder(ViewModel viewModel)	{	
+		this.viewModel = viewModel;		
+	}
+	
+	@Override
+	public Region build() {
+		GridPane inputGrid = new GridPane();
+		inputGrid.setHgap(10);
+		inputGrid.setVgap(10);
+		
+		//Transcript Row
+		inputGrid.add(transcriptFileLabel(), 0, 0);
+		inputGrid.add(transcriptFileValue(), 1, 0);
+		inputGrid.add(browseTranscriptButton(), 2, 0);
+		
+		//Config Row
+		inputGrid.add(programConfigLabel(), 0, 1);
+		inputGrid.add(programConfigValue(), 1, 1);
+		inputGrid.add(browseConfigButton(), 2, 1);
+		
+		//Cohortt Row
+		inputGrid.add(cohortLabel(), 0, 2);
+		inputGrid.add(cohortComboBox(), 1, 2);
+		
+		//Middle Section
+		HBox viewButtons = new HBox(20, viewAreaDistButton(), viewRawDistButton());
+		viewButtons.setAlignment(Pos.CENTER_LEFT);
+		
+		//Bottom Section
+		HBox manageButtons = new HBox(10, getCohortStatsButton(), manageProgramConfigButton(), manageDistSchemaButton());
+		manageButtons.setAlignment(Pos.CENTER_LEFT);
+		
+		VBox result = new VBox(20, 
+		    titleLabel(), 
+		    inputGrid, 
+		    viewButtons, 
+		    manageButtons,
+		    infoLabel()
+		);
+		
+		result.setPadding(new Insets(20));
+		return result;
+	}
+
+	//Title
+	public Node titleLabel() {
+	    Label result = new Label("Student Transcript Analyser");
+	    return result;
+	}
+	
+	//Transcript Row
+	public Node transcriptFileLabel() {
+	    return new Label("Transcript file :");
+	}
+	
+	public Node transcriptFileValue() {
+	    Label result = new Label("transcripts_2024");
+	    result.setStyle("-fx-font-family: 'Monospaced';");
+	    result.textProperty().bind(viewModel.transcriptFileNameProperty());
+	    return result;
+	}
+	
+	public Node browseTranscriptButton() {
+	    Button result = new Button("Browse");
+	    result.setOnAction(evt-> {
+	    	System.out.print("here");
+	    	FileChooser fileChooser = new FileChooser();
+	    	fileChooser.setTitle("Select Transcript Files");
+
+	    	//update the files in the transcript service from model
+	    	List<File> selectedFiles = fileChooser.showOpenMultipleDialog(result.getScene().getWindow());
+	    	if(selectedFiles != null && !selectedFiles.isEmpty()) {
+	    		viewModel.setTranscriptFiles(selectedFiles);
+	    	}
+	    });		
+	    
+	    return result;
+	}
+	
+	//Config Row
+	public Node programConfigLabel() {
+	    return new Label("Program Configuration :");
+	}
+	
+	public Node programConfigValue() {
+	    Label result = new Label("config.xlsx");
+	    result.setStyle("-fx-font-family: 'Monospaced';");
+	    result.textProperty().bind(viewModel.configFileNameProperty());
+	    return result;
+	}
+	
+	public Node browseConfigButton() {
+	    Button result = new Button("Browse");
+	    result.setOnAction(evt-> {
+	    	System.out.print("here");
+	    	FileChooser fileChooser = new FileChooser();
+	    	fileChooser.setTitle("Select Config Files");
+
+	    	List<File> selectedFiles = fileChooser.showOpenMultipleDialog(result.getScene().getWindow());
+	    	if(selectedFiles != null && !selectedFiles.isEmpty()) {
+	    		viewModel.setConfigFiles(selectedFiles);
+	    	}
+	    });		
+	    return result;
+	}
+	
+	//Cohort Row
+	public Node cohortLabel() {
+	    return new Label("Cohort / Year");
+	}
+	
+	public Node cohortComboBox() {
+	    ComboBox<String> result = new ComboBox<>();
+	    for(int i = 2025; i >= 1785; i--) {
+	    	result.getItems().add(String.valueOf(i));	    	
+	    }
+	    result.getSelectionModel().select("2025");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    return result;
+	}
+	
+	//Middle Buttons
+		public Node viewAreaDistButton() {
+		    Button result = new Button("View Area Distribution");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    HBox.setHgrow(result, Priority.ALWAYS);
+		    return result;
+		}
+		
+		public Node viewRawDistButton() {
+		    Button result = new Button("View Raw Distribution");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    HBox.setHgrow(result, Priority.ALWAYS);
+		    return result;
+		}
+		
+		// Bottom Buttons
+		public Node getCohortStatsButton() {
+		    Button result = new Button("Get Cohort Stats");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    result.setPrefWidth(0);
+		    HBox.setHgrow(result, Priority.ALWAYS);
+		    return result;
+		}
+		
+		public Node manageProgramConfigButton() {
+		    Button result = new Button("Manage Program Config");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    result.setPrefWidth(0);
+		    HBox.setHgrow(result, Priority.ALWAYS);
+		    return result;
+		}
+		
+		public Node manageDistSchemaButton() {
+		    Button result = new Button("Manage Distribution Schema");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    result.setPrefWidth(0);
+		    HBox.setHgrow(result, Priority.ALWAYS);
+		    return result;
+		}
+		
+		public Node infoLabel() {
+		    Label result = new Label("Info");
+		    return result;
+		}
+	
+
+}
