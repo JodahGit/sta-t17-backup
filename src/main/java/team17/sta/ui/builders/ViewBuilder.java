@@ -109,11 +109,22 @@ public class ViewBuilder implements Builder<Region>{
 	public Node programConfigValue() {
 	    Label result = new Label("config.xlsx");
 	    result.setStyle("-fx-font-family: 'Monospaced';");
+	    result.textProperty().bind(viewModel.configFileNameProperty());
 	    return result;
 	}
 	
 	public Node browseConfigButton() {
 	    Button result = new Button("Browse");
+	    result.setOnAction(evt-> {
+	    	System.out.print("here");
+	    	FileChooser fileChooser = new FileChooser();
+	    	fileChooser.setTitle("Select Config Files");
+
+	    	List<File> selectedFiles = fileChooser.showOpenMultipleDialog(result.getScene().getWindow());
+	    	if(selectedFiles != null && !selectedFiles.isEmpty()) {
+	    		viewModel.setConfigFiles(selectedFiles);
+	    	}
+	    });		
 	    return result;
 	}
 	

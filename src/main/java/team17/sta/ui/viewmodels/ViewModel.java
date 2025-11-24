@@ -11,7 +11,6 @@ import team17.sta.model.TranscriptService;
 public class ViewModel {
     private final StringProperty transcriptFileName = new SimpleStringProperty("No file selected");
     private final StringProperty configFileName = new SimpleStringProperty("No file selected");
-    //private final ObjectProperty<File> configFile = new SimpleObjectProperty<>();
 	
     private final TranscriptService transcriptService;
 
@@ -31,6 +30,20 @@ public class ViewModel {
 
             File[] fileArray = files.toArray(new File[0]);
             transcriptService.updateTranscriptFiles(fileArray);
+        }
+    }
+    
+    public void setConfigFiles(List<File> files) {
+
+        if (files != null && !files.isEmpty()) {
+            if (files.size() == 1) {
+                this.configFileName.set(files.get(0).getName());
+            } else {
+                this.configFileName.set(files.size() + " files selected");
+            }
+
+            //File[] fileArray = files.toArray(new File[0]);
+            //fix config logic here
         }
     }
     
