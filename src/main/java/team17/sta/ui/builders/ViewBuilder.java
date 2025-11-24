@@ -161,16 +161,25 @@ public class ViewBuilder implements Builder<Region>{
 		// Bottom Buttons
 		public Node getCohortStatsButton() {
 		    Button result = new Button("Get Cohort Stats");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    result.setPrefWidth(0);
+		    HBox.setHgrow(result, Priority.ALWAYS);
 		    return result;
 		}
 		
 		public Node manageProgramConfigButton() {
 		    Button result = new Button("Manage Program Config");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    result.setPrefWidth(0);
+		    HBox.setHgrow(result, Priority.ALWAYS);
 		    return result;
 		}
 		
 		public Node manageDistSchemaButton() {
 		    Button result = new Button("Manage Distribution Schema");
+		    result.setMaxWidth(Double.MAX_VALUE);
+		    result.setPrefWidth(0);
+		    HBox.setHgrow(result, Priority.ALWAYS);
 		    return result;
 		}
 		
