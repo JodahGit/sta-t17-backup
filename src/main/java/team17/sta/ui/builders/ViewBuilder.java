@@ -1,5 +1,8 @@
 package team17.sta.ui.builders;
 
+import java.io.File;
+import java.util.List;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -11,6 +14,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.util.Builder;
 import team17.sta.ui.viewmodels.ViewModel;
 
@@ -76,11 +80,24 @@ public class ViewBuilder implements Builder<Region>{
 	public Node transcriptFileValue() {
 	    Label result = new Label("transcripts_2024");
 	    result.setStyle("-fx-font-family: 'Monospaced';");
+	    result.textProperty().bind(viewModel.transcriptFileNameProperty());
 	    return result;
 	}
 	
 	public Node browseTranscriptButton() {
 	    Button result = new Button("Browse");
+	    result.setOnAction(evt-> {
+	    	System.out.print("here");
+	    	FileChooser fileChooser = new FileChooser();
+	    	fileChooser.setTitle("Select Transcript Files");
+
+	    	//update the files in the transcript service from model
+	    	List<File> selectedFiles = fileChooser.showOpenMultipleDialog(result.getScene().getWindow());
+	    	if(selectedFiles != null && !selectedFiles.isEmpty()) {
+	    		viewModel.setTranscriptFiles(selectedFiles);
+	    	}
+	    });		
+	    
 	    return result;
 	}
 	

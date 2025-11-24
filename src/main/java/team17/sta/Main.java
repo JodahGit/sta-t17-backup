@@ -5,6 +5,9 @@ import java.io.IOException;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import team17.sta.dataaccess.CSVTranscriptReader;
+import team17.sta.model.TranscriptReader;
+import team17.sta.model.TranscriptService;
 import team17.sta.ui.builders.ViewBuilder;
 import team17.sta.ui.viewmodels.ViewModel;
 
@@ -15,7 +18,10 @@ public class Main extends Application{
 		}
 		@Override
 		public void start(Stage primaryStage) throws IOException {
-			ViewModel viewModel = new ViewModel();
+			
+			TranscriptReader reader = new CSVTranscriptReader();
+			TranscriptService service = new TranscriptService(reader);
+			ViewModel viewModel = new ViewModel(service);
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
 			
 			

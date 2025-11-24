@@ -1,28 +1,46 @@
 package team17.sta.ui.viewmodels;
 
+import java.io.File;
+import java.util.List;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import team17.sta.model.TranscriptService;
 
+//Author - Daniel Ogunrinde
 public class ViewModel {
-	private final StringProperty filePath;
-	private final ObservableList<String> files;
+    private final StringProperty transcriptFileName = new SimpleStringProperty("No file selected");
+    private final StringProperty configFileName = new SimpleStringProperty("No file selected");
+    //private final ObjectProperty<File> configFile = new SimpleObjectProperty<>();
 	
-	public ViewModel() {
-		this.filePath = new SimpleStringProperty("");
-		this.files = FXCollections.observableArrayList();
-	}
+    private final TranscriptService transcriptService;
+
+    public ViewModel(TranscriptService transcriptService) {
+        this.transcriptService = transcriptService;
+    }
 	
-	public StringProperty filePathProperty() {
-		return filePath;
-	}
+    //builder will call this method
+    public void setTranscriptFiles(List<File> files) {
+
+        if (files != null && !files.isEmpty()) {
+            if (files.size() == 1) {
+                this.transcriptFileName.set(files.get(0).getName());
+            } else {
+                this.transcriptFileName.set(files.size() + " files selected");
+            }
+
+            File[] fileArray = files.toArray(new File[0]);
+            transcriptService.updateTranscriptFiles(fileArray);
+        }
+    }
+    
+    public StringProperty transcriptFileNameProperty() {
+        return transcriptFileName;
+    }
+
+    public StringProperty configFileNameProperty() {
+        return configFileName;
+    }
 	
-	public ObservableList<String> getFiles(){
-		return files;
-	}
-	
-	public void getFolder() {
-		
-	}
+
 }
