@@ -51,6 +51,8 @@ public class TranscriptService {
 		}
 		
 	}
+	
+	//Authors: Alex Benton
 	public ArrayList<Course> getTranscriptAt(int i) {
 		i -= 1;
 		return transcriptList.get(i).getCourses();

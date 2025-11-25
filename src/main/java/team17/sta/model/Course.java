@@ -84,8 +84,8 @@ public class Course {
 		for (String tag : additionalTags) {
 			tagsList += " |" + tag;
 		}
-		return String.format("%7s | %2s | %9s | %2s | %.1f%s", 
-				term, campus, courseNum, gradeLetter, creditHour, tagsList);
+		return String.format("%7s | %2s | %9s | %35s | %2s | %.1f%s", 
+				term, campus, courseNum, courseTitle, gradeLetter, creditHour, tagsList);
 	}
 	
 	
