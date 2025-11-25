@@ -1,10 +1,13 @@
 package team17.sta.ui.viewmodels;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import team17.sta.model.CalculateRawDistribution;
 import team17.sta.model.ConfigService;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptService;
@@ -61,6 +64,10 @@ public class ViewModel {
     }
     
     public void saveRawDist() {
+    	HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
+    	for(String key:out.keySet()) {
+    		System.out.print(key + " = " + Arrays.toString(out.get(key)));
+    	}
     	
     }
     
