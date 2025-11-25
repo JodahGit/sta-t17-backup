@@ -57,7 +57,7 @@ public class CSVTranscriptReader implements TranscriptReader{
 		return transcriptList;
 	}
 	
-	// Authors: Daniel Ogunrinde
+	//Author: Daniel Ogunrinde
 	//created an updated file reader based on previous version
 	//this method fixes the infinite loop issue in the the previous method
 	//in addition, this method fixes the bug with the comma sperated values 
@@ -80,9 +80,13 @@ public class CSVTranscriptReader implements TranscriptReader{
                                          .build();
 
                 CSVParser parser = format.parse(reader);
-            		
+            	boolean first = true;
                 for (CSVRecord record : parser) {
-                    
+                	//skipping header because .setSkipHeaderRecord(true) does not always work
+                    if(first) {
+                    	first = false;
+                    	continue;
+                    }
                     try {
                         String courseID = record.get(2);
                         String section = record.get(0);
@@ -103,6 +107,7 @@ public class CSVTranscriptReader implements TranscriptReader{
                         System.out.println(course.toString());
                         
                     } catch (NumberFormatException e) {
+                    	System.out.println("=======>" + record.get(5) + ": No " + record.getRecordNumber());
                         e.printStackTrace();
                     }
                 }
