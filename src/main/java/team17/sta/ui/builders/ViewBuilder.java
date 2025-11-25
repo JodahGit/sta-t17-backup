@@ -61,7 +61,7 @@ public class ViewBuilder implements Builder<Region>{
 		HBox manageButtons = new HBox(10, getCohortStatsButton(), manageProgramConfigButton(), manageDistSchemaButton());
 		manageButtons.setAlignment(Pos.CENTER_LEFT);
 		
-		VBox dataView = new VBox(10, infoLabel(), transcriptList(), distributionList(), tranSlider());
+		VBox dataView = new VBox(10, infoLabel(), transcriptList(), tranSlider());
 		dataView.setAlignment(Pos.CENTER);
 		dataView.visibleProperty().bindBidirectional(viewModel.dataVisibilityProperty());
 		
@@ -218,12 +218,14 @@ public class ViewBuilder implements Builder<Region>{
 		return dataList;
 	}
 	
+	/*
 	//Authors: Alex Benton
 	public Node distributionList() {
 		ListView<String> dataList = new ListView<>();
 		dataList.visibleProperty().bindBidirectional(viewModel.distributionVisibilityProperty());
 		return dataList;
 	}
+	*/
 	
 	//Authors: Alex Benton
 	public Node tranSlider() {
