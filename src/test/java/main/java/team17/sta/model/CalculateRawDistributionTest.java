@@ -43,7 +43,8 @@ class CalculateRawDistributionTest {
         TranscriptReader fakeTrans = new FakeTranscriptReader(allTranscripts); 
         File dummyFile = new File("test.csv"); 
         File[] files   = new File[] { dummyFile }; 
-        TranscriptService ts = new TranscriptService(files, fakeTrans);
+        TranscriptService ts = new TranscriptService(fakeTrans);
+        ts.updateTranscriptFiles(files);
         
         DistributionSchema fakeSchema = new FakeDistributionSchema(); 
         SchemaReader fakeSchRead      = new FakeSchemaReader(fakeSchema); 

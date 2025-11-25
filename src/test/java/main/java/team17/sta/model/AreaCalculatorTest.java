@@ -43,7 +43,9 @@ class AreaCalculatorTest {
         TranscriptReader fakeTrans = new FakeTranscriptReader(allTranscripts);
         File dummyFile = new File("test.csv");
         File[] files = new File[] { dummyFile };
-        TranscriptService ts = new TranscriptService(files, fakeTrans);
+        
+        TranscriptService ts = new TranscriptService(fakeTrans);
+        ts.updateTranscriptFiles(files);
         
         
         DistributionSchema fakeSchema = new FakeDistributionSchema();
@@ -58,9 +60,9 @@ class AreaCalculatorTest {
         int[] csCount = result.get("CS*");
         int[] mathCount = result.get("MATH*");
         
-        assertNotNull(csCount, "Expected key CS* in result: " + result.keySet());    // <-- 
+        assertNotNull(csCount, "Expected key CS* in result: " + result.keySet());    
 
-        assertNotNull(mathCount, "Expected key MATH* in result: " + result.keySet()); // <-- 
+        assertNotNull(mathCount, "Expected key MATH* in result: " + result.keySet());
         
         assertEquals(2, csCount[0]);
         assertEquals(1, mathCount[0]);
