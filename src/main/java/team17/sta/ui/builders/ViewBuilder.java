@@ -215,6 +215,7 @@ public class ViewBuilder implements Builder<Region>{
 	public Node transcriptList() {
 		ListView<Course> dataList = new ListView<Course>(viewModel.currentTranscript());
 		dataList.visibleProperty().bindBidirectional(viewModel.transcriptVisibilityProperty());
+		dataList.setStyle("-fx-font-family: 'Courier New';");
 		return dataList;
 	}
 	
@@ -233,6 +234,11 @@ public class ViewBuilder implements Builder<Region>{
 		slider.visibleProperty().bind(viewModel.transcriptVisibilityProperty());
 		slider.maxProperty().bind(viewModel.numTranscriptsProperty());
 		slider.setMin(1);
+		slider.setSnapToTicks(true);
+		slider.setMajorTickUnit(1);
+		slider.setShowTickLabels(true);
+		slider.setShowTickMarks(true);
+		slider.setMinorTickCount(0);
 		slider.valueProperty().addListener(new ChangeListener<Number>() {
 				@Override 
 				public void changed(ObservableValue<? extends Number> observable, Number old, Number newVal) {
