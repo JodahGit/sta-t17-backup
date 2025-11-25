@@ -31,13 +31,13 @@ public class Main extends Application{
 			ConfigService cService = new ConfigService(cReader);
 			
 			SchemaReader sReader = new ExcelConfigDistReader();
-			SchemaService ss = new SchemaService(sReader);
+			SchemaService sService = new SchemaService(sReader);
 			
-			ViewModel viewModel = new ViewModel(service, cService);
+			ViewModel viewModel = new ViewModel(service, cService,sService);
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
 			
 			
-			Scene scene = new Scene(viewBuilder.build(), 500, 300);
+			Scene scene = new Scene(viewBuilder.build(), 500, 350);
 	        primaryStage.setTitle("Main Screen");
 	        primaryStage.setScene(scene);
 	        primaryStage.show();

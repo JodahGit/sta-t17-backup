@@ -50,7 +50,7 @@ class CalculateRawDistributionTest {
         SchemaReader fakeSchRead      = new FakeSchemaReader(fakeSchema); 
         
         File fakeXlsx    = new File("test.xlsx"); 
-        SchemaService ss = new SchemaService(fakeXlsx, fakeSchRead); 
+        SchemaService ss = new SchemaService(fakeSchRead); 
         
         HashMap<String, int[]> result = CalculateRawDistribution.calculateRawDistribution(ts, ss); 
 	

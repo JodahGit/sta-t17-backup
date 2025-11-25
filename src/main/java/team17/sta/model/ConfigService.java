@@ -19,7 +19,6 @@ public class ConfigService {
 	public void updateConfigFile (File filepath) {
 		if(filepath != null) {
 			this.filepath = filepath;
-			
 			//the 2 lines below are only for quick debugging
 			syncConfigData();
 			tempTestConfigReader();
