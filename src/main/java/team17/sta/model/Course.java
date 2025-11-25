@@ -2,7 +2,7 @@ package team17.sta.model;
 
 import java.util.ArrayList;
 import java.util.Objects;
-//Authors: Daniel Ogunrinde, Judah Dairo
+//Authors: Daniel Ogunrinde, Judah Dairo, Alex Benton
 public class Course {
 	private String courseNum;
 	private String term;
@@ -71,11 +71,15 @@ public class Course {
 				&& Objects.equals(term, other.term);
 		}
 
-	//Author Daniel - just for quick debugging purposes
+	//Author Daniel, Alex
 	@Override
 	public String toString() {
-		return "Course [courseNum=" + courseNum + ", term=" + term + ", campus=" + campus + ", creditHour=" + creditHour
-				+ ", additionalTags=" + additionalTags + ", gradeLetter=" + gradeLetter + "]";
+		String tagsList = "";
+		for (String tag : additionalTags) {
+			tagsList += " |" + tag;
+		}
+		return String.format("%7s | %2s | %9s | %2s | %.1f%s", 
+				term, campus, courseNum, gradeLetter, creditHour, tagsList);
 	}
 	
 	
