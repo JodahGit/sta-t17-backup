@@ -8,7 +8,6 @@ public class ConfigService {
 	private File filepath;
 	private ConfigurationReader cReader;
 	private ConfigurationData configData;
-	ConfigurationReader cr;
 	
 	public ConfigService(ConfigurationReader cr) {
 		this.cReader = cr;
