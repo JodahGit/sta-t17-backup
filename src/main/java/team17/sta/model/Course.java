@@ -77,11 +77,11 @@ public class Course {
 				&& Objects.equals(term, other.term);
 		}
 
-	//Author Daniel - just for quick debugging purposes
 	@Override
 	public String toString() {
 		return "Course [courseNum=" + courseNum + ", term=" + term + ", campus=" + campus + ", creditHour=" + creditHour
-				+ ", additionalTags=" + additionalTags + ", gradeLetter=" + gradeLetter + "]";
+				+ ", additionalTags=" + additionalTags + ", gradeLetter=" + gradeLetter + ", courseTitle=" + courseTitle
+				+ "]";
 	}
 	
 	
