@@ -9,6 +9,8 @@ import team17.sta.dataaccess.CSVTranscriptReader;
 import team17.sta.dataaccess.ExcelConfigDistReader;
 import team17.sta.model.ConfigService;
 import team17.sta.model.ConfigurationReader;
+import team17.sta.model.SchemaReader;
+import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptReader;
 import team17.sta.model.TranscriptService;
 import team17.sta.ui.builders.ViewBuilder;
@@ -28,11 +30,14 @@ public class Main extends Application{
 			ConfigurationReader cReader = new ExcelConfigDistReader();
 			ConfigService cService = new ConfigService(cReader);
 			
-			ViewModel viewModel = new ViewModel(service, cService);
+			SchemaReader sReader = new ExcelConfigDistReader();
+			SchemaService sService = new SchemaService(sReader);
+			
+			ViewModel viewModel = new ViewModel(service, cService,sService);
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
 			
 			
-			Scene scene = new Scene(viewBuilder.build(), 500, 300);
+			Scene scene = new Scene(viewBuilder.build(), 500, 350);
 	        primaryStage.setTitle("Main Screen");
 	        primaryStage.setScene(scene);
 	        primaryStage.show();

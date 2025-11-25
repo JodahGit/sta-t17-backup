@@ -6,19 +6,25 @@ import java.util.List;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import team17.sta.model.ConfigService;
+import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptService;
 
 //Author - Daniel Ogunrinde
 public class ViewModel {
     private final StringProperty transcriptFileName = new SimpleStringProperty("No file selected");
     private final StringProperty configFileName = new SimpleStringProperty("No file selected");
-	
+    private final StringProperty schemaFileName = new SimpleStringProperty("No file selected");
+
+    
     private final TranscriptService transcriptService;
     private final ConfigService configService;
+    private final SchemaService schemaService;
 
-    public ViewModel(TranscriptService transcriptService, ConfigService configService) {
+
+    public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService) {
         this.transcriptService = transcriptService;
 		this.configService = configService;
+		this.schemaService = schemaService;
     }
 	
     //builder will call this method
@@ -36,7 +42,7 @@ public class ViewModel {
         }
     }
     
-    //builder will call this method
+    //builder will call this method on each button click
     public void setConfigFiles(List<File> files) {
 
         if (files != null && !files.isEmpty()) {
@@ -44,6 +50,18 @@ public class ViewModel {
             
             configService.updateConfigFile(files.get(0));
         }
+    }
+    
+    //builder will call this method on each button click
+    public void setSchemaFiles(List<File> files) {
+        if (files != null && !files.isEmpty()) {
+        	this.schemaFileName.set(files.get(0).getName());
+            schemaService.updateSchemaFile(files.get(0));
+        }
+    }
+    
+    public void saveRawDist() {
+    	
     }
     
     public StringProperty transcriptFileNameProperty() {
@@ -54,5 +72,7 @@ public class ViewModel {
         return configFileName;
     }
 	
-
+    public StringProperty schemaFileNameProperty() {
+        return schemaFileName;
+    }
 }

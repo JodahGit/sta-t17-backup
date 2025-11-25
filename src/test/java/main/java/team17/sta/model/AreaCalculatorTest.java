@@ -23,9 +23,9 @@ class AreaCalculatorTest {
 
 	@Test
 	void areaDistCountsGradesByPrefix() {
-		Course cs1 = new Course("CS2383", "FA", "FR", 3.0, "A-"); 
-        Course cs2 = new Course("CS2043", "FA", "FR", 3.0, "A-"); 
-        Course math1 = new Course("MATH1003", "FA", "FR", 4.0, "B+"); 
+		Course cs1 = new Course("CS2383", "FA", "FR","Test",3.0, "A-"); 
+        Course cs2 = new Course("CS2043", "FA", "FR","Test", 3.0, "A-"); 
+        Course math1 = new Course("MATH1003", "FA", "FR","Test", 4.0, "B+"); 
         
         ArrayList<Course> t1Courses = new ArrayList<>();
         t1Courses.add(cs1);
@@ -51,8 +51,9 @@ class AreaCalculatorTest {
         DistributionSchema fakeSchema = new FakeDistributionSchema();
         SchemaReader fakeSchRead = new FakeSchemaReader(fakeSchema);
         
+        
         File fakeXlsx = new File("test.xlsx");
-        SchemaService schSer = new SchemaService(fakeXlsx, fakeSchRead);
+        SchemaService schSer = new SchemaService(fakeSchRead);
         
         HashMap<String, int[]> result = AreaCalculator.calculateAreaDistribution(ts, schSer);
       
