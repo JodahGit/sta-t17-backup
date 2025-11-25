@@ -1,3 +1,4 @@
+
 package team17.sta.model;
 
 import java.util.ArrayList;
@@ -8,6 +9,7 @@ public class Bin {
 	
 	public Bin(String title) {
 		this.title = title;
+		values = new ArrayList<String>();
 	}
 	
 	public boolean addValue(String grade) {

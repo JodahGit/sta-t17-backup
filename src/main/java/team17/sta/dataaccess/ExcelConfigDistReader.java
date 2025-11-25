@@ -76,7 +76,7 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 		DistributionSchema schema = new DistributionSchema();
 		try (FileInputStream f = new FileInputStream(filePath);
 			Workbook workbook = new XSSFWorkbook(f);) {
-			Sheet sheet = workbook.getSheetAt(1);
+			Sheet sheet = workbook.getSheetAt(0);
 			Iterator<Row> row = sheet.iterator();
 			Row curr;
 			while (row.hasNext()) {

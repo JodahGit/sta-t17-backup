@@ -6,6 +6,7 @@ public class DistributionSchema {
 	private ArrayList<Bin> bins;
 	
 	public DistributionSchema() {
+		bins = new ArrayList<Bin>();
 	}
 	
 	public boolean addBin(Bin bin) {
