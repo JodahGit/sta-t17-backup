@@ -36,7 +36,7 @@ public class ViewModel {
         }
     }
     
-    //builder will call this method
+    //builder will call this method on each button click
     public void setConfigFiles(List<File> files) {
 
         if (files != null && !files.isEmpty()) {
@@ -44,6 +44,10 @@ public class ViewModel {
             
             configService.updateConfigFile(files.get(0));
         }
+    }
+    
+    public void saveRawDist() {
+    	
     }
     
     public StringProperty transcriptFileNameProperty() {

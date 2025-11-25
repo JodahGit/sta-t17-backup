@@ -9,6 +9,8 @@ import team17.sta.dataaccess.CSVTranscriptReader;
 import team17.sta.dataaccess.ExcelConfigDistReader;
 import team17.sta.model.ConfigService;
 import team17.sta.model.ConfigurationReader;
+import team17.sta.model.SchemaReader;
+import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptReader;
 import team17.sta.model.TranscriptService;
 import team17.sta.ui.builders.ViewBuilder;
@@ -27,6 +29,9 @@ public class Main extends Application{
 			
 			ConfigurationReader cReader = new ExcelConfigDistReader();
 			ConfigService cService = new ConfigService(cReader);
+			
+			SchemaReader sReader = new ExcelConfigDistReader();
+			SchemaService ss = new SchemaService(sReader);
 			
 			ViewModel viewModel = new ViewModel(service, cService);
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
