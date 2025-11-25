@@ -34,7 +34,7 @@ public class CSVTranscriptReader implements TranscriptReader{
 					if (!first) {
 						line = scanner.nextLine();
 						splitData = line.split(",");
-						course = new Course(splitData[2], splitData[0], splitData[1], Double.parseDouble(splitData[5]), splitData[4]);
+						course = new Course(splitData[2], splitData[0], splitData[1], splitData[3], Double.parseDouble(splitData[5]), splitData[4]);
 						
 						if (splitData.length > 6) {
 							flags = new ArrayList<String>();
@@ -91,10 +91,11 @@ public class CSVTranscriptReader implements TranscriptReader{
                         String courseID = record.get(2);
                         String section = record.get(0);
                         String term = record.get(1);
+                        String title = record.get(3);
                         double creditHours = Double.parseDouble(record.get(5)); 
                         String gradeLetter = record.get(4);
 
-                        Course course = new Course(courseID, section, term, creditHours, gradeLetter);
+                        Course course = new Course(courseID, section, term, title, creditHours, gradeLetter);
                         if (record.size() > 5) {
                             ArrayList<String> flags = new ArrayList<>();
                             for (int j = 5; j < record.size(); j++) {
