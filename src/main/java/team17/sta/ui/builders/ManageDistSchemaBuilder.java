@@ -1,6 +1,5 @@
 package team17.sta.ui.builders;
 
-import java.awt.TextField;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -15,6 +14,8 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.util.Builder;
+import javafx.scene.control.TextField;
+
 
 public class ManageDistSchemaBuilder implements Builder<Region>{
 	@Override
@@ -29,6 +30,11 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		grid.add(levelHeaderLabel(), 0, 0);
 		grid.add(nameHeaderLabel(), 0, 0);
 		grid.add(gradesHeaderLabel(), 0, 0);
+		
+		addSchemaRow(grid, 1);
+        addSchemaRow(grid, 2);
+        addSchemaRow(grid, 3);
+        addSchemaRow(grid, 4);
 				
 	}
 	
@@ -54,5 +60,19 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 
     private Node gradesHeaderLabel() {
         return new Label("Grades");
+    }
+    
+    private void addSchemaRow(GridPane grid, int rowI) {
+        TextField levelField  = new TextField();
+        TextField nameField   = new TextField();
+        TextField gradesField = new TextField();
+
+     
+        GridPane.setHgrow(nameField,   Priority.ALWAYS);
+        GridPane.setHgrow(gradesField, Priority.ALWAYS);
+
+        grid.add(levelField,  0, rowI);
+        grid.add(nameField,   1, rowI);
+        grid.add(gradesField, 2, rowI);	
     }
 }
