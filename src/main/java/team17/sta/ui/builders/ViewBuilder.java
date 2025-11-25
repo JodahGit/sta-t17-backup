@@ -21,7 +21,7 @@ import javafx.util.Builder;
 import team17.sta.model.Course;
 import team17.sta.ui.viewmodels.ViewModel;
 
-//Author - Oluwaseun Daniel Ogunrinde
+//Author - Oluwaseun Daniel Ogunrinde, Alex Benton
 public class ViewBuilder implements Builder<Region>{
 	ViewModel viewModel;
 	
@@ -29,6 +29,7 @@ public class ViewBuilder implements Builder<Region>{
 		this.viewModel = viewModel;		
 	}
 	
+	//Authors: Alex Benton, Daniel Ogunrinde
 	@Override
 	public Region build() {
 		GridPane inputGrid = new GridPane();
@@ -75,17 +76,18 @@ public class ViewBuilder implements Builder<Region>{
 
 	
 
-	//Title
+	//Authors: Daniel
 	public Node titleLabel() {
 	    Label result = new Label("Student Transcript Analyser");
 	    return result;
 	}
 	
-	//Transcript Row
+	//Authors: Daniel
 	public Node transcriptFileLabel() {
 	    return new Label("Transcript file :");
 	}
 	
+	//Authors: Daniel
 	public Node transcriptFileValue() {
 	    Label result = new Label("transcripts_2024");
 	    result.setStyle("-fx-font-family: 'Monospaced';");
@@ -93,6 +95,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel
 	public Node browseTranscriptButton() {
 	    Button result = new Button("Browse");
 	    result.setOnAction(evt-> {
@@ -110,11 +113,12 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Config Row
+	//Authors: Daniel
 	public Node programConfigLabel() {
 	    return new Label("Program Configuration :");
 	}
 	
+	//Authors: Daniel
 	public Node programConfigValue() {
 	    Label result = new Label("config.xlsx");
 	    result.setStyle("-fx-font-family: 'Monospaced';");
@@ -122,6 +126,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel
 	public Node browseConfigButton() {
 	    Button result = new Button("Browse");
 	    result.setOnAction(evt-> {
@@ -137,11 +142,12 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Cohort Row
+	//Authors: Daniel
 	public Node cohortLabel() {
 	    return new Label("Cohort / Year");
 	}
 	
+	//Authors: Daniel
 	public Node cohortComboBox() {
 	    ComboBox<String> result = new ComboBox<>();
 	    for(int i = 2025; i >= 1785; i--) {
@@ -152,7 +158,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Middle Buttons
+	//Authors: Daniel
 	public Node viewAreaDistButton() {
 	    Button result = new Button("View Area Distribution");
 	    result.setMaxWidth(Double.MAX_VALUE);
@@ -160,6 +166,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel
 	public Node viewRawDistButton() {
 	    Button result = new Button("View Raw Distribution");
 	    result.setMaxWidth(Double.MAX_VALUE);
@@ -167,7 +174,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	// Bottom Buttons
+	//Authors: Daniel
 	public Node getCohortStatsButton() {
 	    Button result = new Button("Get Cohort Stats");
 	    result.setMaxWidth(Double.MAX_VALUE);
@@ -176,6 +183,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel
 	public Node manageProgramConfigButton() {
 	    Button result = new Button("Manage Program Config");
 	    result.setMaxWidth(Double.MAX_VALUE);
@@ -184,6 +192,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel
 	public Node manageDistSchemaButton() {
 	    Button result = new Button("Manage Distribution Schema");
 	    result.setMaxWidth(Double.MAX_VALUE);
@@ -192,20 +201,25 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel, Alex
 	public Node infoLabel() {
 	    Label result = new Label();
+	    result.textProperty().bind(viewModel.dataLabelProperty());
 	    return result;
 	}
 	
+	//Authors: Alex Benton
 	public Node transcriptList() {
-		ListView<Course> dataList = new ListView<>();
+		ListView<Course> dataList = new ListView<Course>(viewModel.currentTranscript());
 		dataList.visibleProperty().bindBidirectional(viewModel.transcriptVisibilityProperty());
 		return dataList;
 	}
 	
+	//Authors: Alex Benton
 	public Node distributionList() {
 		ListView<String> dataList = new ListView<>();
 		dataList.visibleProperty().bindBidirectional(viewModel.distributionVisibilityProperty());
 		return dataList;
 	}
+	
 }

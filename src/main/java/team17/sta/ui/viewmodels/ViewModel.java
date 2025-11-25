@@ -1,13 +1,18 @@
 package team17.sta.ui.viewmodels;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import team17.sta.model.ConfigService;
+import team17.sta.model.Course;
+import team17.sta.model.Transcript;
 import team17.sta.model.TranscriptService;
 
 //Author - Daniel Ogunrinde
@@ -19,10 +24,13 @@ public class ViewModel {
 	private final BooleanProperty distributionVisibility = new SimpleBooleanProperty(false);
     private final TranscriptService transcriptService;
     private final ConfigService configService;
+    private final ObservableList<Course> currTranscript;
+    private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
 
     public ViewModel(TranscriptService transcriptService, ConfigService configService) {
         this.transcriptService = transcriptService;
 		this.configService = configService;
+		currTranscript = FXCollections.observableArrayList();
     }
 	
     //builder will call this method
@@ -37,7 +45,13 @@ public class ViewModel {
 
             File[] fileArray = files.toArray(new File[0]);
             transcriptService.updateTranscriptFiles(fileArray);
+            dataVisibility.set(true);
+            distributionVisibility.set(false);
+            dataLabel.set("Transcripts");
+            currTranscript.setAll(transcriptService.getTranscriptAt(1));
+            transcriptVisibility.set(true);
         }
+        
     }
     
     //builder will call this method
@@ -68,6 +82,14 @@ public class ViewModel {
 	
 	public BooleanProperty distributionVisibilityProperty() {
 		return distributionVisibility;
+	}
+	
+	public ObservableList<Course> currentTranscript() {
+		return currTranscript;
+	}
+	
+	public StringProperty dataLabelProperty() {
+		return dataLabel;
 	}
 	
 }

@@ -51,6 +51,10 @@ public class TranscriptService {
 		}
 		
 	}
+	public ArrayList<Course> getTranscriptAt(int i) {
+		i -= 1;
+		return transcriptList.get(i).getCourses();
+	}
 	
 	
 
