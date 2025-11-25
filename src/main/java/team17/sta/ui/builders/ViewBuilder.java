@@ -1,6 +1,7 @@
 package team17.sta.ui.builders;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import javafx.geometry.Insets;
@@ -9,6 +10,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -16,6 +18,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.util.Builder;
+import team17.sta.model.Course;
 import team17.sta.ui.viewmodels.ViewModel;
 
 //Author - Oluwaseun Daniel Ogunrinde
@@ -54,14 +57,17 @@ public class ViewBuilder implements Builder<Region>{
 		HBox manageButtons = new HBox(10, getCohortStatsButton(), manageProgramConfigButton(), manageDistSchemaButton());
 		manageButtons.setAlignment(Pos.CENTER_LEFT);
 		
+		VBox dataView = new VBox(10, infoLabel(), transcriptList(), distributionList());
+		dataView.setAlignment(Pos.CENTER);
+		dataView.visibleProperty().bindBidirectional(viewModel.dataVisibilityProperty());
+		
 		VBox result = new VBox(20, 
 		    titleLabel(), 
 		    inputGrid, 
 		    viewButtons, 
 		    manageButtons,
-		    infoLabel(),
-		    dataList()
-		);
+		    dataView
+		   );
 		
 		result.setPadding(new Insets(20));
 		return result;
@@ -187,11 +193,19 @@ public class ViewBuilder implements Builder<Region>{
 	}
 	
 	public Node infoLabel() {
-	    Label result = new Label("Info");
+	    Label result = new Label();
 	    return result;
 	}
-	private Node dataList() {
-		// TODO Auto-generated method stub
-		return null;
+	
+	public Node transcriptList() {
+		ListView<Course> dataList = new ListView<>();
+		dataList.visibleProperty().bindBidirectional(viewModel.transcriptVisibilityProperty());
+		return dataList;
+	}
+	
+	public Node distributionList() {
+		ListView<String> dataList = new ListView<>();
+		dataList.visibleProperty().bindBidirectional(viewModel.distributionVisibilityProperty());
+		return dataList;
 	}
 }
