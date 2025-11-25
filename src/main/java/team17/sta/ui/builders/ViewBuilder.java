@@ -59,12 +59,15 @@ public class ViewBuilder implements Builder<Region>{
 		    inputGrid, 
 		    viewButtons, 
 		    manageButtons,
-		    infoLabel()
+		    infoLabel(),
+		    dataList()
 		);
 		
 		result.setPadding(new Insets(20));
 		return result;
 	}
+
+	
 
 	//Title
 	public Node titleLabel() {
@@ -144,49 +147,51 @@ public class ViewBuilder implements Builder<Region>{
 	}
 	
 	//Middle Buttons
-		public Node viewAreaDistButton() {
-		    Button result = new Button("View Area Distribution");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		public Node viewRawDistButton() {
-		    Button result = new Button("View Raw Distribution");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		// Bottom Buttons
-		public Node getCohortStatsButton() {
-		    Button result = new Button("Get Cohort Stats");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    result.setPrefWidth(0);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		public Node manageProgramConfigButton() {
-		    Button result = new Button("Manage Program Config");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    result.setPrefWidth(0);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		public Node manageDistSchemaButton() {
-		    Button result = new Button("Manage Distribution Schema");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    result.setPrefWidth(0);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		public Node infoLabel() {
-		    Label result = new Label("Info");
-		    return result;
-		}
+	public Node viewAreaDistButton() {
+	    Button result = new Button("View Area Distribution");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
 	
-
+	public Node viewRawDistButton() {
+	    Button result = new Button("View Raw Distribution");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
+	
+	// Bottom Buttons
+	public Node getCohortStatsButton() {
+	    Button result = new Button("Get Cohort Stats");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    result.setPrefWidth(0);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
+	
+	public Node manageProgramConfigButton() {
+	    Button result = new Button("Manage Program Config");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    result.setPrefWidth(0);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
+	
+	public Node manageDistSchemaButton() {
+	    Button result = new Button("Manage Distribution Schema");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    result.setPrefWidth(0);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
+	
+	public Node infoLabel() {
+	    Label result = new Label("Info");
+	    return result;
+	}
+	private Node dataList() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
