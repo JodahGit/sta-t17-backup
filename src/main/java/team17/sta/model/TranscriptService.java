@@ -18,9 +18,8 @@ public class TranscriptService {
 	//the sync method will get all the files currently(most recent) in the browse tab
 	//and pass it to the transcript reader.
 	public void syncTranscriptList() {
-		if(transcriptList!= null)return;
+		//if(transcriptList!= null)return;
 		transcriptList = tReader.readTranscripts(filepaths);
-		System.out.println(":" + transcriptList.size());
 	}
 	
 	//Author Daniel
@@ -28,13 +27,10 @@ public class TranscriptService {
 	public void updateTranscriptFiles(File[] filepaths) {
 		if(filepaths != null && filepaths.length > 0) {
 			this.filepaths = filepaths;
-			for(int i = 0; i < filepaths.length; i++) {
-				System.out.println(filepaths[i].getName());
-			}
 			
 			//the 2 lines below are only for quick debugging
 			syncTranscriptList();
-			//tempTestTranscriptReader();
+			tempTestTranscriptReader();
 		}
 	}
 	

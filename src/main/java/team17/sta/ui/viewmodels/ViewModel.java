@@ -5,6 +5,7 @@ import java.util.List;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import team17.sta.model.ConfigService;
 import team17.sta.model.TranscriptService;
 
 //Author - Daniel Ogunrinde
@@ -13,9 +14,11 @@ public class ViewModel {
     private final StringProperty configFileName = new SimpleStringProperty("No file selected");
 	
     private final TranscriptService transcriptService;
+    private final ConfigService configService;
 
-    public ViewModel(TranscriptService transcriptService) {
+    public ViewModel(TranscriptService transcriptService, ConfigService configService) {
         this.transcriptService = transcriptService;
+		this.configService = configService;
     }
 	
     //builder will call this method
@@ -33,17 +36,13 @@ public class ViewModel {
         }
     }
     
+    //builder will call this method
     public void setConfigFiles(List<File> files) {
 
         if (files != null && !files.isEmpty()) {
-            if (files.size() == 1) {
-                this.configFileName.set(files.get(0).getName());
-            } else {
-                this.configFileName.set(files.size() + " files selected");
-            }
-
-            //File[] fileArray = files.toArray(new File[0]);
-            //fix config logic here
+        	this.configFileName.set(files.get(0).getName());
+            
+            configService.updateConfigFile(files.get(0));
         }
     }
     

@@ -6,6 +6,9 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import team17.sta.dataaccess.CSVTranscriptReader;
+import team17.sta.dataaccess.ExcelConfigDistReader;
+import team17.sta.model.ConfigService;
+import team17.sta.model.ConfigurationReader;
 import team17.sta.model.TranscriptReader;
 import team17.sta.model.TranscriptService;
 import team17.sta.ui.builders.ViewBuilder;
@@ -21,7 +24,11 @@ public class Main extends Application{
 			
 			TranscriptReader reader = new CSVTranscriptReader();
 			TranscriptService service = new TranscriptService(reader);
-			ViewModel viewModel = new ViewModel(service);
+			
+			ConfigurationReader cReader = new ExcelConfigDistReader();
+			ConfigService cService = new ConfigService(cReader);
+			
+			ViewModel viewModel = new ViewModel(service, cService);
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
 			
 			

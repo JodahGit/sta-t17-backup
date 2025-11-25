@@ -103,9 +103,7 @@ public class CSVTranscriptReader implements TranscriptReader{
                             course.setAdditionalTags(flags);
                         }
                         
-                        courseList.add(course);
-                        System.out.println(course.toString());
-                        
+                        courseList.add(course);                        
                     } catch (NumberFormatException e) {
                     	System.out.println("=======>" + record.get(5) + ": No " + record.getRecordNumber());
                         e.printStackTrace();
