@@ -96,9 +96,9 @@ public class CSVTranscriptReader implements TranscriptReader{
                         String gradeLetter = record.get(4);
 
                         Course course = new Course(courseID, section, term, title, creditHours, gradeLetter);
-                        if (record.size() > 5) {
+                        if (record.size() > 6) {
                             ArrayList<String> flags = new ArrayList<>();
-                            for (int j = 5; j < record.size(); j++) {
+                            for (int j = 6; j < record.size(); j++) {
                                 flags.add(record.get(j).trim()); 
                             }
                             course.setAdditionalTags(flags);
