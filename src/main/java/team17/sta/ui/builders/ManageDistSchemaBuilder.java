@@ -35,6 +35,9 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         addSchemaRow(grid, 2);
         addSchemaRow(grid, 3);
         addSchemaRow(grid, 4);
+        
+        HBox buttonsRow = new HBox(10, addButton(), removeButton(), saveButton(), saveAsButton());
+        buttonsRow.setAlignment(Pos.CENTER_LEFT);
 				
 	}
 	
@@ -74,5 +77,27 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         grid.add(levelField,  0, rowI);
         grid.add(nameField,   1, rowI);
         grid.add(gradesField, 2, rowI);	
+    }
+    
+    private Node addButton() {
+        Button b = new Button("Add");
+        // ...
+        return b;
+    }
+    
+    private Node removeButton() {
+        Button b = new Button("Remove");
+        // ...
+        return b;
+    }
+    private Node saveButton() {
+        Button b = new Button("Save");
+        // ...
+        return b;
+    }
+    private Node saveAsButton() {
+        Button b = new Button("Save As");
+        // ...
+        return b;
     }
 }
