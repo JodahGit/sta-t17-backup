@@ -5,9 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import team17.sta.model.ConfigService;
@@ -26,6 +29,7 @@ public class ViewModel {
     private final ConfigService configService;
     private final ObservableList<Course> currTranscript;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
+    private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
 
     public ViewModel(TranscriptService transcriptService, ConfigService configService) {
         this.transcriptService = transcriptService;
@@ -49,6 +53,7 @@ public class ViewModel {
             distributionVisibility.set(false);
             dataLabel.set("Transcripts");
             currTranscript.setAll(transcriptService.getTranscriptAt(1));
+            numTranscripts.set(transcriptService.getNumTranscripts());
             transcriptVisibility.set(true);
         }
         
@@ -90,6 +95,14 @@ public class ViewModel {
 	
 	public StringProperty dataLabelProperty() {
 		return dataLabel;
+	}
+
+	public IntegerProperty numTranscriptsProperty() {
+		return numTranscripts;
+	}
+
+	public void getTranscript(int newVal) {
+		currTranscript.setAll(transcriptService.getTranscriptAt(newVal));
 	}
 	
 }

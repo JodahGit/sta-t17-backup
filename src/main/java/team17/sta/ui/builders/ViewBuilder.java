@@ -4,6 +4,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -11,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Slider;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -58,7 +61,7 @@ public class ViewBuilder implements Builder<Region>{
 		HBox manageButtons = new HBox(10, getCohortStatsButton(), manageProgramConfigButton(), manageDistSchemaButton());
 		manageButtons.setAlignment(Pos.CENTER_LEFT);
 		
-		VBox dataView = new VBox(10, infoLabel(), transcriptList(), distributionList());
+		VBox dataView = new VBox(10, infoLabel(), transcriptList(), distributionList(), tranSlider());
 		dataView.setAlignment(Pos.CENTER);
 		dataView.visibleProperty().bindBidirectional(viewModel.dataVisibilityProperty());
 		
@@ -220,6 +223,21 @@ public class ViewBuilder implements Builder<Region>{
 		ListView<String> dataList = new ListView<>();
 		dataList.visibleProperty().bindBidirectional(viewModel.distributionVisibilityProperty());
 		return dataList;
+	}
+	
+	//Authors: Alex Benton
+	public Node tranSlider() {
+		Slider slider = new Slider();
+		slider.visibleProperty().bind(viewModel.transcriptVisibilityProperty());
+		slider.maxProperty().bind(viewModel.numTranscriptsProperty());
+		slider.setMin(1);
+		slider.valueProperty().addListener(new ChangeListener<Number>() {
+				@Override 
+				public void changed(ObservableValue<? extends Number> observable, Number old, Number newVal) {
+					viewModel.getTranscript(newVal.intValue());
+				}
+			});
+		return slider;
 	}
 	
 }
