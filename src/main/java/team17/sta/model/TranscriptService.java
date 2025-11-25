@@ -18,6 +18,7 @@ public class TranscriptService {
 	//the sync method will get all the files currently(most recent) in the browse tab
 	//and pass it to the transcript reader.
 	public void syncTranscriptList() {
+		if(transcriptList!= null)return;
 		transcriptList = tReader.readTranscripts(filepaths);
 		System.out.println(":" + transcriptList.size());
 	}
@@ -32,7 +33,7 @@ public class TranscriptService {
 			}
 			
 			//the 2 lines below are only for quick debugging
-			//syncTranscriptList();
+			syncTranscriptList();
 			//tempTestTranscriptReader();
 		}
 	}

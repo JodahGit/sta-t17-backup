@@ -1,18 +1,25 @@
 package team17.sta.dataaccess;
 import java.util.ArrayList;
 import java.util.Scanner;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
 import team17.sta.model.Course;
 import team17.sta.model.Transcript;
 import team17.sta.model.TranscriptReader;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.Reader;
 
-//Authors: Alex Benton, Charlie Clayman
+//Authors: Alex Benton, Charlie Clayman, Daniel Ogunrinde
 public class CSVTranscriptReader implements TranscriptReader{	
 		
+	
 	//Authors: Charlie Clayman, Alex Benton
-	public ArrayList<Transcript> readTranscripts(File[] filePaths) {
+	public ArrayList<Transcript> readTranscriptsOld(File[] filePaths) {
 		ArrayList<Transcript> transcriptList = new ArrayList<>();
 		ArrayList<Course> courseList = new ArrayList<Course>();
 		boolean first = true;
@@ -36,6 +43,7 @@ public class CSVTranscriptReader implements TranscriptReader{
 							}
 							course.setAdditionalTags(flags);
 						}
+						
 						courseList.add(course);
 					}
 				}
@@ -48,4 +56,65 @@ public class CSVTranscriptReader implements TranscriptReader{
 		} 
 		return transcriptList;
 	}
+	
+	// Authors: Daniel Ogunrinde
+	//created an updated file reader based on previous version
+	//this method fixes the infinite loop issue in the the previous method
+	//in addition, this method fixes the bug with the comma sperated values 
+	//when a course has a comma in between
+	//Note: this fix uses the csv commons librabry
+    public ArrayList<Transcript> readTranscripts(File[] filePaths) {
+        ArrayList<Transcript> transcriptList = new ArrayList<>();
+
+        for (File filePath : filePaths) {
+            ArrayList<Course> courseList = new ArrayList<>();
+
+            try (Reader reader = new FileReader(filePath)) {
+                
+                @SuppressWarnings("deprecation")
+				CSVFormat format = CSVFormat.Builder.create()
+                                         .setDelimiter(',')
+                                         .setQuote('"')
+                                         .setIgnoreEmptyLines(true)
+                                         .setSkipHeaderRecord(true)
+                                         .build();
+
+                CSVParser parser = format.parse(reader);
+            		
+                for (CSVRecord record : parser) {
+                    
+                    try {
+                        String courseID = record.get(2);
+                        String section = record.get(0);
+                        String term = record.get(1);
+                        double creditHours = Double.parseDouble(record.get(5)); 
+                        String gradeLetter = record.get(4);
+
+                        Course course = new Course(courseID, section, term, creditHours, gradeLetter);
+                        if (record.size() > 5) {
+                            ArrayList<String> flags = new ArrayList<>();
+                            for (int j = 5; j < record.size(); j++) {
+                                flags.add(record.get(j).trim()); 
+                            }
+                            course.setAdditionalTags(flags);
+                        }
+                        
+                        courseList.add(course);
+                        System.out.println(course.toString());
+                        
+                    } catch (NumberFormatException e) {
+                        e.printStackTrace();
+                    }
+                }
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            } catch (IOException e) {
+                e.printStackTrace(); 
+            }
+            
+            Transcript transcript = new Transcript(courseList);
+            transcriptList.add(transcript);
+        }
+        return transcriptList;
+    }
 }
