@@ -82,9 +82,9 @@ public class Course {
 	public String toString() {
 		String tagsList = "";
 		for (String tag : additionalTags) {
-			tagsList += " |" + tag;
+			tagsList = tagsList + " | " + tag;
 		}
-		return String.format("%7s | %2s | %9s | %30s | %-3s | %.1f%s", 
+		return String.format("%-7s | %-2s | %-9s | %-30s | %-3s | %.1f%s", 
 				term, campus, courseNum, courseTitle, gradeLetter, creditHour, tagsList);
 	}
 	
