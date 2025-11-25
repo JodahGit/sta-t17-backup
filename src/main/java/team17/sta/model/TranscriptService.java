@@ -58,6 +58,11 @@ public class TranscriptService {
 		return transcriptList.get(i).getCourses();
 	}
 	
+	//Authors: Alex Benton
+	public int getNumTranscripts() {
+		return transcriptList.size();
+	}
+	
 	
 
 }
