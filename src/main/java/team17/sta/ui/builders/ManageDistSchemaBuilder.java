@@ -26,7 +26,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		 
 		GridPane grid = new GridPane();
 		grid.setHgap(10);
-		grid.setVgap(10);
+		grid.setVgap(5);
 		
 		ColumnConstraints col0 = new ColumnConstraints();    
         ColumnConstraints col1 = new ColumnConstraints();    
@@ -35,8 +35,8 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         col2.setHgrow(Priority.ALWAYS);
         grid.getColumnConstraints().addAll(col0, col1, col2);
 		
-		grid.add(levelHeaderLabel(), 0, 0);
-		grid.add(nameHeaderLabel(), 1, 0);
+		grid.add(levelHeaderLabel(), 0, 1);
+		grid.add(nameHeaderLabel(), 1, 1);
 		grid.add(gradesHeaderLabel(), 2, 0);
 		
 		addSchemaRow(grid, 1);
