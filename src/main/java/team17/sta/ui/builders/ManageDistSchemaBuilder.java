@@ -7,6 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -25,7 +26,14 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		 
 		GridPane grid = new GridPane();
 		grid.setHgap(10);
-		grid.setVgap(5);
+		grid.setVgap(10);
+		
+		ColumnConstraints col0 = new ColumnConstraints();    
+        ColumnConstraints col1 = new ColumnConstraints();    
+        ColumnConstraints col2 = new ColumnConstraints();   
+        col1.setHgrow(Priority.ALWAYS);
+        col2.setHgrow(Priority.ALWAYS);
+        grid.getColumnConstraints().addAll(col0, col1, col2);
 		
 		grid.add(levelHeaderLabel(), 0, 0);
 		grid.add(nameHeaderLabel(), 1, 0);
@@ -36,8 +44,18 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         addSchemaRow(grid, 3);
         addSchemaRow(grid, 4);
         
-        HBox buttonsRow = new HBox(10, addButton(), removeButton(), saveButton(), saveAsButton());
-        buttonsRow.setAlignment(Pos.CENTER_LEFT);
+        TextField nameField   = new TextField();
+        TextField gradesField = new TextField();
+        GridPane.setHgrow(nameField,   Priority.ALWAYS);
+        GridPane.setHgrow(gradesField, Priority.ALWAYS);
+        grid.add(nameField, 1, 1);
+        grid.add(gradesField, 2, 1);
+        
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        
+        HBox buttonsRow = new HBox(10, spacer, addButton(), removeButton(), saveButton(), saveAsButton());
+        buttonsRow.setAlignment(Pos.CENTER_RIGHT);
         
         VBox result = new VBox(20,
                 titleLabel(),
@@ -80,16 +98,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
     
     private void addSchemaRow(GridPane grid, int rowI) {
         TextField levelField  = new TextField();
-        TextField nameField   = new TextField();
-        TextField gradesField = new TextField();
-
-     
-        GridPane.setHgrow(nameField,   Priority.ALWAYS);
-        GridPane.setHgrow(gradesField, Priority.ALWAYS);
-
-        grid.add(levelField,  0, rowI);
-        grid.add(nameField,   1, rowI);
-        grid.add(gradesField, 2, rowI);	
+        grid.add(levelField, 0, rowI);	
     }
     
     private Node addButton() {
