@@ -10,12 +10,14 @@ public class Course {
 	private double creditHour;
 	private ArrayList<String> additionalTags;
 	private String gradeLetter;
+	private String courseTitle;
 
 	//Author Judah Dairo
-	public Course(String courseNum, String term, String campus, double creditHour, String gradeLetter) {
+	public Course(String courseNum, String term, String campus, String title, double creditHour, String gradeLetter) {
 		this.courseNum = courseNum;
 		this.term = term;
 		this.campus = campus;
+		this.courseTitle = title;
 		this.creditHour = creditHour;
 		this.gradeLetter = gradeLetter;
 		additionalTags = new ArrayList<String>();
@@ -50,6 +52,10 @@ public class Course {
 		return gradeLetter;
 	}
 	
+	public String getCourseTitle() {
+		return courseTitle;
+	}
+	
 	//Author Judah Dairo- hashcode and equals
 	@Override
 	public int hashCode() {
@@ -71,11 +77,11 @@ public class Course {
 				&& Objects.equals(term, other.term);
 		}
 
-	//Author Daniel - just for quick debugging purposes
 	@Override
 	public String toString() {
 		return "Course [courseNum=" + courseNum + ", term=" + term + ", campus=" + campus + ", creditHour=" + creditHour
-				+ ", additionalTags=" + additionalTags + ", gradeLetter=" + gradeLetter + "]";
+				+ ", additionalTags=" + additionalTags + ", gradeLetter=" + gradeLetter + ", courseTitle=" + courseTitle
+				+ "]";
 	}
 	
 	

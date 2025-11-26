@@ -23,7 +23,7 @@ public class ViewBuilder implements Builder<Region>{
 	ViewModel viewModel;
 	
 	public ViewBuilder(ViewModel viewModel)	{	
-		this.viewModel = viewModel;		
+		this.viewModel = viewModel;
 	}
 	
 	@Override
@@ -42,9 +42,14 @@ public class ViewBuilder implements Builder<Region>{
 		inputGrid.add(programConfigValue(), 1, 1);
 		inputGrid.add(browseConfigButton(), 2, 1);
 		
+		//Schema Row
+		inputGrid.add(schemaConfigLabel(), 0, 2);
+		inputGrid.add(schemaConfigValue(), 1, 2);
+		inputGrid.add(browseSchemaButton(), 2, 2);
+		
 		//Cohortt Row
-		inputGrid.add(cohortLabel(), 0, 2);
-		inputGrid.add(cohortComboBox(), 1, 2);
+		inputGrid.add(cohortLabel(), 0, 3);
+		inputGrid.add(cohortComboBox(), 1, 3);
 		
 		//Middle Section
 		HBox viewButtons = new HBox(20, viewAreaDistButton(), viewRawDistButton());
@@ -74,7 +79,7 @@ public class ViewBuilder implements Builder<Region>{
 	
 	//Transcript Row
 	public Node transcriptFileLabel() {
-	    return new Label("Transcript file :");
+	    return new Label("Transcript files :");
 	}
 	
 	public Node transcriptFileValue() {
@@ -123,6 +128,32 @@ public class ViewBuilder implements Builder<Region>{
 	    	List<File> selectedFiles = fileChooser.showOpenMultipleDialog(result.getScene().getWindow());
 	    	if(selectedFiles != null && !selectedFiles.isEmpty()) {
 	    		viewModel.setConfigFiles(selectedFiles);
+	    	}
+	    });		
+	    return result;
+	}
+	
+	//Schema Row
+	public Node schemaConfigLabel() {
+	    return new Label("Schema File :");
+	}
+	
+	public Node schemaConfigValue() {
+	    Label result = new Label("schema.xlsx");
+	    result.setStyle("-fx-font-family: 'Monospaced';");
+	    result.textProperty().bind(viewModel.schemaFileNameProperty());
+	    return result;
+	}
+	
+	public Node browseSchemaButton() {
+	    Button result = new Button("Browse");
+	    result.setOnAction(evt-> {
+	    	FileChooser fileChooser = new FileChooser();
+	    	fileChooser.setTitle("Select Schema File");
+
+	    	List<File> selectedFiles = fileChooser.showOpenMultipleDialog(result.getScene().getWindow());
+	    	if(selectedFiles != null && !selectedFiles.isEmpty()) {
+	    		viewModel.setSchemaFiles(selectedFiles);
 	    	}
 	    });		
 	    return result;
