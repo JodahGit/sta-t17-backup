@@ -38,8 +38,21 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         
         HBox buttonsRow = new HBox(10, addButton(), removeButton(), saveButton(), saveAsButton());
         buttonsRow.setAlignment(Pos.CENTER_LEFT);
+        
+        VBox result = new VBox(20,
+                titleLabel(),
+                currentSchemaRow,
+                grid,
+                buttonsRow
+        );
+        result.setPadding(new Insets(20));
+        return result;
 				
 	}
+	
+	private Node titleLabel() {
+        return new Label("Manage Distribution Schema");
+    }
 	
 	private Node currentSchemaLabel() {
         return new Label("Current Schema:");
@@ -90,14 +103,18 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         // ...
         return b;
     }
+    
     private Node saveButton() {
         Button b = new Button("Save");
         // ...
         return b;
     }
+    
     private Node saveAsButton() {
         Button b = new Button("Save As");
         // ...
         return b;
     }
+    
+    
 }
