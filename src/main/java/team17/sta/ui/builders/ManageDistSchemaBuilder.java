@@ -48,14 +48,12 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         TextField gradesField = new TextField();
         GridPane.setHgrow(nameField,   Priority.ALWAYS);
         GridPane.setHgrow(gradesField, Priority.ALWAYS);
-        grid.add(nameField, 1, 1);
-        grid.add(gradesField, 2, 1);
+        grid.add(nameField, 1, 2);
+        grid.add(gradesField, 2, 2);
         
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
         
-        HBox buttonsRow = new HBox(10, spacer, addButton(), removeButton(), saveButton(), saveAsButton());
-        buttonsRow.setAlignment(Pos.CENTER_RIGHT);
+        HBox buttonsRow = new HBox(10, addButton(), removeButton(), saveButton(), saveAsButton());
+        buttonsRow.setAlignment(Pos.CENTER);
         
         VBox result = new VBox(20,
                 titleLabel(),
