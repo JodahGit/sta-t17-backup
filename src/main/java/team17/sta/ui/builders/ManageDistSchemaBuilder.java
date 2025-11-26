@@ -28,8 +28,8 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		grid.setVgap(5);
 		
 		grid.add(levelHeaderLabel(), 0, 0);
-		grid.add(nameHeaderLabel(), 0, 0);
-		grid.add(gradesHeaderLabel(), 0, 0);
+		grid.add(nameHeaderLabel(), 1, 0);
+		grid.add(gradesHeaderLabel(), 2, 0);
 		
 		addSchemaRow(grid, 1);
         addSchemaRow(grid, 2);
