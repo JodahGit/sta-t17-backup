@@ -11,10 +11,11 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import team17.sta.model.DistWriter;
 
+//Author - Daniel Ogunrinde
 public class ExcelDistWriter implements DistWriter{
 
 	@Override
-	public void writeRawDist(HashMap<String, int[]> rawDist) {
+	public Workbook writeRawDist(HashMap<String, int[]> rawDist) {
         Workbook wb = new XSSFWorkbook();
         Sheet sheet = wb.createSheet("RawDistribution");
 		
@@ -39,7 +40,7 @@ public class ExcelDistWriter implements DistWriter{
         for (int c = 0; c < 3; c++){ 
             sheet.autoSizeColumn(c); 
         }
-        
+        /*
         try (FileOutputStream fos = new FileOutputStream("RawDist.xlsx")){
             wb.write(fos);
         }
@@ -52,9 +53,10 @@ public class ExcelDistWriter implements DistWriter{
         } 
         catch (IOException e){ 
             e.printStackTrace();
-        }
+        }*/
         
         System.out.println("Wrote to RawDist.xlsx");
+        return wb;
 	}
 
 }

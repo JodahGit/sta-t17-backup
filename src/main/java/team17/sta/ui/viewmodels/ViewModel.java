@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
+import org.apache.poi.ss.usermodel.Workbook;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import team17.sta.model.CalculateRawDistribution;
@@ -65,7 +67,7 @@ public class ViewModel {
             schemaService.updateSchemaFile(files.get(0));
         }
     }
-    
+    /*
     public void saveRawDist() {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
@@ -76,6 +78,15 @@ public class ViewModel {
     	}
     	
     	distWriter.writeRawDist(out);
+    	
+    }*/
+    
+    public Workbook saveRawDist() {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+    	
+		HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
+    	return distWriter.writeRawDist(out);
     	
     }
     
