@@ -11,14 +11,9 @@ public class GetCorhortInfo {
 	private final String engineeringName = "ENG-1";
 	private final int cohortDataSize = 6;
 	
+	public GetCorhortInfo() {};
+	
 	// Contributing Authors: Charlie Clayman
-	/* [0] is totalStudents
-	 * [1] is totalCoop
-	 * [2] is totalFredericton
-	 * [3] is totalSaintJohn
-	 * [4] is totalSWE
-	 * [5] is totalENG1
-	*/
 	public CohortData getCohortData(TranscriptService ts) {
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> cohortDataByYear = new HashMap<String, int[]>();
