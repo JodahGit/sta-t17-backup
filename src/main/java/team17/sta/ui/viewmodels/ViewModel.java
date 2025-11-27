@@ -1,11 +1,16 @@
 package team17.sta.ui.viewmodels;
 
 import java.io.File;
+import java.util.HashMap;
 import java.util.List;
+
+import org.apache.poi.ss.usermodel.Workbook;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import team17.sta.model.CalculateRawDistribution;
 import team17.sta.model.ConfigService;
+import team17.sta.model.DistWriter;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptService;
 
@@ -19,12 +24,14 @@ public class ViewModel {
     private final TranscriptService transcriptService;
     private final ConfigService configService;
     private final SchemaService schemaService;
+    private final DistWriter distWriter;
 
 
-    public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService) {
+    public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService, DistWriter dw) {
         this.transcriptService = transcriptService;
 		this.configService = configService;
 		this.schemaService = schemaService;
+		this.distWriter = dw;
     }
 	
     //builder will call this method
@@ -59,8 +66,26 @@ public class ViewModel {
             schemaService.updateSchemaFile(files.get(0));
         }
     }
-    
+    /*
     public void saveRawDist() {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+
+    	HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
+    	for(String key:out.keySet()) {
+    		System.out.println(key + " =   \t" + Arrays.toString(out.get(key)));
+    	}
+    	
+    	distWriter.writeRawDist(out);
+    	
+    }*/
+    
+    public Workbook saveRawDist() {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+    	
+		HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
+    	return distWriter.writeRawDist(out);
     	
     }
     
