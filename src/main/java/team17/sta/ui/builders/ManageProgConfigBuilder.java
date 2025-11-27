@@ -46,4 +46,16 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 	        list.setPrefHeight(200);
 	        return list;
 	    }
+		
+		private Node courseLabel() {
+	        return new Label("Course Number");
+	    }
+
+	    private Node areaLabel() {
+	        return new Label("Area");
+	    }
+
+	    private Node noteLabel() {
+	        return new Label("Replacement(If Any)");
+	    }
 }
