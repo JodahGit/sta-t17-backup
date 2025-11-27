@@ -1,7 +1,6 @@
 package team17.sta.ui.viewmodels;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 

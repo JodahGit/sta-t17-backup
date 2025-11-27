@@ -1,7 +1,5 @@
 package team17.sta.dataaccess;
 
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.HashMap;
 
 import org.apache.poi.ss.usermodel.Row;
@@ -41,6 +39,7 @@ public class ExcelDistWriter implements DistWriter{
             sheet.autoSizeColumn(c); 
         }
         /*
+        // this is temporarily disabled because the wb is being closed in the model
         try (FileOutputStream fos = new FileOutputStream("RawDist.xlsx")){
             wb.write(fos);
         }
