@@ -6,7 +6,7 @@ import java.util.HashMap;
 //Authors: Judah Dairo Daniel Ogunrinde Alex benton
 public class CalculateRawDistribution {
 	
-	//Authors: Judah Dairo Daniel Ogunrinde 
+	//Authors: Judah Dairo Daniel Ogunrinde Alex Benton
 	public static HashMap<String, int[]> calculateRawDistribution(TranscriptService ts, SchemaService ss, ConfigService cs) {
 		
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
