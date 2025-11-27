@@ -114,7 +114,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
     }
 
     private Node replacementLabel() {
-        return new Label("Replacement(If Any)");
+        return new Label("Replacement (If Any)");
     }
     
     private Node addButton() {
