@@ -1,26 +1,15 @@
 package team17.sta.ui.builders;
 
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.control.ComboBox;
-import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;
 import javafx.util.Builder;
 import team17.sta.model.CohortData;
 import team17.sta.model.GetCorhortInfo;
 import team17.sta.model.TranscriptService;
-import javafx.scene.control.TextField;
 
 public class CohortBuilder implements Builder<Region> {
 	private final String STUDENTS_DEFAULT_TEXT = "Total Students: ";
