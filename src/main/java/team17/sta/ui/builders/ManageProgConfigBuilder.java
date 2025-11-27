@@ -26,67 +26,68 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(5);
+	}
 		
-		private Node titleLabel() {
-	        return new Label("Manage Program Configuration");
-	    }
+	private Node titleLabel() {
+        return new Label("Manage Program Configuration");
+    }
 		
-		private Node currentConfigLabel() {
-	        return new Label("Current Config:");
-	    }
+	private Node currentConfigLabel() {
+        return new Label("Current Config:");
+    }
 		
-		private Node currentConfigField() {
-	        TextField text = new TextField();
-	        text.setEditable(false);
-	        text.setPrefColumnCount(25);
-	        text.setText("No config selected");
-	        return text;
-	    }
+	private Node currentConfigField() {
+        TextField text = new TextField();
+        text.setEditable(false);
+        text.setPrefColumnCount(25);
+        text.setText("No config selected");
+        return text;
+    }
 		
-		private Node configHeaderLabel() {
-	        return new Label("Program");
-	    }
+	private Node configHeaderLabel() {
+        return new Label("Program");
+    }
 		
-		private Node configListView() {
-	        ListView<String> list = new ListView<>();
-	        list.setStyle("-fx-font-family: 'Courier New';");
-	        list.setPrefHeight(200);
-	        return list;
-	    }
+	private Node configListView() {
+        ListView<String> list = new ListView<>();
+        list.setStyle("-fx-font-family: 'Courier New';");
+        list.setPrefHeight(200);
+        return list;
+    }
 		
-		private Node courseLabel() {
-	        return new Label("Course Number");
-	    }
+	private Node courseLabel() {
+        return new Label("Course Number");
+    }
 
-	    private Node areaLabel() {
-	        return new Label("Area");
-	    }
+    private Node areaLabel() {
+        return new Label("Area");
+    }
 
-	    private Node noteLabel() {
-	        return new Label("Replacement(If Any)");
-	    }
-	    
-	    private Node addButton() {
-	        Button b = new Button("Add");
-	        // ...
-	        return b;
-	    }
+    private Node noteLabel() {
+        return new Label("Replacement(If Any)");
+    }
+    
+    private Node addButton() {
+        Button b = new Button("Add");
+        // ...
+        return b;
+    }
 
-	    private Node removeButton() {
-	        Button b = new Button("Remove");
-	        // ...
-	        return b;
-	    }
+    private Node removeButton() {
+        Button b = new Button("Remove");
+        // ...
+        return b;
+    }
 
-	    private Node saveButton() {
-	        Button b = new Button("Save");
-	        // ...
-	        return b;
-	    }
+    private Node saveButton() {
+        Button b = new Button("Save");
+        // ...
+        return b;
+    }
 
-	    private Node saveAsButton() {
-	        Button b = new Button("Save As");
-	        // ...
-	        return b;
-	    }
+    private Node saveAsButton() {
+        Button b = new Button("Save As");
+        // ...
+        return b;
+    }
 }
