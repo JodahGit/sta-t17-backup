@@ -29,33 +29,34 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		
 		ColumnConstraints col0 = new ColumnConstraints();    
         ColumnConstraints col1 = new ColumnConstraints();    
-        ColumnConstraints col2 = new ColumnConstraints();   
+        ColumnConstraints col2 = new ColumnConstraints();
+        ColumnConstraints col3 = new ColumnConstraints();
+        
         col1.setHgrow(Priority.ALWAYS);
         col2.setHgrow(Priority.ALWAYS);
-        grid.getColumnConstraints().addAll(col0, col1, col2);
+        grid.getColumnConstraints().addAll(col0, col1, col2, col3);
 		
-		grid.add(levelHeaderLabel(), 0, 1);
-		grid.add(nameHeaderLabel(), 1, 1);
-		grid.add(gradesHeaderLabel(), 2, 0);
+		grid.add(levelHeaderLabel(), 0, 0);
 		
 		//CHANGING TO SHOW LIST INSTEAD
 		Node schemaList= schemaListView();
-		GridPane.setColumnSpan(schemaList, 3);
+		GridPane.setColumnSpan(schemaList, 4);
 		grid.add(schemaList, 0, 1);
 		
-		/**
-		addSchemaRow(grid, 1);
-        addSchemaRow(grid, 2);
-        addSchemaRow(grid, 3);
-        addSchemaRow(grid, 4);
-        
-        TextField nameField   = new TextField();
+		
+		TextField nameField   = new TextField();
         TextField gradesField = new TextField();
-        GridPane.setHgrow(nameField,   Priority.ALWAYS);
+		
+		grid.add(nameHeaderLabel(), 1, 1);
+		grid.add(gradesHeaderLabel(), 2, 0);
+		GridPane.setHgrow(nameField,   Priority.ALWAYS);
         GridPane.setHgrow(gradesField, Priority.ALWAYS);
+        
+        grid.add(nameHeaderLabel(), 0, 2);
         grid.add(nameField, 1, 2);
-        grid.add(gradesField, 2, 2);
-        **/
+        grid.add(gradesHeaderLabel(), 2, 2);
+        grid.add(gradesField, 3, 2);
+        
         
         HBox buttonsRow = new HBox(10, addButton(), removeButton(), saveButton(), saveAsButton());
         buttonsRow.setAlignment(Pos.CENTER);
@@ -99,13 +100,6 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         return new Label("Grades");
     }
     
-    /**
-    private void addSchemaRow(GridPane grid, int rowI) {
-        TextField levelField  = new TextField();
-        grid.add(levelField, 0, rowI);	
-    }
-    **/
-    
     private Node schemaListView() {
     	ListView<String> list = new ListView<>();
     	list.setStyle("-fx-font-family: 'Courier New';");
@@ -138,6 +132,4 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         // ...
         return b;
     }
-    
-    
 }
