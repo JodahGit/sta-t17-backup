@@ -22,8 +22,19 @@ import team17.sta.model.GetCorhortInfo;
 import javafx.scene.control.TextField;
 
 public class CohortBuilder implements Builder<Region> {
+	private final String STUDENTS_DEFAULT_TEXT = "Total Students: ";
+	private final String COOP_DEFAULT_TEXT = "Total in CO-OP: ";
+	private final String FREDERICTON_DEFAULT_TEXT = "Total Fredericton Starts: ";
+	private final String SAINT_JOHN_DEFAULT_TEXT = "Total Saint John Starts: ";
+	private final String SWE_DEFAULT_TEXT = "Total SWE Starts: ";
+	private final String ENG_DEFAULT_TEXT = "Total ENG-1 Starts: ";
+	private final String TITLE = "Cohort Stats";
+		
 	@Override
 	public Region build() {
+		
+		Label totalStudentsLabel = new Label("Total Students: ");
+		
 		RadioButton optionAll = new RadioButton("ALL");
 		RadioButton optionYear = new RadioButton("Started in:");
 		
@@ -39,33 +50,20 @@ public class CohortBuilder implements Builder<Region> {
 			yearSelector.getItems().add(year);
 		}
 		yearSelector.setPromptText("Select year");
-	}
-	
-	private Node titleLabel() {
-		return new Label("Cohort Stats");
-	}
-	
-	private Node studentsLabel() {
-		return new Label("Total Students: ");
-	}
-	
-	private Node coopLabel() {
-		return new Label("Total in CO-OP: ");
-	}
-	
-	private Node frederictonLabel() {
-		return new Label("Total Fredericton Starts: ");
-	}
-	
-	private Node saintJohnLabel() {
-		return new Label("Total Saint John Starts: ");
-	}
-	
-	private Node sweLabel() {
-		return new Label("Total SWE Starts: ");
-	}
-	
-	private Node engLabel() {
-		return new Label("Total ENG-1 Starts: ");
+		
+		Runnable updateDataType = () -> {
+			boolean isAll = false;
+            if (optionAll.isSelected()) {
+            	isAll = true;
+            }
+            if (optionYear.isSelected()) {
+            	isAll = false;
+            }
+        };
+		
+		radioGroup.selectedToggleProperty().addListener((a, b, c) -> updateDataType.run());
+		yearSelector.setOnAction(e -> updateDataType.run());
+		
+		
 	}
 }
