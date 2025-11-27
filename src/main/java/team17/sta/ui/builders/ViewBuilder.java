@@ -20,6 +20,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
@@ -69,7 +70,7 @@ public class ViewBuilder implements Builder<Region>{
 		HBox manageButtons = new HBox(10, getCohortStatsButton(), manageProgramConfigButton(), manageDistSchemaButton());
 		manageButtons.setAlignment(Pos.CENTER_LEFT);
 		
-		VBox dataView = new VBox(10, infoLabel(), transcriptList(), tranSlider());
+		VBox dataView = new VBox(10, infoLabel(), new StackPane(transcriptList(), distributionList()), tranSlider());
 		dataView.setAlignment(Pos.CENTER);
 		dataView.visibleProperty().bindBidirectional(viewModel.dataVisibilityProperty());
 		
@@ -205,11 +206,12 @@ public class ViewBuilder implements Builder<Region>{
 		
 	//Authors: Daniel Ogunrinde
 	public Node viewRawDistButton() {
-	    Button result = new Button("View Raw Distribution");
+		Button result = new Button("View Raw Distribution");
 	    result.setMaxWidth(Double.MAX_VALUE);
 	    HBox.setHgrow(result, Priority.ALWAYS);
-	    result.setOnAction(evt-> {
-	    	viewModel.saveRawDist();
+	    result.setOnAction(evt -> viewModel.displayDistribution());
+	    	//temporarily commented for testing purposes
+	    	/*viewModel.saveRawDist();
 	    	FileChooser fileChooser = new FileChooser();
 	    	fileChooser.setTitle("Save Raw Distribution");
 	    	fileChooser.setInitialFileName("RawDistribution.xlsx");
@@ -231,7 +233,7 @@ public class ViewBuilder implements Builder<Region>{
 					}
 				}
 	    	}
-	    });
+	    }); */
 	    return result;
 	}
 		
@@ -273,18 +275,31 @@ public class ViewBuilder implements Builder<Region>{
 	public Node transcriptList() {
 		ListView<Course> dataList = new ListView<Course>(viewModel.currentTranscript());
 		dataList.visibleProperty().bindBidirectional(viewModel.transcriptVisibilityProperty());
+		dataList.visibleProperty().addListener((observ, old, newVal) -> {
+			if (newVal) {
+				dataList.toFront();
+			} else {
+				dataList.toBack();
+			}});
 		dataList.setStyle("-fx-font-family: 'Courier New';");
 		return dataList;
 	}
 	
-	/*
+	
 	//Authors: Alex Benton
 	public Node distributionList() {
-		ListView<String> dataList = new ListView<>();
+		ListView<String> dataList = new ListView<String>(viewModel.currentDistribution());
 		dataList.visibleProperty().bindBidirectional(viewModel.distributionVisibilityProperty());
+		dataList.visibleProperty().addListener((observ, old, newVal) -> {
+			if (newVal) {
+				dataList.toFront();
+			} else {
+				dataList.toBack();
+			}});
+		dataList.setStyle("-fx-font-family: 'Courier New';");
 		return dataList;
 	}
-	*/
+	
 	
 	//Authors: Alex Benton
 	public Node tranSlider() {
