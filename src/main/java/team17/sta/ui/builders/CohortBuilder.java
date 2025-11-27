@@ -11,6 +11,7 @@ import team17.sta.model.CohortData;
 import team17.sta.model.GetCorhortInfo;
 import team17.sta.model.TranscriptService;
 
+//Authors: Charlie Clayman
 public class CohortBuilder implements Builder<Region> {
 	private final String STUDENTS_DEFAULT_TEXT = "Total Students: ";
 	private final String COOP_DEFAULT_TEXT = "Total in CO-OP: ";
@@ -21,10 +22,12 @@ public class CohortBuilder implements Builder<Region> {
 	private final String TITLE = "Cohort Stats";
 	private TranscriptService transcriptService;
 	
+	//Authors: Charlie Clayman
 	public CohortBuilder(TranscriptService ts) {
 		transcriptService = ts;
 	}
-		
+	
+	//Authors: Charlie Clayman
 	@Override
 	public Region build() {
 		
