@@ -5,15 +5,14 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;
 import javafx.util.Builder;
 import javafx.scene.control.TextField;
 
@@ -39,6 +38,12 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		grid.add(nameHeaderLabel(), 1, 1);
 		grid.add(gradesHeaderLabel(), 2, 0);
 		
+		//CHANGING TO SHOW LIST INSTEAD
+		Node schemaList= schemaListView();
+		GridPane.setColumnSpan(schemaList, 3);
+		grid.add(schemaList, 0, 1);
+		
+		/**
 		addSchemaRow(grid, 1);
         addSchemaRow(grid, 2);
         addSchemaRow(grid, 3);
@@ -50,7 +55,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         GridPane.setHgrow(gradesField, Priority.ALWAYS);
         grid.add(nameField, 1, 2);
         grid.add(gradesField, 2, 2);
-        
+        **/
         
         HBox buttonsRow = new HBox(10, addButton(), removeButton(), saveButton(), saveAsButton());
         buttonsRow.setAlignment(Pos.CENTER);
@@ -94,9 +99,20 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         return new Label("Grades");
     }
     
+    /**
     private void addSchemaRow(GridPane grid, int rowI) {
         TextField levelField  = new TextField();
         grid.add(levelField, 0, rowI);	
+    }
+    **/
+    
+    private Node schemaListView() {
+    	ListView<String> list = new ListView<>();
+    	list.setStyle("-fx-font-family: 'Courier New';");
+        list.setPrefHeight(180);
+
+        return list;
+    	
     }
     
     private Node addButton() {
