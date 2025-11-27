@@ -104,7 +104,7 @@ public class ViewModel {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
     	
-		HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
+		HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService, configService);
     	return distWriter.writeRawDist(out);
     	
     }
@@ -152,7 +152,7 @@ public class ViewModel {
     //Authors: Alex Benton
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
-				transcriptService, schemaService);
+				transcriptService, schemaService, configService);
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);

@@ -7,26 +7,26 @@ import java.util.HashMap;
 public class CalculateRawDistribution {
 	
 	//Authors: Judah Dairo Daniel Ogunrinde 
-	public static HashMap<String, int[]> calculateRawDistribution(TranscriptService ts, SchemaService ss) {
+	public static HashMap<String, int[]> calculateRawDistribution(TranscriptService ts, SchemaService ss, ConfigService cs) {
 		
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> distributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
 			for(int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
 				
-				String currentCourseNo = transcriptList.get(i).getCourses().get(j).getCourseNum();
+				String currentCourseNum = transcriptList.get(i).getCourses().get(j).getCourseNum();
 				String currentCourseGrade = transcriptList.get(i).getCourses().get(j).getGradeLetter();
 
 				DistributionSchema ds = ss.getSchema();
 				
-				if(!distributions.containsKey(currentCourseNo)) {
-					distributions.put(currentCourseNo, new int[ds.getNumBins() + 1]);
+				if(!distributions.containsKey(currentCourseNum)) {
+					distributions.put(currentCourseNum, new int[ds.getNumBins() + 1]);
 				}
 				
 				int bin = ds.findBin(currentCourseGrade); 
 				if (bin != -1) {
-					distributions.get(currentCourseNo)[bin] += 1;
-					distributions.get(currentCourseNo)[ds.getNumBins()] += 1;
+					distributions.get(currentCourseNum)[bin] += 1;
+					distributions.get(currentCourseNum)[ds.getNumBins()] += 1;
 				} else {
 					System.out.print("Non Grade Course Detected ->");
 					System.out.println(currentCourseGrade);
