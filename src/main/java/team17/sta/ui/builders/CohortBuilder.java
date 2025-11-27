@@ -85,5 +85,21 @@ public class CohortBuilder implements Builder<Region> {
 		
 		radioGroup.selectedToggleProperty().addListener((a, b, c) -> updateDataType.run());
 		yearSelector.setOnAction(e -> updateDataType.run());
+		
+		GridPane grid = new GridPane();
+		grid.setHgap(10);
+		grid.setVgap(5);
+		grid.add(title, 0, 0);
+		grid.add(optionAll, 0, 1);
+		grid.add(optionYear, 1, 1);
+		grid.add(yearSelector, 2, 1);
+		grid.add(totalStudentsLabel, 0, 2);
+		grid.add(totalCoopLabel, 0, 3);
+		grid.add(totalFrederictonLabel, 2, 2);
+		grid.add(totalSaintJohnLabel, 2, 3);
+		grid.add(totalSweLabel, 0, 4);
+		grid.add(totalEngLabel, 2, 4);
+		
+        return grid;
 	}
 }
