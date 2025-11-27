@@ -43,7 +43,21 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         
         TextField courseField = new TextField();
         TextField areaField   = new TextField();
-        TextField noteField   = new TextField();
+        TextField replacementField   = new TextField();
+        
+        GridPane.setHgrow(courseField, Priority.ALWAYS);
+        GridPane.setHgrow(areaField,   Priority.ALWAYS);
+        GridPane.setHgrow(replacementField,   Priority.ALWAYS);
+        
+        grid.add(courseLabel(), 0, 2);
+        grid.add(courseField,   1, 2);
+
+        grid.add(areaLabel(),   2, 2);
+        grid.add(areaField,     3, 2);
+
+        grid.add(replacementLabel(), 0, 3);
+        GridPane.setColumnSpan(replacementField, 3);
+        grid.add(replacementField, 1, 3);
         
 	}
 		
@@ -82,7 +96,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         return new Label("Area");
     }
 
-    private Node noteLabel() {
+    private Node replacementLabel() {
         return new Label("Replacement(If Any)");
     }
     
