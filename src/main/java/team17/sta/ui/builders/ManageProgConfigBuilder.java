@@ -35,6 +35,15 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         col3.setHgrow(Priority.ALWAYS);
         grid.getColumnConstraints().addAll(col0, col1, col2, col3);
         
+        grid.add(configHeaderLabel(), 0, 0);
+        
+        Node configList = configListView();
+        GridPane.setColumnSpan(configList, 4);
+        grid.add(configList, 0, 1);
+        
+        TextField courseField = new TextField();
+        TextField areaField   = new TextField();
+        TextField noteField   = new TextField();
         
 	}
 		
