@@ -4,21 +4,22 @@ import java.util.HashMap;
 
 //Contributing Authors: Charlie Clayman
 public class GetCorhortInfo {
-	private final String coopName = "CSCOOP";
-	private final String frederictonName = "FR";
-	private final String saintJohnName = "SJ";
-	private final String softwareEngineeringName = "SWE";
-	private final String engineeringName = "ENG-1";
-	private final int cohortDataSize = 6;
+	private final String COOP_NAME = "CSCOOP";
+	private final String FREDERICTON_NAME = "FR";
+	private final String SAINT_JOHN_NAME = "SJ";
+	private final String SWE_NAME = "SWE";
+	private final String ENG_NAME = "ENG-1";
+	private final int COHORT_DATA_SIZE = 6;
+	private final int TOTAL_STUDENTS_INDEX = 0;
+	private final int TOTAL_COOP_INDEX = 1;
+	private final int TOTAL_FREDERICTON_INDEX = 2;
+	private final int TOTAL_SAINT_JOHN_INDEX = 3;
+	private final int TOTAL_SWE_INDEX = 4;
+	private final int TOTAL_ENG_INDEX = 5;
+	
+	public GetCorhortInfo() {};
 	
 	// Contributing Authors: Charlie Clayman
-	/* [0] is totalStudents
-	 * [1] is totalCoop
-	 * [2] is totalFredericton
-	 * [3] is totalSaintJohn
-	 * [4] is totalSWE
-	 * [5] is totalENG1
-	*/
 	public CohortData getCohortData(TranscriptService ts) {
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		HashMap<String, int[]> cohortDataByYear = new HashMap<String, int[]>();
@@ -30,26 +31,26 @@ public class GetCorhortInfo {
 				currentCourse = transcriptList.get(i).getCourses().get(j);
 				
 				if (!cohortDataByYear.containsKey(termToYear(currentCourse.getTerm()))) {
-					cohortDataByYear.put(termToYear(currentCourse.getTerm()), new int[cohortDataSize]);
+					cohortDataByYear.put(termToYear(currentCourse.getTerm()), new int[COHORT_DATA_SIZE]);
 				}
 				
-				if (currentCourse.getCampus().equals(frederictonName)) {
-					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[2] += 1;
-				} else if (currentCourse.getCampus().equals(saintJohnName)) {
-					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[3] += 1;
+				if (currentCourse.getCampus().equals(FREDERICTON_NAME)) {
+					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[TOTAL_FREDERICTON_INDEX] += 1;
+				} else if (currentCourse.getCampus().equals(SAINT_JOHN_NAME)) {
+					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[TOTAL_SAINT_JOHN_INDEX] += 1;
 				}
-				if (currentCourse.getAdditionalTags().contains(softwareEngineeringName)) {
-					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[4] += 1;
+				if (currentCourse.getAdditionalTags().contains(SWE_NAME)) {
+					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[TOTAL_SWE_INDEX] += 1;
 				}
-				if (currentCourse.getAdditionalTags().contains(engineeringName)) {
-					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[5] += 1;
+				if (currentCourse.getAdditionalTags().contains(ENG_NAME)) {
+					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[TOTAL_ENG_INDEX] += 1;
 				}
-				if (currentCourse.getCourseNum().equals(coopName)) {
-					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[1] += 1;
+				if (currentCourse.getCourseNum().equals(COOP_NAME)) {
+					cohortDataByYear.get(termToYear(currentCourse.getTerm()))[TOTAL_COOP_INDEX] += 1;
 				}
 
 			}
-			cohortDataByYear.get(termToYear(currentCourse.getTerm()))[1] += 1;
+			cohortDataByYear.get(termToYear(currentCourse.getTerm()))[TOTAL_STUDENTS_INDEX] += 1;
 		}
 		
 		return new CohortData(cohortDataByYear);
