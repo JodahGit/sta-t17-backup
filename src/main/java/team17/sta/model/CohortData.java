@@ -1,6 +1,7 @@
 package team17.sta.model;
 
 import java.util.HashMap;
+import java.util.Set;
 
 //Contributing Authors: Charlie Clayman
 public class CohortData {
@@ -11,6 +12,10 @@ public class CohortData {
 	private final int totalSweIndex = 4;
 	private final int totalEng1Index = 5;
 	HashMap<String, int[]> cohortDataByYear;
+	
+	public Set<String> getYears() {
+		return cohortDataByYear.keySet();
+	}
 	
 	// Contributing Authors: Charlie Clayman
 	public CohortData(HashMap<String, int[]> cohortDataByYearIn) {
