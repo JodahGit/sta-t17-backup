@@ -20,6 +20,13 @@ import javafx.scene.control.TextField;
 public class ManageProgConfigBuilder implements Builder<Region>{
 	@Override
 	public Region build() {
+		HBox currentConfigRow = new HBox(10, currentConfigLabel(), currentConfigField());
+        currentConfigRow.setAlignment(Pos.CENTER_LEFT);
+        
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(5);
+		
 		private Node titleLabel() {
 	        return new Label("Manage Program Configuration");
 	    }
