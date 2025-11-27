@@ -33,7 +33,13 @@ public class CohortBuilder implements Builder<Region> {
 	@Override
 	public Region build() {
 		
-		Label totalStudentsLabel = new Label("Total Students: ");
+		Label totalStudentsLabel = new Label(STUDENTS_DEFAULT_TEXT);
+		Label totalCoopLabel = new Label(COOP_DEFAULT_TEXT);
+		Label totalFrederictonLabel = new Label(FREDERICTON_DEFAULT_TEXT);
+		Label totalSaintJohnLabel = new Label(SAINT_JOHN_DEFAULT_TEXT);
+		Label totalSweLabel = new Label(SWE_DEFAULT_TEXT);
+		Label totalEngLabel = new Label(ENG_DEFAULT_TEXT);
+		Label title = new Label(TITLE);
 		
 		RadioButton optionAll = new RadioButton("ALL");
 		RadioButton optionYear = new RadioButton("Started in:");
@@ -63,7 +69,5 @@ public class CohortBuilder implements Builder<Region> {
 		
 		radioGroup.selectedToggleProperty().addListener((a, b, c) -> updateDataType.run());
 		yearSelector.setOnAction(e -> updateDataType.run());
-		
-		
 	}
 }
