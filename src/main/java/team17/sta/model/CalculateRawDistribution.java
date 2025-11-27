@@ -26,6 +26,7 @@ public class CalculateRawDistribution {
 				int bin = ds.findBin(currentCourseGrade); 
 				if (bin != -1) {
 					distributions.get(currentCourseNo)[bin] += 1;
+					distributions.get(currentCourseNo)[ds.getNumBins()] += 1;
 				} else {
 					System.out.print("Non Grade Course Detected ->");
 					System.out.println(currentCourseGrade);
