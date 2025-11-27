@@ -1,6 +1,7 @@
 package team17.sta.ui.viewmodels;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import javafx.beans.property.BooleanProperty;
@@ -30,6 +31,7 @@ public class ViewModel {
     private final TranscriptService transcriptService;
     private final ConfigService configService;
     private final ObservableList<Course> currTranscript;
+    private final ObservableList<String> currDist;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
     private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
     private final SchemaService schemaService;
@@ -40,6 +42,7 @@ public class ViewModel {
         this.transcriptService = transcriptService;
 		this.configService = configService;
 		currTranscript = FXCollections.observableArrayList();
+		currDist = FXCollections.observableArrayList();
 		this.schemaService = schemaService;
 		this.distWriter = dw;
     }
@@ -145,4 +148,34 @@ public class ViewModel {
     public StringProperty schemaFileNameProperty() {
         return schemaFileName;
     }
+
+    //Authors: Alex Benton
+	public void displayDistribution() {
+		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
+				transcriptService, schemaService);
+		ArrayList<String> formattedDist = formatDist(distribution);
+		currDist.setAll(formattedDist);
+		transcriptVisibility.set(false);
+		distributionVisibility.set(true);
+		dataLabel.set("Raw Distribution:");
+	}
+	
+	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
+		ArrayList<String> dist = new ArrayList<String>();
+		distribution.forEach((k, v) -> {
+			String oneLine = String.format("%-10s", k);
+			for (int val : v) {
+				oneLine += String.format("%15d", val);
+			}
+			dist.add(oneLine);
+		});
+		dist.sort(null);
+		dist.add(0, schemaService.getSchema().getTitles());
+		return dist;
+	}
+
+	//Authors: Alex Benton
+	public ObservableList<String> currentDistribution() {
+		return currDist;
+	}
 }
