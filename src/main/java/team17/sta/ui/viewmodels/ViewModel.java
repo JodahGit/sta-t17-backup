@@ -64,9 +64,12 @@ public class ViewModel {
     }
     
     public void saveRawDist() {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+
     	HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
     	for(String key:out.keySet()) {
-    		System.out.print(key + " = " + Arrays.toString(out.get(key)));
+    		System.out.println(key + " =   \t" + Arrays.toString(out.get(key)));
     	}
     	
     }

@@ -179,6 +179,7 @@ public class ViewBuilder implements Builder<Region>{
 		    Button result = new Button("View Area Distribution");
 		    result.setMaxWidth(Double.MAX_VALUE);
 		    HBox.setHgrow(result, Priority.ALWAYS);
+		   
 		    return result;
 		}
 		
@@ -186,6 +187,9 @@ public class ViewBuilder implements Builder<Region>{
 		    Button result = new Button("View Raw Distribution");
 		    result.setMaxWidth(Double.MAX_VALUE);
 		    HBox.setHgrow(result, Priority.ALWAYS);
+		    result.setOnAction(evt-> {
+		    	viewModel.saveRawDist();
+		    });
 		    return result;
 		}
 		
