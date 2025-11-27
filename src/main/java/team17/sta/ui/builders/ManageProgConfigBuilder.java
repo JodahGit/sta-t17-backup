@@ -59,6 +59,23 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         GridPane.setColumnSpan(replacementField, 3);
         grid.add(replacementField, 1, 3);
         
+        HBox buttonsRow = new HBox(10,
+                addButton(),
+                removeButton(),
+                saveButton(),
+                saveAsButton()
+        );
+        buttonsRow.setAlignment(Pos.CENTER);
+        
+        VBox root = new VBox(20,
+                titleLabel(),
+                currentConfigRow,
+                grid,
+                buttonsRow
+        );
+        root.setPadding(new Insets(20));
+        return root;
+        
 	}
 		
 	private Node titleLabel() {
