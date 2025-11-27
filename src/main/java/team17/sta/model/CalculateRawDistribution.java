@@ -13,21 +13,28 @@ public class CalculateRawDistribution {
 		HashMap<String, int[]> distributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
 			for(int j = 0; j < transcriptList.get(i).getCourses().size(); j++) {
+				
+				String currentCourseNo = transcriptList.get(i).getCourses().get(j).getCourseNum();
+				String currentCourseGrade = transcriptList.get(i).getCourses().get(j).getGradeLetter();
+
 				DistributionSchema ds = ss.getSchema();
 				
-				if(!distributions.containsKey(transcriptList.get(i).getCourses().get(j).getCourseNum() )) {
-					distributions.put(transcriptList.get(i).getCourses().get(j).getCourseNum(), new int[ds.getNumBins() + 1]);
+				if(!distributions.containsKey(currentCourseNo)) {
+					distributions.put(currentCourseNo, new int[ds.getNumBins() + 1]);
 				}
 				
-				int bin = ds.findBin(transcriptList.get(i).getCourses().get(j).getGradeLetter()); 
+				int bin = ds.findBin(currentCourseGrade); 
 				if (bin != -1) {
-					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[bin] += 1;
+					distributions.get(currentCourseNo)[bin] += 1;
 				} else {
-					System.out.printf("Error");
+					System.out.print("Non Grade Course Detected ->");
+					System.out.println(currentCourseGrade);
+
 				}
+				/*
 				for (int k = 0; k < ds.getNumBins(); k++) {
-					distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[ds.getNumBins()] += distributions.get(transcriptList.get(i).getCourses().get(j).getCourseNum())[k];
-				}
+					distributions.get(currentCourseNo)[ds.getNumBins()] += distributions.get(currentCourseNo)[k];
+				}*/
 			}
 		}
 		return distributions;

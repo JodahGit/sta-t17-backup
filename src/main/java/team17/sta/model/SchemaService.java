@@ -37,6 +37,11 @@ public class SchemaService {
 	//Author Daniel - temp method to quick check if config reader works properly
 	public void tempTestSchemaReader() {
 			System.out.println("Schema===========================================");
-			System.out.println("");	
+			System.out.println("Bins Size: " + schema.getNumBins());
+			System.out.println("Bin for A: " + schema.findBin("A"));
+			System.out.println("Bin for B: " + schema.findBin("B"));
+			System.out.println("Bin for C: " + schema.findBin("C"));
+			System.out.println("Bin for F: " + schema.findBin("F"));
+
 	}
 }

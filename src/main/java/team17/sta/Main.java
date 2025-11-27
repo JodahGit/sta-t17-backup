@@ -7,8 +7,10 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import team17.sta.dataaccess.CSVTranscriptReader;
 import team17.sta.dataaccess.ExcelConfigDistReader;
+import team17.sta.dataaccess.ExcelDistWriter;
 import team17.sta.model.ConfigService;
 import team17.sta.model.ConfigurationReader;
+import team17.sta.model.DistWriter;
 import team17.sta.model.SchemaReader;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptReader;
@@ -33,7 +35,10 @@ public class Main extends Application{
 			SchemaReader sReader = new ExcelConfigDistReader();
 			SchemaService sService = new SchemaService(sReader);
 			
-			ViewModel viewModel = new ViewModel(service, cService,sService);
+			DistWriter distWriter = new ExcelDistWriter();
+			
+			
+			ViewModel viewModel = new ViewModel(service, cService,sService, distWriter);
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
 			
 			
@@ -42,4 +47,5 @@ public class Main extends Application{
 	        primaryStage.setScene(scene);
 	        primaryStage.show();
 		}
+		
 }
