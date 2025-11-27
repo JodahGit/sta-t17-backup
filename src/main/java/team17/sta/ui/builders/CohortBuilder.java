@@ -52,11 +52,11 @@ public class CohortBuilder implements Builder<Region> {
 		yearSelector.setPromptText("Select year");
 		
 		Runnable updateDataType = () -> {
-			boolean isAll = false;
+			boolean isAll;
+			String currentYear = yearSelector.getValue();
             if (optionAll.isSelected()) {
             	isAll = true;
-            }
-            if (optionYear.isSelected()) {
+            } else if (optionYear.isSelected()) {
             	isAll = false;
             }
         };
