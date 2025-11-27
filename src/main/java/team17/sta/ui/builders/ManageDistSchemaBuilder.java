@@ -33,7 +33,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         ColumnConstraints col3 = new ColumnConstraints();
         
         col1.setHgrow(Priority.ALWAYS);
-        col2.setHgrow(Priority.ALWAYS);
+        col3.setHgrow(Priority.ALWAYS);
         grid.getColumnConstraints().addAll(col0, col1, col2, col3);
 		
 		grid.add(levelHeaderLabel(), 0, 0);
@@ -47,8 +47,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		TextField nameField   = new TextField();
         TextField gradesField = new TextField();
 		
-		grid.add(nameHeaderLabel(), 1, 1);
-		grid.add(gradesHeaderLabel(), 2, 0);
+        
 		GridPane.setHgrow(nameField,   Priority.ALWAYS);
         GridPane.setHgrow(gradesField, Priority.ALWAYS);
         
