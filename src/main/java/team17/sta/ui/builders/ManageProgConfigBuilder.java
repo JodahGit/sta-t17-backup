@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -33,5 +34,16 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 	        text.setPrefColumnCount(25);
 	        text.setText("No config selected");
 	        return text;
+	    }
+		
+		private Node configHeaderLabel() {
+	        return new Label("Program");
+	    }
+		
+		private Node configListView() {
+	        ListView<String> list = new ListView<>();
+	        list.setStyle("-fx-font-family: 'Courier New';");
+	        list.setPrefHeight(200);
+	        return list;
 	    }
 }
