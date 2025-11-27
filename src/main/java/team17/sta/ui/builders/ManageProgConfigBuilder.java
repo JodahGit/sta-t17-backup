@@ -58,4 +58,28 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 	    private Node noteLabel() {
 	        return new Label("Replacement(If Any)");
 	    }
+	    
+	    private Node addButton() {
+	        Button b = new Button("Add");
+	        // ...
+	        return b;
+	    }
+
+	    private Node removeButton() {
+	        Button b = new Button("Remove");
+	        // ...
+	        return b;
+	    }
+
+	    private Node saveButton() {
+	        Button b = new Button("Save");
+	        // ...
+	        return b;
+	    }
+
+	    private Node saveAsButton() {
+	        Button b = new Button("Save As");
+	        // ...
+	        return b;
+	    }
 }
