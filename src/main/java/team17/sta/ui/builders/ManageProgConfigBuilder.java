@@ -22,4 +22,16 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 		private Node titleLabel() {
 	        return new Label("Manage Program Configuration");
 	    }
+		
+		private Node currentConfigLabel() {
+	        return new Label("Current Config:");
+	    }
+		
+		private Node currentConfigField() {
+	        TextField text = new TextField();
+	        text.setEditable(false);
+	        text.setPrefColumnCount(25);
+	        text.setText("No config selected");
+	        return text;
+	    }
 }
