@@ -19,6 +19,7 @@ import javafx.stage.FileChooser;
 import javafx.util.Builder;
 import team17.sta.model.CohortData;
 import team17.sta.model.GetCorhortInfo;
+import team17.sta.model.TranscriptService;
 import javafx.scene.control.TextField;
 
 public class CohortBuilder implements Builder<Region> {
@@ -29,6 +30,11 @@ public class CohortBuilder implements Builder<Region> {
 	private final String SWE_DEFAULT_TEXT = "Total SWE Starts: ";
 	private final String ENG_DEFAULT_TEXT = "Total ENG-1 Starts: ";
 	private final String TITLE = "Cohort Stats";
+	private TranscriptService transcriptService;
+	
+	public CohortBuilder(TranscriptService ts) {
+		transcriptService = ts;
+	}
 		
 	@Override
 	public Region build() {
@@ -51,14 +57,14 @@ public class CohortBuilder implements Builder<Region> {
 		ComboBox<String> yearSelector = new ComboBox<String>();
 		
 		GetCorhortInfo cohortInfoGetter = new GetCorhortInfo();
-    	CohortData cohortData = cohortInfoGetter.getCohortData(); 
+    	CohortData cohortData = cohortInfoGetter.getCohortData(transcriptService); 
 		for (String year : cohortData.getYears()) {
 			yearSelector.getItems().add(year);
 		}
 		yearSelector.setPromptText("Select year");
 		
 		Runnable updateDataType = () -> {
-			boolean isAll;
+			boolean isAll = false;
 			String currentYear = yearSelector.getValue();
             if (optionAll.isSelected()) {
             	isAll = true;
