@@ -30,4 +30,13 @@ public class DistributionSchema {
 	public int getNumBins() {
 		return bins.size();
 	}
+
+	public String getTitles() {
+		String titles = String.format("%10s", "");
+		for (Bin bin : bins) {
+			titles += String.format(" %14s", bin.getBinTitle());
+		}
+		titles += String.format("%15s", "Num");
+		return titles;
+	}
 }

@@ -44,4 +44,5 @@ public class SchemaService {
 			System.out.println("Bin for F: " + schema.findBin("F"));
 
 	}
+
 }
