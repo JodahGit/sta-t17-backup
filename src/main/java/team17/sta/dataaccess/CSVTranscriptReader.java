@@ -57,19 +57,6 @@ public class CSVTranscriptReader implements TranscriptReader{
 		return transcriptList;
 	}
 	
-	//Authors: Charlie Clayman
-	private String[] readLine(String line) {
-		String[] data = new String[TRANSCRIPT_ROW_LENGTH];
-		boolean isInQuotes = false;
-		String currentData;
-		char currentChar;
-		
-		for (int i = 0; i < line.length(); i++) {
-			currentChar = line.charAt(i);
-			
-		}
-	}
-	
 	//Author: Daniel Ogunrinde
 	//created an updated file reader based on previous version
 	//this method fixes the infinite loop issue in the the previous method
