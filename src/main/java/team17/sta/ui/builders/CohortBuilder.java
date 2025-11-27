@@ -62,19 +62,19 @@ public class CohortBuilder implements Builder<Region> {
             }
             
             if (isAll) {
-            	totalStudentsLabel.setText(Integer.toString(cohortData.getTotalStudents()));
-            	totalCoopLabel.setText(Integer.toString(cohortData.getTotalCoop()));
-            	totalFrederictonLabel.setText(Integer.toString(cohortData.getTotalFredericton()));
-            	totalSaintJohnLabel.setText(Integer.toString(cohortData.getTotalSaintJohn()));
-            	totalSweLabel.setText(Integer.toString(cohortData.getTotalSwe()));
-            	totalEngLabel.setText(Integer.toString(cohortData.getTotalEng1()));
+            	totalStudentsLabel.setText(STUDENTS_DEFAULT_TEXT + Integer.toString(cohortData.getTotalStudents()));
+            	totalCoopLabel.setText(COOP_DEFAULT_TEXT + Integer.toString(cohortData.getTotalCoop()));
+            	totalFrederictonLabel.setText(FREDERICTON_DEFAULT_TEXT + Integer.toString(cohortData.getTotalFredericton()));
+            	totalSaintJohnLabel.setText(SAINT_JOHN_DEFAULT_TEXT + Integer.toString(cohortData.getTotalSaintJohn()));
+            	totalSweLabel.setText(SWE_DEFAULT_TEXT + Integer.toString(cohortData.getTotalSwe()));
+            	totalEngLabel.setText(ENG_DEFAULT_TEXT + Integer.toString(cohortData.getTotalEng1()));
             } else {
-            	totalStudentsLabel.setText(Integer.toString(cohortData.getTotalStudents(currentYear)));
-            	totalCoopLabel.setText(Integer.toString(cohortData.getTotalCoop(currentYear)));
-            	totalFrederictonLabel.setText(Integer.toString(cohortData.getTotalFredericton(currentYear)));
-            	totalSaintJohnLabel.setText(Integer.toString(cohortData.getTotalSaintJohn(currentYear)));
-            	totalSweLabel.setText(Integer.toString(cohortData.getTotalSwe(currentYear)));
-            	totalEngLabel.setText(Integer.toString(cohortData.getTotalEng1(currentYear)));
+            	totalStudentsLabel.setText(STUDENTS_DEFAULT_TEXT + Integer.toString(cohortData.getTotalStudents(currentYear)));
+            	totalCoopLabel.setText(COOP_DEFAULT_TEXT + Integer.toString(cohortData.getTotalCoop(currentYear)));
+            	totalFrederictonLabel.setText(FREDERICTON_DEFAULT_TEXT + Integer.toString(cohortData.getTotalFredericton(currentYear)));
+            	totalSaintJohnLabel.setText(SAINT_JOHN_DEFAULT_TEXT + Integer.toString(cohortData.getTotalSaintJohn(currentYear)));
+            	totalSweLabel.setText(SWE_DEFAULT_TEXT + Integer.toString(cohortData.getTotalSwe(currentYear)));
+            	totalEngLabel.setText(ENG_DEFAULT_TEXT + Integer.toString(cohortData.getTotalEng1(currentYear)));
             }
         };
 		
