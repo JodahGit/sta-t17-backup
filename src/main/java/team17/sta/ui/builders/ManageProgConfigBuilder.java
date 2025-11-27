@@ -17,7 +17,9 @@ import javafx.stage.FileChooser;
 import javafx.util.Builder;
 import javafx.scene.control.TextField;
 
+//Contributing Authors: Judah Dairo
 public class ManageProgConfigBuilder implements Builder<Region>{
+	//Contributing Authors: Judah Dairo
 	@Override
 	public Region build() {
 		HBox currentConfigRow = new HBox(10, currentConfigLabel(), currentConfigField());
@@ -77,15 +79,18 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         return root;
         
 	}
-		
+	
+	//Contributing Authors: Judah Dairo
 	private Node titleLabel() {
         return new Label("Manage Program Configuration");
     }
-		
+	
+	//Contributing Authors: Judah Dairo
 	private Node currentConfigLabel() {
         return new Label("Current Config:");
     }
-		
+	
+	//Contributing Authors: Judah Dairo
 	private Node currentConfigField() {
         TextField text = new TextField();
         text.setEditable(false);
@@ -93,48 +98,57 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         text.setText("No config selected");
         return text;
     }
-		
+	
+	//Contributing Authors: Judah Dairo
 	private Node configHeaderLabel() {
         return new Label("Program");
     }
-		
+	
+	//Contributing Authors: Judah Dairo
 	private Node configListView() {
         ListView<String> list = new ListView<>();
         list.setStyle("-fx-font-family: 'Courier New';");
         list.setPrefHeight(200);
         return list;
     }
-		
+	
+	//Contributing Authors: Judah Dairo
 	private Node courseLabel() {
         return new Label("Course Number");
     }
-
+	
+	//Contributing Authors: Judah Dairo
     private Node areaLabel() {
         return new Label("Area");
     }
 
+    //Contributing Authors: Judah Dairo
     private Node replacementLabel() {
         return new Label("Replacement (If Any)");
     }
     
+    //Contributing Authors: Judah Dairo
     private Node addButton() {
         Button b = new Button("Add");
         // ...
         return b;
     }
-
+    
+    //Contributing Authors: Judah Dairo
     private Node removeButton() {
         Button b = new Button("Remove");
         // ...
         return b;
     }
-
+    
+  //Contributing Authors: Judah Dairo
     private Node saveButton() {
         Button b = new Button("Save");
         // ...
         return b;
     }
-
+    
+    //Contributing Authors: Judah Dairo
     private Node saveAsButton() {
         Button b = new Button("Save As");
         // ...
