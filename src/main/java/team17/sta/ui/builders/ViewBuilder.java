@@ -6,12 +6,16 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.Slider;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -20,9 +24,10 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.util.Builder;
+import team17.sta.model.Course;
 import team17.sta.ui.viewmodels.ViewModel;
 
-//Author - Oluwaseun Daniel Ogunrinde
+//Author - Oluwaseun Daniel Ogunrinde, Alex Benton
 public class ViewBuilder implements Builder<Region>{
 	ViewModel viewModel;
 	
@@ -30,6 +35,7 @@ public class ViewBuilder implements Builder<Region>{
 		this.viewModel = viewModel;
 	}
 	
+	//Authors: Alex Benton, Daniel Ogunrinde
 	@Override
 	public Region build() {
 		GridPane inputGrid = new GridPane();
@@ -63,29 +69,36 @@ public class ViewBuilder implements Builder<Region>{
 		HBox manageButtons = new HBox(10, getCohortStatsButton(), manageProgramConfigButton(), manageDistSchemaButton());
 		manageButtons.setAlignment(Pos.CENTER_LEFT);
 		
+		VBox dataView = new VBox(10, infoLabel(), transcriptList(), tranSlider());
+		dataView.setAlignment(Pos.CENTER);
+		dataView.visibleProperty().bindBidirectional(viewModel.dataVisibilityProperty());
+		
 		VBox result = new VBox(20, 
 		    titleLabel(), 
 		    inputGrid, 
 		    viewButtons, 
 		    manageButtons,
-		    infoLabel()
-		);
+		    dataView
+		   );
 		
 		result.setPadding(new Insets(20));
 		return result;
 	}
 
-	//Title
+	
+
+	//Authors: Daniel
 	public Node titleLabel() {
 	    Label result = new Label("Student Transcript Analyser");
 	    return result;
 	}
 	
-	//Transcript Row
+	//Authors: Daniel
 	public Node transcriptFileLabel() {
 	    return new Label("Transcript files :");
 	}
 	
+	//Authors: Daniel
 	public Node transcriptFileValue() {
 	    Label result = new Label("transcripts_2024");
 	    result.setStyle("-fx-font-family: 'Monospaced';");
@@ -93,6 +106,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel
 	public Node browseTranscriptButton() {
 	    Button result = new Button("Browse");
 	    result.setOnAction(evt-> {
@@ -110,11 +124,12 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Config Row
+	//Authors: Daniel
 	public Node programConfigLabel() {
 	    return new Label("Program Configuration :");
 	}
 	
+	//Authors: Daniel
 	public Node programConfigValue() {
 	    Label result = new Label("config.xlsx");
 	    result.setStyle("-fx-font-family: 'Monospaced';");
@@ -122,6 +137,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
+	//Authors: Daniel
 	public Node browseConfigButton() {
 	    Button result = new Button("Browse");
 	    result.setOnAction(evt-> {
@@ -137,7 +153,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Schema Row
+	//Authors: Daniel
 	public Node schemaConfigLabel() {
 	    return new Label("Schema File :");
 	}
@@ -168,6 +184,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return new Label("Cohort / Year");
 	}
 	
+	//Authors: Daniel
 	public Node cohortComboBox() {
 	    ComboBox<String> result = new ComboBox<>();
 	    for(int i = 2025; i >= 1785; i--) {
@@ -178,75 +195,115 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Middle Buttons
+		//Authors: Daniel Ogunrinde
 		public Node viewAreaDistButton() {
 		    Button result = new Button("View Area Distribution");
 		    result.setMaxWidth(Double.MAX_VALUE);
 		    HBox.setHgrow(result, Priority.ALWAYS);
-		   
 		    return result;
 		}
 		
-		public Node viewRawDistButton() {
-		    Button result = new Button("View Raw Distribution");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    result.setOnAction(evt-> {
-		    	viewModel.saveRawDist();
-		    	FileChooser fileChooser = new FileChooser();
-		    	fileChooser.setTitle("Save Raw Distribution");
-		    	fileChooser.setInitialFileName("RawDistribution.xlsx");
-		    	fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Excel Files (*.xlsx)", "*.xlsx"));
-		    	
-		    	File file = fileChooser.showSaveDialog(result.getScene().getWindow());
-		    	if(file != null) {
-		    		try(FileOutputStream out = new FileOutputStream(file)){
-		    			viewModel.saveRawDist().write(out);
-		    		} catch (FileNotFoundException e) {
+	//Authors: Daniel Ogunrinde
+	public Node viewRawDistButton() {
+	    Button result = new Button("View Raw Distribution");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    result.setOnAction(evt-> {
+	    	viewModel.saveRawDist();
+	    	FileChooser fileChooser = new FileChooser();
+	    	fileChooser.setTitle("Save Raw Distribution");
+	    	fileChooser.setInitialFileName("RawDistribution.xlsx");
+	    	fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Excel Files (*.xlsx)", "*.xlsx"));
+	    	
+	    	File file = fileChooser.showSaveDialog(result.getScene().getWindow());
+	    	if(file != null) {
+	    		try(FileOutputStream out = new FileOutputStream(file)){
+	    			viewModel.saveRawDist().write(out);
+	    		} catch (FileNotFoundException e) {
+					e.printStackTrace();
+				} catch (IOException e) {
+					e.printStackTrace();
+				}finally {
+					try {
+						viewModel.saveRawDist().close();
+					}catch(IOException e) {
 						e.printStackTrace();
-					} catch (IOException e) {
-						e.printStackTrace();
-					}finally {
-						try {
-							viewModel.saveRawDist().close();
-						}catch(IOException e) {
-							e.printStackTrace();
-						}
 					}
-		    	}
-		    });
-		    return result;
-		}
+				}
+	    	}
+	    });
+	    return result;
+	}
 		
-		// Bottom Buttons
-		public Node getCohortStatsButton() {
-		    Button result = new Button("Get Cohort Stats");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    result.setPrefWidth(0);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		public Node manageProgramConfigButton() {
-		    Button result = new Button("Manage Program Config");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    result.setPrefWidth(0);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		public Node manageDistSchemaButton() {
-		    Button result = new Button("Manage Distribution Schema");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    result.setPrefWidth(0);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
-		public Node infoLabel() {
-		    Label result = new Label("Info");
-		    return result;
-		}
+	//Authors: Daniel
+	public Node getCohortStatsButton() {
+	    Button result = new Button("Get Cohort Stats");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    result.setPrefWidth(0);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
 	
-
+	//Authors: Daniel
+	public Node manageProgramConfigButton() {
+	    Button result = new Button("Manage Program Config");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    result.setPrefWidth(0);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
+	
+	//Authors: Daniel Ogunrinde
+	public Node manageDistSchemaButton() {
+	    Button result = new Button("Manage Distribution Schema");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    result.setPrefWidth(0);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
+		
+	//Authors: Daniel, Alex
+	public Node infoLabel() {
+	    Label result = new Label();
+	    result.textProperty().bind(viewModel.dataLabelProperty());
+	    return result;
+	}
+	
+	//Authors: Alex Benton
+	public Node transcriptList() {
+		ListView<Course> dataList = new ListView<Course>(viewModel.currentTranscript());
+		dataList.visibleProperty().bindBidirectional(viewModel.transcriptVisibilityProperty());
+		dataList.setStyle("-fx-font-family: 'Courier New';");
+		return dataList;
+	}
+	
+	/*
+	//Authors: Alex Benton
+	public Node distributionList() {
+		ListView<String> dataList = new ListView<>();
+		dataList.visibleProperty().bindBidirectional(viewModel.distributionVisibilityProperty());
+		return dataList;
+	}
+	*/
+	
+	//Authors: Alex Benton
+	public Node tranSlider() {
+		Slider slider = new Slider();
+		slider.visibleProperty().bind(viewModel.transcriptVisibilityProperty());
+		slider.maxProperty().bind(viewModel.numTranscriptsProperty());
+		slider.setMin(1);
+		slider.setSnapToTicks(true);
+		slider.setMajorTickUnit(1);
+		slider.setShowTickLabels(true);
+		slider.setShowTickMarks(true);
+		slider.setMinorTickCount(0);
+		slider.valueProperty().addListener(new ChangeListener<Number>() {
+				@Override 
+				public void changed(ObservableValue<? extends Number> observable, Number old, Number newVal) {
+					viewModel.getTranscript(newVal.intValue());
+				}
+			});
+		return slider;
+	}
+	
 }
