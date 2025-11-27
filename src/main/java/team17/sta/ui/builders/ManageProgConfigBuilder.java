@@ -26,6 +26,16 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(5);
+        
+        ColumnConstraints col0 = new ColumnConstraints();
+        ColumnConstraints col1 = new ColumnConstraints();
+        ColumnConstraints col2 = new ColumnConstraints();
+        ColumnConstraints col3 = new ColumnConstraints();
+        col1.setHgrow(Priority.ALWAYS);
+        col3.setHgrow(Priority.ALWAYS);
+        grid.getColumnConstraints().addAll(col0, col1, col2, col3);
+        
+        
 	}
 		
 	private Node titleLabel() {
