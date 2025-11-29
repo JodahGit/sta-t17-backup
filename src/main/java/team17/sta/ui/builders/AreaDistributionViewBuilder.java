@@ -12,7 +12,9 @@ import javafx.scene.control.ListView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 
+//Contributing Authors: Judah Dairo
 public class AreaDistributionViewBuilder implements Builder<Region>{
+	//Authors: Judah Dairo
 	@Override
     public Region build() {
 		VBox root = new VBox(15,titleLabel(), cohortProgramSection(), areaDistributionList(), buttonRow(), infoLabel());
@@ -20,11 +22,13 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
 		return root;
     }
 	
+	//Authors: Judah Dairo
 	private Node titleLabel() {
 		Label result = new Label("Course Grade Distributions [AREA]");
 		return result;
 	}
 	
+	//Authors: Judah Dairo
 	private Node cohortProgramSection() {
         VBox result = new VBox(5,
                 cohortRow(),
@@ -33,7 +37,8 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         result.setAlignment(Pos.CENTER_LEFT);
         return result;
     }
-
+	
+	//Authors: Judah Dairo
 	private Node cohortRow() {
         Label cohortLabel = new Label("Cohort / Year:");
         Label cohortValue = new Label("empty");  // TO CHANGE
@@ -43,6 +48,7 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         return result;
     }
 	
+	//Authors: Judah Dairo
 	private Node programRow() {
         Label programLabel = new Label("Program:");
         Label programValue = new Label("empty"); // TO CHANGE
@@ -52,6 +58,7 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         return result;
     }
 	
+	//Authors: Judah Dairo
 	private Node areaDistributionList() {
         ListView<String> dataList = new ListView<>();
         dataList.setStyle("-fx-font-family: 'Courier New';");
@@ -60,6 +67,7 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         return dataList;
     }
 	
+	//Authors: Judah Dairo
 	private Node buttonRow() {
         Button exportButton = new Button("Export to Excel");
         Button homeButton   = new Button("HomePage");
@@ -74,6 +82,7 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         return result;
     }
 	
+	//Authors: Judah Dairo
 	private Node infoLabel() {
         return new Label("INFO: ");
     }
