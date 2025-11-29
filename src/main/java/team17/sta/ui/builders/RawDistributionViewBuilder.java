@@ -16,7 +16,7 @@ import javafx.util.Builder;
 public class RawDistributionViewBuilder implements Builder<Region>{
 	@Override
     public Region build() {
-		VBox root = new VBox(15, titleLabel(), cohortProgramSection(), rawDistributionList(), buttonRow());
+		VBox root = new VBox(15, titleLabel(), cohortProgramSection(), rawDistributionList(), buttonRow(), infoLabel());
 		root.setPadding(new Insets(20));
 		return root;
     }
@@ -72,5 +72,9 @@ public class RawDistributionViewBuilder implements Builder<Region>{
         HBox result = new HBox(20, exportButton, homeButton);
         result.setAlignment(Pos.CENTER_LEFT);
         return result;
+    }
+	
+	private Node infoLabel() {
+        return new Label("INFO: ");
     }
 }
