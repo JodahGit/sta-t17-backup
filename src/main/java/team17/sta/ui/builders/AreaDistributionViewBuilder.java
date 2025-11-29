@@ -1,18 +1,20 @@
 package team17.sta.ui.builders;
 
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.util.Builder;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 
 public class AreaDistributionViewBuilder implements Builder<Region>{
 	@Override
     public Region build() {
-		VBox root = new VBox(15,titleLabel(), cohortProgramSection());
+		VBox root = new VBox(15,titleLabel(), cohortProgramSection(), areaDistributionList());
 		root.setPadding(new Insets(20));
 		return root;
     }
@@ -47,5 +49,13 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         HBox result = new HBox(5, programLabel, programValue);
         result.setAlignment(Pos.CENTER_LEFT);
         return result;
+    }
+	
+	private Node areaDistributionList() {
+        ListView<String> dataList = new ListView<>();
+        dataList.setStyle("-fx-font-family: 'Courier New';");
+        HBox.setHgrow(dataList, Priority.ALWAYS);
+        // Add items later
+        return dataList;
     }
 }
