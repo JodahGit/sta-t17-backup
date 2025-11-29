@@ -15,7 +15,7 @@ import javafx.geometry.Pos;
 public class AreaDistributionViewBuilder implements Builder<Region>{
 	@Override
     public Region build() {
-		VBox root = new VBox(15,titleLabel(), cohortProgramSection(), areaDistributionList(), buttonRow());
+		VBox root = new VBox(15,titleLabel(), cohortProgramSection(), areaDistributionList(), buttonRow(), infoLabel());
 		root.setPadding(new Insets(20));
 		return root;
     }
@@ -72,5 +72,9 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         HBox result = new HBox(20, exportButton, homeButton);
         result.setAlignment(Pos.CENTER_LEFT);
         return result;
+    }
+	
+	private Node infoLabel() {
+        return new Label("INFO: ");
     }
 }
