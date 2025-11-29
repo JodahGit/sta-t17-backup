@@ -1,5 +1,6 @@
 package team17.sta.ui.builders;
 
+import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -14,7 +15,7 @@ import javafx.geometry.Pos;
 public class AreaDistributionViewBuilder implements Builder<Region>{
 	@Override
     public Region build() {
-		VBox root = new VBox(15,titleLabel(), cohortProgramSection(), areaDistributionList());
+		VBox root = new VBox(15,titleLabel(), cohortProgramSection(), areaDistributionList(), buttonRow());
 		root.setPadding(new Insets(20));
 		return root;
     }
@@ -57,5 +58,19 @@ public class AreaDistributionViewBuilder implements Builder<Region>{
         HBox.setHgrow(dataList, Priority.ALWAYS);
         // Add items later
         return dataList;
+    }
+	
+	private Node buttonRow() {
+        Button exportButton = new Button("Export to Excel");
+        Button homeButton   = new Button("HomePage");
+
+        exportButton.setMaxWidth(Double.MAX_VALUE);
+        homeButton.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(exportButton, Priority.ALWAYS);
+        HBox.setHgrow(homeButton, Priority.ALWAYS);
+
+        HBox result = new HBox(20, exportButton, homeButton);
+        result.setAlignment(Pos.CENTER_LEFT);
+        return result;
     }
 }
