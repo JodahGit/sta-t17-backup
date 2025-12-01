@@ -9,6 +9,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -59,7 +60,7 @@ public class ViewBuilder implements Builder<Region>{
 		inputGrid.add(cohortComboBox(), 1, 3);
 		
 		//Middle Section
-		HBox viewButtons = new HBox(20, viewAreaDistButton(), viewRawDistButton());
+		HBox viewButtons = new HBox(20, viewAreaDistButton(), viewRawDistButton(), distCheckBox());
 		viewButtons.setAlignment(Pos.CENTER_LEFT);
 		
 		//Bottom Section
@@ -192,15 +193,21 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-		//Authors: Daniel Ogunrinde
-		public Node viewAreaDistButton() {
-		    Button result = new Button("View Area Distribution");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
-		
 	//Authors: Daniel Ogunrinde
+	public Node viewAreaDistButton() {
+	    Button result = new Button("View Area Distribution");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    return result;
+	}
+	
+	public Node distCheckBox() {
+		CheckBox checkbox = new CheckBox("Save Distribution as New File?");
+		checkbox.selectedProperty().bindBidirectional(viewModel.saveNewDistributionProperty());
+		return checkbox;
+	}
+	
+	//Authors: Daniel Ogunrinde, Alex Benton
 	public Node viewRawDistButton() {
 		Button result = new Button("View Raw Distribution");
 	    result.setMaxWidth(Double.MAX_VALUE);

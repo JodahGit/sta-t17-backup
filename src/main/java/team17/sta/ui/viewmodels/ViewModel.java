@@ -27,6 +27,7 @@ public class ViewModel {
 	private final BooleanProperty dataVisibility = new SimpleBooleanProperty(false);
 	private final BooleanProperty transcriptVisibility = new SimpleBooleanProperty(false);
 	private final BooleanProperty distributionVisibility = new SimpleBooleanProperty(false);
+	private final BooleanProperty saveNewDist = new SimpleBooleanProperty(false);
     private final StringProperty schemaFileName = new SimpleStringProperty("No file selected");
     private final TranscriptService transcriptService;
     private final ConfigService configService;
@@ -126,6 +127,10 @@ public class ViewModel {
 	
 	public BooleanProperty transcriptVisibilityProperty() {
 		return transcriptVisibility;
+	}
+	
+	public BooleanProperty saveNewDistributionProperty() {
+		return saveNewDist;
 	}
 	
 	public BooleanProperty distributionVisibilityProperty() {
