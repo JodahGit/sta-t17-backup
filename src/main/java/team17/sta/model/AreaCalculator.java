@@ -7,12 +7,13 @@ import java.util.HashMap;
 public class AreaCalculator {
 	
 	//Authors: Judah Dairo Charlie Clayman
-	public static HashMap<String, int[]> calculateAreaDistribution(TranscriptService ts, SchemaService ss) {
+	public static HashMap<String, int[]> calculateAreaDistribution(TranscriptService ts, SchemaService ss, ConfigService cs) {
 		
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		
 		DistributionSchema ds = ss.getSchema();//1 This gets schema once
-		// HashMap<String, int[]> distributions = new HashMap<>();  2 Not Needed
+		
+		HashMap<String, int[]> courseAreas = new HashMap<String, int[]>();
 		HashMap<String, int[]> areaDistributions = new HashMap<>();
 		for(int i = 0; i < transcriptList.size(); i++) {
 			Transcript t = transcriptList.get(i);
@@ -22,13 +23,19 @@ public class AreaCalculator {
 				
 				String currentCourse = course.getCourseNum();
 				String courseLetters = currentCourse.replaceAll("[^A-Z]", ""); //was "[^0-9]", ""
-				String areaKey = courseLetters + "*";
-
+				String areaKey = cs.getArea(currentCourse);
 				
-				if(!areaDistributions.containsKey(areaKey)) {
-					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
+				if(!courseAreas.containsKey(areaKey)) {
+					courseAreas.put(areaKey,  new int[ds.getNumBins() + 1]);
+					//courseAreas.get(cs.getArea(currentCourse)).add(currentCourse);
+				} else {
+					//courseAreas.get(cs.getArea(currentCourse)).add(currentCourse);
 				}
-				int [] counts = areaDistributions.get(areaKey);
+				
+				/*if(!areaDistributions.containsKey(areaKey)) {
+					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
+				}*/
+				int [] counts = courseAreas.get(areaKey);
 				
 				int bin = ds.findBin(course.getGradeLetter());
 				if (bin != -1) {
@@ -42,6 +49,6 @@ public class AreaCalculator {
 				}
 			}
 		}
-		return areaDistributions;
+		return courseAreas;
 	}
 }
