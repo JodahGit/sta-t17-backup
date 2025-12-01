@@ -112,6 +112,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         list.setPrefHeight(180);
 
         return list;
+    }
     
     //Contributing Authors: Judah Dairo
     private Node addButton() {
