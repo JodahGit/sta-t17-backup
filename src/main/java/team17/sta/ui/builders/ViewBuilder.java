@@ -252,6 +252,10 @@ public class ViewBuilder implements Builder<Region>{
 	    result.setMaxWidth(Double.MAX_VALUE);
 	    result.setPrefWidth(0);
 	    HBox.setHgrow(result, Priority.ALWAYS);
+	    result.setOnAction(evt-> {
+	    	viewModel.openManageConfigGUI();	    	
+	    });
+
 	    return result;
 	}
 	

@@ -13,12 +13,15 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import team17.sta.model.CalculateRawDistribution;
 import team17.sta.model.ConfigService;
 import team17.sta.model.Course;
 import team17.sta.model.DistWriter;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptService;
+import team17.sta.ui.builders.ManageProgConfigBuilder;
 
 //Author - Daniel Ogunrinde, Alex Benton
 public class ViewModel {
@@ -178,4 +181,37 @@ public class ViewModel {
 	public ObservableList<String> currentDistribution() {
 		return currDist;
 	}
+	
+	public void openManageConfigGUI() {
+		System.out.println("program config");
+    	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
+    	
+    	Scene scene = new Scene(configBuilder.build(), 500, 350);
+    	Stage stage = new Stage();
+    	stage.setTitle("Manage Config");
+        stage.setScene(scene);
+        stage.show();
+    	
+	}
+	
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
