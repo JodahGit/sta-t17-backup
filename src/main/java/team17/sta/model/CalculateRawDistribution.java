@@ -3,7 +3,7 @@ package team17.sta.model;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-//Authors: Judah Dairo Daniel Ogunrinde Alex benton
+//Authors: Judah Dairo, Daniel Ogunrinde, Alex benton
 public class CalculateRawDistribution {
 	
 	//Authors: Judah Dairo Daniel Ogunrinde Alex Benton

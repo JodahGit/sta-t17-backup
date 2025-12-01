@@ -5,7 +5,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -13,12 +12,12 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.stage.FileChooser;
 import javafx.util.Builder;
 import javafx.scene.control.TextField;
 
-
+//Contributing Authors: Judah Dairo
 public class ManageDistSchemaBuilder implements Builder<Region>{
+	//Contributing Authors: Judah Dairo
 	@Override
 	public Region build() {
 		HBox currentSchemaRow = new HBox(10, currentSchemaLabel(), currentSchemaField());
@@ -66,14 +65,17 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 				
 	}
 	
+	//Contributing Authors: Judah Dairo
 	private Node titleLabel() {
         return new Label("Manage Distribution Schema");
     }
 	
+	//Contributing Authors: Judah Dairo
 	private Node currentSchemaLabel() {
         return new Label("Current Schema:");
     }
 	
+	//Contributing Authors: Judah Dairo
 	private Node currentSchemaField() {
 		TextField textF = new TextField();
 		textF.setEditable(false);
@@ -82,41 +84,49 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		return textF; 
 	}
 	
+	//Contributing Authors: Judah Dairo
 	private Node levelHeaderLabel() {
         return new Label("Level");
     }
 	
+	//Contributing Authors: Judah Dairo
 	private Node nameHeaderLabel() {
         return new Label("Name");
     }
-
+	
+	//Contributing Authors: Judah Dairo
     private Node gradesHeaderLabel() {
         return new Label("Grades");
     }
     
+    //Contributing Authors: Judah Dairo
     private void addSchemaRow(GridPane grid, int rowI) {
         TextField levelField  = new TextField();
         grid.add(levelField, 0, rowI);	
     }
     
+    //Contributing Authors: Judah Dairo
     private Node addButton() {
         Button b = new Button("Add");
         // ...
         return b;
     }
     
+    //Contributing Authors: Judah Dairo
     private Node removeButton() {
         Button b = new Button("Remove");
         // ...
         return b;
     }
     
+    //Contributing Authors: Judah Dairo
     private Node saveButton() {
         Button b = new Button("Save");
         // ...
         return b;
     }
     
+    //Contributing Authors: Judah Dairo
     private Node saveAsButton() {
         Button b = new Button("Save As");
         // ...
