@@ -1,0 +1,155 @@
+package team17.sta.ui.builders;
+
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.util.Builder;
+import javafx.scene.control.TextField;
+
+//Contributing Authors: Judah Dairo
+public class ManageProgConfigBuilder implements Builder<Region>{
+	//Contributing Authors: Judah Dairo
+	@Override
+	public Region build() {
+		HBox currentConfigRow = new HBox(10, currentConfigLabel(), currentConfigField());
+        currentConfigRow.setAlignment(Pos.CENTER_LEFT);
+        
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(5);
+        
+        ColumnConstraints col0 = new ColumnConstraints();
+        ColumnConstraints col1 = new ColumnConstraints();
+        ColumnConstraints col2 = new ColumnConstraints();
+        ColumnConstraints col3 = new ColumnConstraints();
+        col1.setHgrow(Priority.ALWAYS);
+        col3.setHgrow(Priority.ALWAYS);
+        grid.getColumnConstraints().addAll(col0, col1, col2, col3);
+        
+        grid.add(configHeaderLabel(), 0, 0);
+        
+        Node configList = configListView();
+        GridPane.setColumnSpan(configList, 4);
+        grid.add(configList, 0, 1);
+        
+        TextField courseField = new TextField();
+        TextField areaField   = new TextField();
+        TextField replacementField   = new TextField();
+        
+        GridPane.setHgrow(courseField, Priority.ALWAYS);
+        GridPane.setHgrow(areaField,   Priority.ALWAYS);
+        GridPane.setHgrow(replacementField,   Priority.ALWAYS);
+        
+        grid.add(courseLabel(), 0, 2);
+        grid.add(courseField,   1, 2);
+
+        grid.add(areaLabel(),   2, 2);
+        grid.add(areaField,     3, 2);
+
+        grid.add(replacementLabel(), 0, 3);
+        GridPane.setColumnSpan(replacementField, 3);
+        grid.add(replacementField, 1, 3);
+        
+        HBox buttonsRow = new HBox(10,
+                addButton(),
+                removeButton(),
+                saveButton(),
+                saveAsButton()
+        );
+        buttonsRow.setAlignment(Pos.CENTER);
+        
+        VBox root = new VBox(20,
+                titleLabel(),
+                currentConfigRow,
+                grid,
+                buttonsRow
+        );
+        root.setPadding(new Insets(20));
+        return root;
+        
+	}
+	
+	//Contributing Authors: Judah Dairo
+	private Node titleLabel() {
+        return new Label("Manage Program Configuration");
+    }
+	
+	//Contributing Authors: Judah Dairo
+	private Node currentConfigLabel() {
+        return new Label("Current Config:");
+    }
+	
+	//Contributing Authors: Judah Dairo
+	private Node currentConfigField() {
+        TextField text = new TextField();
+        text.setEditable(false);
+        text.setPrefColumnCount(25);
+        text.setText("No config selected");
+        return text;
+    }
+	
+	//Contributing Authors: Judah Dairo
+	private Node configHeaderLabel() {
+        return new Label("Program");
+    }
+	
+	//Contributing Authors: Judah Dairo
+	private Node configListView() {
+        ListView<String> list = new ListView<>();
+        list.setStyle("-fx-font-family: 'Courier New';");
+        list.setPrefHeight(200);
+        return list;
+    }
+	
+	//Contributing Authors: Judah Dairo
+	private Node courseLabel() {
+        return new Label("Course Number");
+    }
+	
+	//Contributing Authors: Judah Dairo
+    private Node areaLabel() {
+        return new Label("Area");
+    }
+
+    //Contributing Authors: Judah Dairo
+    private Node replacementLabel() {
+        return new Label("Replacement (If Any)");
+    }
+    
+    //Contributing Authors: Judah Dairo
+    private Node addButton() {
+        Button b = new Button("Add");
+        // ...
+        return b;
+    }
+    
+    //Contributing Authors: Judah Dairo
+    private Node removeButton() {
+        Button b = new Button("Remove");
+        // ...
+        return b;
+    }
+    
+  //Contributing Authors: Judah Dairo
+    private Node saveButton() {
+        Button b = new Button("Save");
+        // ...
+        return b;
+    }
+    
+    //Contributing Authors: Judah Dairo
+    private Node saveAsButton() {
+        Button b = new Button("Save As");
+        // ...
+        return b;
+    }
+}
