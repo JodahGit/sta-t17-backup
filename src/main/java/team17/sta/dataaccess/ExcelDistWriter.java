@@ -9,10 +9,11 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import team17.sta.model.DistWriter;
 
-//Author - Daniel Ogunrinde
+//Author - Daniel Ogunrinde, Judah Dairo
 public class ExcelDistWriter implements DistWriter{
 
 	@Override
+	//Daniel Ogunrinde
 	public Workbook writeRawDist(HashMap<String, int[]> rawDist) {
         Workbook wb = new XSSFWorkbook();
         Sheet sheet = wb.createSheet("RawDistribution");
@@ -57,6 +58,12 @@ public class ExcelDistWriter implements DistWriter{
         System.out.println("Wrote to RawDist.xlsx");
         return wb;
 	}
-
-
+	
+	//Judah Dairo
+	public Workbook writeAreaDist(HashMap<String, int[]> areaDist) {
+		Workbook wb = new XSSFWorkbook();
+		Sheet sheet = wb.createSheet("Area Distribution");
+		 
+		
+	}
 }
