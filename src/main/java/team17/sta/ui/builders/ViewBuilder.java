@@ -1,9 +1,6 @@
 package team17.sta.ui.builders;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.List;
 
 import javafx.beans.value.ChangeListener;
@@ -23,7 +20,6 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
-import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.util.Builder;
 import team17.sta.model.Course;
 import team17.sta.ui.viewmodels.ViewModel;

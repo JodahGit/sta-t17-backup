@@ -153,6 +153,10 @@ public class ViewModel {
     public StringProperty schemaFileNameProperty() {
         return schemaFileName;
     }
+    
+    public TranscriptService getTranscriptService() {
+    	return transcriptService;
+    }
 
     //Authors: Alex Benton
 	public void displayDistribution() {
@@ -206,9 +210,9 @@ public class ViewModel {
 	}
 	
 	public void openCohortGUI() {
-		CohortBuilder distBuilder = new CohortBuilder();
+		CohortBuilder cohortBuilder = new CohortBuilder(this);
     	
-    	Scene scene = new Scene(distBuilder.build(), 500, 350);
+    	Scene scene = new Scene(cohortBuilder.build(), 500, 350);
     	Stage stage = new Stage();
     	stage.setTitle("Manage Cohort");
         stage.setScene(scene);

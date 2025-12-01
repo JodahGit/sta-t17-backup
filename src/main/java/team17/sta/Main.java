@@ -15,7 +15,6 @@ import team17.sta.model.SchemaReader;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptReader;
 import team17.sta.model.TranscriptService;
-import team17.sta.ui.builders.ManageProgConfigBuilder;
 import team17.sta.ui.builders.ViewBuilder;
 import team17.sta.ui.viewmodels.ViewModel;
 
