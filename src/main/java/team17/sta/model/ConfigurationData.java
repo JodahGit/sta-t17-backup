@@ -22,4 +22,15 @@ public class ConfigurationData {
 	public String getArea(String courseNum) {
 		return area.get(courseNum);
 	}
+	
+	//Authors: Alex Benton
+	public String getToBeReplaced(String replaceNum) {
+		String replace = null;
+		for (String key : replacements.keySet()) {
+			if (replacements.get(key).contains(replaceNum)) {
+				replace = key;
+			}
+		}
+		return replace;
+	}
 }

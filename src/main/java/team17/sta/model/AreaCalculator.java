@@ -27,7 +27,9 @@ public class AreaCalculator {
 				String currentCourse = course.getCourseNum();
 				String courseLetters = currentCourse.replaceAll("[^A-Z]", ""); //was "[^0-9]", ""
 				String areaKey = cs.getArea(currentCourse);
-				
+				if(areaKey == null) {
+					
+				}
 				if(!courseAreas.containsKey(areaKey)) {
 					courseAreas.put(areaKey,  new int[ds.getNumBins() + 1]);
 					//courseAreas.get(cs.getArea(currentCourse)).add(currentCourse);
