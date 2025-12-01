@@ -3,15 +3,15 @@ package team17.sta.model;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-//Authors: Judah Dairo Charlie Clayman
+//Authors: Judah Dairo Charlie Clayman, Alex Benton
 public class AreaCalculator {
 	
-	//Authors: Judah Dairo Charlie Clayman
+	//Authors: Judah Dairo Charlie Clayman, Alex Benton
 	public static HashMap<String, int[]> calculateAreaDistribution(TranscriptService ts, SchemaService ss, ConfigService cs) {
 		
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		
-		DistributionSchema ds = ss.getSchema();//1 This gets schema once
+		DistributionSchema ds = ss.getSchema();
 		ConfigurationData cd = cs.getConfig();
 		
 		HashMap<String, int[]> courseAreas = new HashMap<String, int[]>();
@@ -35,17 +35,8 @@ public class AreaCalculator {
 				}
 				if(!courseAreas.containsKey(areaKey)) {
 					courseAreas.put(areaKey,  new int[ds.getNumBins() + 1]);
-					//courseAreas.get(cs.getArea(currentCourse)).add(currentCourse);
-				} else {
-					//courseAreas.get(cs.getArea(currentCourse)).add(currentCourse);
 				}
-				
-				/*if(!areaDistributions.containsKey(areaKey)) {
-					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
-					
-				}*/
-				currentReplacements = cd.getReplacements(currentCourse);
-				
+
 				int [] counts = courseAreas.get(areaKey);
 				
 				int bin = ds.findBin(course.getGradeLetter());
