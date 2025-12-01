@@ -117,7 +117,6 @@ public class ViewBuilder implements Builder<Region>{
 	    		viewModel.setTranscriptFiles(selectedFiles);
 	    	}
 	    });		
-	    
 	    return result;
 	}
 	
@@ -192,13 +191,14 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-		//Authors: Daniel Ogunrinde
-		public Node viewAreaDistButton() {
-		    Button result = new Button("View Area Distribution");
-		    result.setMaxWidth(Double.MAX_VALUE);
-		    HBox.setHgrow(result, Priority.ALWAYS);
-		    return result;
-		}
+	//Authors: Daniel Ogunrinde
+	public Node viewAreaDistButton() {
+	    Button result = new Button("View Area Distribution");
+	    result.setMaxWidth(Double.MAX_VALUE);
+	    HBox.setHgrow(result, Priority.ALWAYS);
+	    result.disableProperty().bind(viewModel.canProceedProperty().not());
+	    return result;
+	}
 		
 	//Authors: Daniel Ogunrinde
 	public Node viewRawDistButton() {
@@ -230,6 +230,8 @@ public class ViewBuilder implements Builder<Region>{
 				}
 	    	}
 	    }); */
+	    result.disableProperty().bind(viewModel.canProceedProperty().not());
+
 	    return result;
 	}
 		
@@ -242,6 +244,8 @@ public class ViewBuilder implements Builder<Region>{
 	    result.setOnAction(evt-> {
 	    	viewModel.openCohortGUI();	    	
 	    });
+	    result.disableProperty().bind(viewModel.canProceedProperty().not());
+
 	    return result;
 	}
 	
@@ -254,6 +258,7 @@ public class ViewBuilder implements Builder<Region>{
 	    result.setOnAction(evt-> {
 	    	viewModel.openManageConfigGUI();	    	
 	    });
+	    result.disableProperty().bind(viewModel.canProceedProperty().not());
 
 	    return result;
 	}
@@ -267,6 +272,8 @@ public class ViewBuilder implements Builder<Region>{
 	    result.setOnAction(evt-> {
 	    	viewModel.openManageDistributionGUI();	    	
 	    });
+	    result.disableProperty().bind(viewModel.canProceedProperty().not());
+
 	    return result;
 	}
 		

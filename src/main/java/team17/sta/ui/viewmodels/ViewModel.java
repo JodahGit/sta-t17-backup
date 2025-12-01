@@ -39,9 +39,12 @@ public class ViewModel {
     private final ObservableList<String> currDist;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
     private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
+    private final BooleanProperty canProceedProperty = new SimpleBooleanProperty(false);
     private final SchemaService schemaService;
     private final DistWriter distWriter;
-
+    private boolean transcriptsSelected = false;
+    private boolean configSelected = false;
+    private boolean schemaSelected = false;
 
     public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService, DistWriter dw) {
         this.transcriptService = transcriptService;
@@ -70,6 +73,10 @@ public class ViewModel {
             currTranscript.setAll(transcriptService.getTranscriptAt(1));
             numTranscripts.set(transcriptService.getNumTranscripts());
             transcriptVisibility.set(true);
+            
+            transcriptsSelected = true;
+            setCanProceedProperty();
+
         }
         
     }
@@ -81,6 +88,8 @@ public class ViewModel {
         	this.configFileName.set(files.get(0).getName());
             
             configService.updateConfigFile(files.get(0));
+            configSelected = true;
+            setCanProceedProperty();
         }
     }
     
@@ -89,6 +98,8 @@ public class ViewModel {
         if (files != null && !files.isEmpty()) {
         	this.schemaFileName.set(files.get(0).getName());
             schemaService.updateSchemaFile(files.get(0));
+            schemaSelected  = true;
+            setCanProceedProperty();
         }
     }
     /*
@@ -157,7 +168,14 @@ public class ViewModel {
     public TranscriptService getTranscriptService() {
     	return transcriptService;
     }
+    
+    public BooleanProperty canProceedProperty() {
+    	return canProceedProperty;
+    }
 
+    public void setCanProceedProperty() {
+    	canProceedProperty.set(configSelected && transcriptsSelected && schemaSelected);
+    }
     //Authors: Alex Benton
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
@@ -188,6 +206,7 @@ public class ViewModel {
 		return currDist;
 	}
 	
+	//Daniel
 	public void openManageConfigGUI() {
     	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
     	
@@ -198,6 +217,7 @@ public class ViewModel {
         stage.show();
     	
 	}
+	//Daniel
 	public void openManageDistributionGUI() {
 		ManageDistSchemaBuilder distBuilder = new ManageDistSchemaBuilder();
     	
@@ -208,7 +228,7 @@ public class ViewModel {
         stage.show();
     	
 	}
-	
+	//Daniel
 	public void openCohortGUI() {
 		CohortBuilder cohortBuilder = new CohortBuilder(this);
     	
@@ -218,6 +238,8 @@ public class ViewModel {
         stage.setScene(scene);
         stage.show();
 	}
+	
+
 
 }
 
