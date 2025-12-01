@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import javafx.beans.property.BooleanProperty;
@@ -18,6 +19,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import team17.sta.model.AreaCalculator;
 import team17.sta.model.CalculateRawDistribution;
 import team17.sta.model.ConfigService;
 import team17.sta.model.Course;
@@ -208,6 +210,19 @@ public class ViewModel {
     public void setCanProceedProperty() {
     	canProceedProperty.set(configSelected && transcriptsSelected && schemaSelected);
     }
+    
+    // Authors: Charlie Clayman
+    public void printAreaDist() {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+		HashMap<String, int[]> areaDistribution = AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
+		ArrayList<String> formattedDist = formatDist(areaDistribution);
+		currDist.setAll(formattedDist);
+		transcriptVisibility.set(false);
+		distributionVisibility.set(true);
+		dataLabel.set("Area Distribution:");
+    }
+    
     //Authors: Alex Benton
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
@@ -235,7 +250,7 @@ public class ViewModel {
 	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
 		ArrayList<String> dist = new ArrayList<String>();
 		distribution.forEach((k, v) -> {
-			String oneLine = String.format("%-10s", k);
+			String oneLine = String.format("%-15s", k);
 			for (int val : v) {
 				oneLine += String.format("%15d", val);
 			}
