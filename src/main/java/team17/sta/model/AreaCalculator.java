@@ -16,6 +16,8 @@ public class AreaCalculator {
 		
 		HashMap<String, int[]> courseAreas = new HashMap<String, int[]>();
 		HashMap<String, int[]> areaDistributions = new HashMap<>();
+		
+		ArrayList<String> currentReplacements;
 		for(int i = 0; i < transcriptList.size(); i++) {
 			Transcript t = transcriptList.get(i);
 			
@@ -35,7 +37,10 @@ public class AreaCalculator {
 				
 				/*if(!areaDistributions.containsKey(areaKey)) {
 					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
+					
 				}*/
+				currentReplacements = cd.getReplacements(currentCourse);
+				
 				int [] counts = courseAreas.get(areaKey);
 				
 				int bin = ds.findBin(course.getGradeLetter());
