@@ -58,10 +58,5 @@ public class ExcelDistWriter implements DistWriter{
         return wb;
 	}
 
-	//To be implemented
-	@Override
-	public Workbook addRawDist(HashMap<String, int[]> dist, String filePath) {
-		return null;
-	}
 
 }

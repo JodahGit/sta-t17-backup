@@ -1,6 +1,9 @@
 package team17.sta.ui.viewmodels;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -104,15 +107,34 @@ public class ViewModel {
     }*/
     
     //Author - Daniel Ogunrinde, Alex Benton
-    public Workbook saveRawDist(HashMap<String, int[]> dist, String file) {
+    public Workbook saveRawDist(HashMap<String, int[]> dist) {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+    	return distWriter.writeRawDist(dist);	
+    }
+    
+    //Author - Daniel Ogunrinde, Alex Benton
+    public void saveRawDist(HashMap<String, int[]> dist, File file) {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
     	
-		if (saveNewDist.getValue()) {
-			return distWriter.writeRawDist(dist);
-		} else {
-			return distWriter.addRawDist(dist, file);
-		} 
+		Workbook newFile = null;
+		if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			newFile = distWriter.writeRawDist(dist);
+    			newFile.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					newFile.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
     }
     
     public StringProperty transcriptFileNameProperty() {
@@ -163,7 +185,18 @@ public class ViewModel {
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
 				transcriptService, schemaService);
-		saveRawDist(distribution, "temp");
+		saveRawDist(distribution);
+		ArrayList<String> formattedDist = formatDist(distribution);
+		currDist.setAll(formattedDist);
+		transcriptVisibility.set(false);
+		distributionVisibility.set(true);
+		dataLabel.set("Raw Distribution:");
+	}
+	
+	public void displayDistribution(File file) {
+		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
+				transcriptService, schemaService);
+		
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
