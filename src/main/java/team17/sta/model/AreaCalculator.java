@@ -25,10 +25,10 @@ public class AreaCalculator {
 				Course course = t.getCourses().get(j);
 				
 				String currentCourse = course.getCourseNum();
-				String courseLetters = currentCourse.replaceAll("[^A-Z]", ""); //was "[^0-9]", ""
 				String areaKey = cs.getArea(currentCourse);
 				if(areaKey == null) {
-					
+					areaKey = cd.getToBeReplaced(currentCourse);
+					System.out.println(areaKey);
 				}
 				if(!courseAreas.containsKey(areaKey)) {
 					courseAreas.put(areaKey,  new int[ds.getNumBins() + 1]);
@@ -53,7 +53,6 @@ public class AreaCalculator {
 						counts[ds.getNumBins()] += counts[k];
 					}
 				} else {
-					System.out.printf("Error");
 				}
 			}
 		}

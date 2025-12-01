@@ -54,8 +54,9 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 					
 					replacementsMap.put(courseNum, replacements);
 					areaMap.put(courseNum, area);
+					System.out.println(replacements);
 					replacements.clear();
-					
+					System.out.println(replacementsMap.get(courseNum) + " after");
 					data = new ConfigurationData(replacementsMap, areaMap);
 				} catch (IllegalArgumentException e) {
 					System.out.println("Error parsing configuration at this line: "+ e.getMessage());
