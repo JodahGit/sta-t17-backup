@@ -197,6 +197,7 @@ public class ViewBuilder implements Builder<Region>{
 	    result.setMaxWidth(Double.MAX_VALUE);
 	    HBox.setHgrow(result, Priority.ALWAYS);
 	    result.disableProperty().bind(viewModel.canProceedProperty().not());
+	    result.setOnAction(evt -> viewModel.printAreaDist());
 	    return result;
 	}
 		
