@@ -8,7 +8,10 @@ import java.util.HashMap;
 
 import org.junit.jupiter.api.Test;
 
+import team17.sta.dataaccess.ExcelConfigDistReader;
 import team17.sta.model.CalculateRawDistribution;
+import team17.sta.model.ConfigService;
+import team17.sta.model.ConfigurationReader;
 import team17.sta.model.Course;
 import team17.sta.model.DistributionSchema;
 import team17.sta.model.SchemaReader;
@@ -46,13 +49,18 @@ class CalculateRawDistributionTest {
         TranscriptService ts = new TranscriptService(fakeTrans);
         ts.updateTranscriptFiles(files);
         
+        
         DistributionSchema fakeSchema = new FakeDistributionSchema(); 
-        SchemaReader fakeSchRead      = new FakeSchemaReader(fakeSchema); 
-        
+        SchemaReader fakeSchRead      = new FakeSchemaReader(fakeSchema);
+      
         File fakeXlsx    = new File("test.xlsx"); 
-        SchemaService ss = new SchemaService(fakeSchRead); 
+        SchemaService ss = new SchemaService(fakeSchRead);
         
-        HashMap<String, int[]> result = CalculateRawDistribution.calculateRawDistribution(ts, ss); 
+        ConfigurationReader cr = new ExcelConfigDistReader();
+        ConfigService cs = new ConfigService(cr);
+        
+        HashMap<String, int[]> result = CalculateRawDistribution.calculateRawDistribution(ts, ss, cs);
+
 	
         int[] cs2383  = result.get("CS2383"); 
         int[] cs2043  = result.get("CS2043"); 
