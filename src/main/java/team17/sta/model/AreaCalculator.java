@@ -12,6 +12,7 @@ public class AreaCalculator {
 		ArrayList<Transcript> transcriptList = ts.getTranscriptList();
 		
 		DistributionSchema ds = ss.getSchema();//1 This gets schema once
+		ConfigurationData cd = cs.getConfig();
 		
 		HashMap<String, int[]> courseAreas = new HashMap<String, int[]>();
 		HashMap<String, int[]> areaDistributions = new HashMap<>();
