@@ -64,6 +64,12 @@ public class ExcelDistWriter implements DistWriter{
 		Workbook wb = new XSSFWorkbook();
 		Sheet sheet = wb.createSheet("Area Distribution");
 		 
-		
+		Row header = sheet.createRow(0);
+		header.createCell(0).setCellValue("Area");
+		header.createCell(1).setCellValue("Excced");
+	    header.createCell(2).setCellValue("Meets");
+	    header.createCell(3).setCellValue("Marginal");
+	    header.createCell(4).setCellValue("Fails");
+	    header.createCell(5).setCellValue("N");
 	}
 }
