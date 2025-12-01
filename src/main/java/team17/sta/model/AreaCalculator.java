@@ -28,7 +28,10 @@ public class AreaCalculator {
 				String areaKey = cs.getArea(currentCourse);
 				if(areaKey == null) {
 					areaKey = cd.getToBeReplaced(currentCourse);
-					System.out.println(areaKey);
+					areaKey = cs.getArea(areaKey);
+					if (areaKey == null) {
+						areaKey = "Other";
+					}
 				}
 				if(!courseAreas.containsKey(areaKey)) {
 					courseAreas.put(areaKey,  new int[ds.getNumBins() + 1]);
