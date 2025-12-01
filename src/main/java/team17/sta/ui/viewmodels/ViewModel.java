@@ -255,7 +255,7 @@ public class ViewModel {
 	public void openManageConfigGUI() {
     	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
     	
-    	Scene scene = new Scene(configBuilder.build(), 500, 350);
+    	Scene scene = new Scene(configBuilder.build(), 600, 350);
     	Stage stage = new Stage();
     	stage.setTitle("Manage Config");
         stage.setScene(scene);
@@ -264,9 +264,9 @@ public class ViewModel {
 	}
 	//Daniel
 	public void openManageDistributionGUI() {
-		ManageDistSchemaBuilder distBuilder = new ManageDistSchemaBuilder();
+		ManageDistSchemaBuilder distBuilder = new ManageDistSchemaBuilder(this);
     	
-    	Scene scene = new Scene(distBuilder.build(), 500, 350);
+    	Scene scene = new Scene(distBuilder.build(), 600, 350);
     	Stage stage = new Stage();
     	stage.setTitle("Manage Schema");
         stage.setScene(scene);
@@ -277,7 +277,7 @@ public class ViewModel {
 	public void openCohortGUI() {
 		CohortBuilder cohortBuilder = new CohortBuilder(this);
     	
-    	Scene scene = new Scene(cohortBuilder.build(), 500, 350);
+    	Scene scene = new Scene(cohortBuilder.build(), 600, 350);
     	Stage stage = new Stage();
     	stage.setTitle("Manage Cohort");
         stage.setScene(scene);

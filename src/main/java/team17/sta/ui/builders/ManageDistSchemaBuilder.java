@@ -14,10 +14,19 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.util.Builder;
+import team17.sta.ui.viewmodels.ViewModel;
 import javafx.scene.control.TextField;
 
-//Contributing Authors: Judah Dairo
+//Contributing Authors: Judah Dairo, Daniel O
 public class ManageDistSchemaBuilder implements Builder<Region>{
+	
+	private ViewModel viewModel;
+	
+	//Daniel.O
+	public ManageDistSchemaBuilder(ViewModel viewModel)	{	
+		this.viewModel = viewModel;
+	}
+	
 	//Contributing Authors: Judah Dairo
 	@Override
 	public Region build() {
@@ -87,7 +96,8 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		TextField textF = new TextField();
 		textF.setEditable(false);
 		textF.setPrefColumnCount(25);
-		textF.setText("No schema selected");
+		//textF.setText("No schema selected");
+		textF.textProperty().bind(viewModel.schemaFileNameProperty());
 		return textF; 
 	}
 	
