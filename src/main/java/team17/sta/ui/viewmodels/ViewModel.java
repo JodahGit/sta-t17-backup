@@ -7,6 +7,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -40,6 +42,7 @@ public class ViewModel {
     private final TranscriptService transcriptService;
     private final ConfigService configService;
     private final ObservableList<Course> currTranscript;
+    private final ObservableList<String> currSchemaList;
     private final ObservableList<String> currDist;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
     private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
@@ -56,6 +59,7 @@ public class ViewModel {
 		this.configService = configService;
 		currTranscript = FXCollections.observableArrayList();
 		currDist = FXCollections.observableArrayList();
+		currSchemaList = FXCollections.observableArrayList();
 		this.schemaService = schemaService;
 		this.distWriter = dw;
     }
@@ -106,6 +110,7 @@ public class ViewModel {
             schemaService.updateSchemaFile(files.get(0));
             schemaSelected  = true;
             setCanProceedProperty();
+            printHashMap(schemaService.getSchemaHash());
         }
     }
     /*
@@ -179,6 +184,10 @@ public class ViewModel {
 	
 	public ObservableList<Course> currentTranscript() {
 		return currTranscript;
+	}
+	
+	public ObservableList<String> currSchemaList() {
+		return currSchemaList;
 	}
 	
 	public StringProperty dataLabelProperty() {
@@ -284,7 +293,27 @@ public class ViewModel {
         stage.show();
 	}
 	
-
+	public HashMap<Integer, ArrayList<String>> displaySchema(){
+		HashMap<Integer, ArrayList<String>> result = schemaService.getSchemaHash();
+				
+		return result;
+	}
+	
+	public ArrayList<String> schemaArray(){
+		return schemaService.getSchemaHash().get(0);
+	}
+	
+	public static void printHashMap(HashMap<Integer, ArrayList<String>> map) {
+		for(Integer key: map.keySet()) {
+			ArrayList<String> values = map.get(key);
+			
+			System.out.println("Key: " + key);
+			System.out.println("Values: " + values);
+			System.out.println("-----------------------");
+		}
+	}
+	
+	
 
 }
 

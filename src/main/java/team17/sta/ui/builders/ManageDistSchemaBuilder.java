@@ -1,6 +1,10 @@
 package team17.sta.ui.builders;
 
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -51,7 +55,9 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		//CHANGING TO SHOW LIST INSTEAD
 		Node schemaList= schemaListView();
 		GridPane.setColumnSpan(schemaList, 4);
-		grid.add(schemaList, 0, 1);
+		//grid.add(schemaList, 0, 1);
+		grid.add(schemaDisplay(), 0, 1);
+		
 		
 		
 		TextField nameField   = new TextField();
@@ -80,6 +86,20 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         return result;
 				
 	}
+	//Daniel
+	private Node schemaDisplay() {
+		VBox result = new VBox(8);
+		HashMap<Integer, ArrayList<String>> out= viewModel.displaySchema();
+		
+		for(Integer key: out.keySet()) {
+			System.out.println(key);
+			result.getChildren().add(row(key, out.get(key)));
+		}
+		
+		return result;
+	}
+	
+
 	
 	//Contributing Authors: Judah Dairo
 	private Node titleLabel() {

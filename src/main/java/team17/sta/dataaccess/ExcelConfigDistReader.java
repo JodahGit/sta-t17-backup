@@ -21,9 +21,10 @@ import team17.sta.model.ConfigurationReader;
 import team17.sta.model.DistributionSchema;
 import team17.sta.model.SchemaReader;
 
-//Authors: Alex Benton, Charlie Clayman
+//Authors: Alex Benton, Charlie Clayman, Daniel, Judah
 public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 
+	private HashMap<Integer, ArrayList<String>> schemaHash;
 	//Contributing Authors: Charlie Clayman
 	public ConfigurationData readConfig(File filePath) {
 		ConfigurationData data = null;
@@ -71,8 +72,9 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 		return data;
 	}
 	
-	//Authors: Alex Benton	
+	//Authors: Alex Benton
 	public DistributionSchema readSchema(File filePath) {
+		schemaHash = new HashMap<Integer, ArrayList<String>>();
 		DistributionSchema schema = new DistributionSchema();
 		try (FileInputStream f = new FileInputStream(filePath);
 			Workbook workbook = new XSSFWorkbook(f);) {
@@ -83,10 +85,15 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 				curr = row.next();
 				Iterator<Cell> cells = curr.iterator();
 				Bin bin = new Bin(cells.next().getStringCellValue());
+				ArrayList<String> data = new ArrayList<String>();
+				data.add(bin.getBinTitle());
 				while(cells.hasNext()) {
-					bin.addValue(cells.next().getStringCellValue());
+					String cellValue = cells.next().getStringCellValue();
+					bin.addValue(cellValue);
+					data.add(cellValue);
 				}
 				schema.addBin(bin);
+				schemaHash.put(curr.getRowNum(), data);
 			}
 		} catch	(IllegalArgumentException e) {
 			System.out.println("Missing schema sheet: " + e.getMessage());
@@ -116,5 +123,12 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
             default:
                 return Optional.empty();
         }
+	}
+	
+	
+	//Daniel, Judah
+	@Override
+	public HashMap<Integer, ArrayList<String>> getSchemaHash() {
+		return schemaHash;
 	}
 }
