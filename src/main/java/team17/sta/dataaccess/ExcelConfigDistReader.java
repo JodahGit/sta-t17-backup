@@ -40,9 +40,10 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 			
 			String courseNum;
 			String area;
-			ArrayList<String> replacements = new ArrayList<String>();
+			ArrayList<String> replacements;
 			Row curr;
 			while (row.hasNext()) {
+				replacements = new ArrayList<String>();
 				curr = row.next();
 				Iterator<Cell> cells = curr.iterator();
 				try {
