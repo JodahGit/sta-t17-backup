@@ -21,6 +21,7 @@ import team17.sta.model.Course;
 import team17.sta.model.DistWriter;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptService;
+import team17.sta.ui.builders.ManageDistSchemaBuilder;
 import team17.sta.ui.builders.ManageProgConfigBuilder;
 
 //Author - Daniel Ogunrinde, Alex Benton
@@ -183,7 +184,6 @@ public class ViewModel {
 	}
 	
 	public void openManageConfigGUI() {
-		System.out.println("program config");
     	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
     	
     	Scene scene = new Scene(configBuilder.build(), 500, 350);
@@ -193,7 +193,16 @@ public class ViewModel {
         stage.show();
     	
 	}
-	
+	public void openManageDistributionGUI() {
+		ManageDistSchemaBuilder distBuilder = new ManageDistSchemaBuilder();
+    	
+    	Scene scene = new Scene(distBuilder.build(), 500, 350);
+    	Stage stage = new Stage();
+    	stage.setTitle("Manage Schema");
+        stage.setScene(scene);
+        stage.show();
+    	
+	}
 
 }
 
