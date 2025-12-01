@@ -21,6 +21,7 @@ import team17.sta.model.Course;
 import team17.sta.model.DistWriter;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptService;
+import team17.sta.ui.builders.CohortBuilder;
 import team17.sta.ui.builders.ManageDistSchemaBuilder;
 import team17.sta.ui.builders.ManageProgConfigBuilder;
 
@@ -202,6 +203,16 @@ public class ViewModel {
         stage.setScene(scene);
         stage.show();
     	
+	}
+	
+	public void openCohortGUI() {
+		CohortBuilder distBuilder = new CohortBuilder();
+    	
+    	Scene scene = new Scene(distBuilder.build(), 500, 350);
+    	Stage stage = new Stage();
+    	stage.setTitle("Manage Cohort");
+        stage.setScene(scene);
+        stage.show();
 	}
 
 }
