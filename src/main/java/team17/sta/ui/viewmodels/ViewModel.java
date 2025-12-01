@@ -1,6 +1,9 @@
 package team17.sta.ui.viewmodels;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -32,6 +35,7 @@ public class ViewModel {
 	private final BooleanProperty dataVisibility = new SimpleBooleanProperty(false);
 	private final BooleanProperty transcriptVisibility = new SimpleBooleanProperty(false);
 	private final BooleanProperty distributionVisibility = new SimpleBooleanProperty(false);
+	private final BooleanProperty saveNewDist = new SimpleBooleanProperty(false);
     private final StringProperty schemaFileName = new SimpleStringProperty("No file selected");
     private final TranscriptService transcriptService;
     private final ConfigService configService;
@@ -119,14 +123,34 @@ public class ViewModel {
     	
     }*/
     
-    //Author - Daniel Ogunrinde, 
-    public Workbook saveRawDist() {
+    //Author - Daniel Ogunrinde, Alex Benton
+    public Workbook saveRawDist(HashMap<String, int[]> dist) {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
-    	
-		HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService, configService);
-    	return distWriter.writeRawDist(out);
-    	
+    	return distWriter.writeRawDist(dist);	
+    }
+    
+    //Author - Daniel Ogunrinde, Alex Benton
+    public void saveRawDist(HashMap<String, int[]> dist, File file) {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+		Workbook newFile = null;
+		if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			newFile = distWriter.writeRawDist(dist);
+    			newFile.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					newFile.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
     }
     
     public StringProperty transcriptFileNameProperty() {
@@ -143,6 +167,10 @@ public class ViewModel {
 	
 	public BooleanProperty transcriptVisibilityProperty() {
 		return transcriptVisibility;
+	}
+	
+	public BooleanProperty saveNewDistributionProperty() {
+		return saveNewDist;
 	}
 	
 	public BooleanProperty distributionVisibilityProperty() {
@@ -183,7 +211,8 @@ public class ViewModel {
     //Authors: Alex Benton
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
-				transcriptService, schemaService, configService);
+					transcriptService, schemaService, configService);
+		saveRawDist(distribution);
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
@@ -191,6 +220,18 @@ public class ViewModel {
 		dataLabel.set("Raw Distribution:");
 	}
 	
+	public void displayDistribution(File file) {
+		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
+				transcriptService, schemaService, configService);
+		saveRawDist(distribution, file);
+		ArrayList<String> formattedDist = formatDist(distribution);
+		currDist.setAll(formattedDist);
+		transcriptVisibility.set(false);
+		distributionVisibility.set(true);
+		dataLabel.set("Raw Distribution:");
+	}
+	
+	//Authors: Alex Benton
 	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
 		ArrayList<String> dist = new ArrayList<String>();
 		distribution.forEach((k, v) -> {
