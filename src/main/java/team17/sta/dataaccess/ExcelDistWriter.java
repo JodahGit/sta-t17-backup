@@ -81,5 +81,9 @@ public class ExcelDistWriter implements DistWriter{
 	        }
 			curRow++;
 	    }
+	    
+	    for (int c = 0; c < 3; c++){ 
+	    	sheet.autoSizeColumn(c); 
+	    }
 	}
 }
