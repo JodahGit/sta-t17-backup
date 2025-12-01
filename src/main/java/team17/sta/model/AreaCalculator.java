@@ -41,14 +41,17 @@ public class AreaCalculator {
 				} else {
 					//courseAreas.get(cs.getArea(currentCourse)).add(currentCourse);
 				}
+				
 				if (!gradePointMap.containsKey(areaKey)) {
 					gradePointMap.put(areaKey, new ArrayList<Double>());
-					gradePointMap.put(areaKey, );
 				}
-				/*if(!areaDistributions.containsKey(areaKey)) {
-					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
-					
-				}*/
+				gradePointMap.get(areaKey).add(getGradePoints(course.getGradeLetter()));
+				
+				if (!creditHourMap.containsKey(areaKey)) {
+					creditHourMap.put(areaKey, new ArrayList<Double>());
+				}
+				creditHourMap.get(areaKey).add(course.getCreditHour());
+				
 				currentReplacements = cd.getReplacements(currentCourse);
 				
 				int [] counts = courseAreas.get(areaKey);
@@ -68,7 +71,7 @@ public class AreaCalculator {
 	}
 	
 	// Author: Charlie Clayman
-	private double getGradePoints(String grade) {
+	private static double getGradePoints(String grade) {
 		double result;
 		switch (grade) {
 		case "A+":
