@@ -23,12 +23,21 @@ public class ConfigurationData {
 		return area.get(courseNum);
 	}
 	
-	//Authors: Alex Benton
+	//Authors: Alex Benton, Charlie Clayman
 	public String getToBeReplaced(String replaceNum) {
 		String replace = null;
 		for (String key : replacements.keySet()) {
 			if (replacements.get(key).contains(replaceNum)) {
 				replace = key;
+			}
+		}
+		
+		if (replace == null) {
+			replaceNum = replaceNum.replaceAll("[^A-Z]", "") + "*";
+			for (String key : replacements.keySet()) {
+				if (replacements.get(key).contains(replaceNum)) {
+					replace = key;
+				}
 			}
 		}
 		return replace;
