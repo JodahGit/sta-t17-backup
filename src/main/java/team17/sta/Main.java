@@ -40,9 +40,9 @@ public class Main extends Application{
 			
 			ViewModel viewModel = new ViewModel(service, cService,sService, distWriter);
 			ViewBuilder viewBuilder = new ViewBuilder(viewModel);
+
 			
-			
-			Scene scene = new Scene(viewBuilder.build(), 500, 350);
+			Scene scene = new Scene(viewBuilder.build(), 500, 620);
 	        primaryStage.setTitle("Main Screen");
 	        primaryStage.setScene(scene);
 	        primaryStage.show();

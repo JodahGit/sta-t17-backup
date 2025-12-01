@@ -16,12 +16,17 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import team17.sta.model.CalculateRawDistribution;
 import team17.sta.model.ConfigService;
 import team17.sta.model.Course;
 import team17.sta.model.DistWriter;
 import team17.sta.model.SchemaService;
 import team17.sta.model.TranscriptService;
+import team17.sta.ui.builders.CohortBuilder;
+import team17.sta.ui.builders.ManageDistSchemaBuilder;
+import team17.sta.ui.builders.ManageProgConfigBuilder;
 
 //Author - Daniel Ogunrinde, Alex Benton
 public class ViewModel {
@@ -38,8 +43,12 @@ public class ViewModel {
     private final ObservableList<String> currDist;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
     private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
+    private final BooleanProperty canProceedProperty = new SimpleBooleanProperty(false);
     private final SchemaService schemaService;
     private final DistWriter distWriter;
+    private boolean transcriptsSelected = false;
+    private boolean configSelected = false;
+    private boolean schemaSelected = false;
 
     //Author - Daniel Ogunrinde, 
     public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService, DistWriter dw) {
@@ -69,6 +78,10 @@ public class ViewModel {
             currTranscript.setAll(transcriptService.getTranscriptAt(1));
             numTranscripts.set(transcriptService.getNumTranscripts());
             transcriptVisibility.set(true);
+            
+            transcriptsSelected = true;
+            setCanProceedProperty();
+
         }
         
     }
@@ -81,6 +94,8 @@ public class ViewModel {
         	this.configFileName.set(files.get(0).getName());
             
             configService.updateConfigFile(files.get(0));
+            configSelected = true;
+            setCanProceedProperty();
         }
     }
     
@@ -89,6 +104,8 @@ public class ViewModel {
         if (files != null && !files.isEmpty()) {
         	this.schemaFileName.set(files.get(0).getName());
             schemaService.updateSchemaFile(files.get(0));
+            schemaSelected  = true;
+            setCanProceedProperty();
         }
     }
     /*
@@ -117,7 +134,6 @@ public class ViewModel {
     public void saveRawDist(HashMap<String, int[]> dist, File file) {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
-    	
 		Workbook newFile = null;
 		if(file != null) {
     		try(FileOutputStream out = new FileOutputStream(file)){
@@ -180,11 +196,22 @@ public class ViewModel {
     public StringProperty schemaFileNameProperty() {
         return schemaFileName;
     }
+    
+    public TranscriptService getTranscriptService() {
+    	return transcriptService;
+    }
+    
+    public BooleanProperty canProceedProperty() {
+    	return canProceedProperty;
+    }
 
+    public void setCanProceedProperty() {
+    	canProceedProperty.set(configSelected && transcriptsSelected && schemaSelected);
+    }
     //Authors: Alex Benton
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
-				transcriptService, schemaService);
+					transcriptService, schemaService, configService);
 		saveRawDist(distribution);
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
@@ -195,8 +222,8 @@ public class ViewModel {
 	
 	public void displayDistribution(File file) {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
-				transcriptService, schemaService);
-		
+				transcriptService, schemaService, configService);
+		saveRawDist(distribution, file);
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
@@ -223,4 +250,59 @@ public class ViewModel {
 	public ObservableList<String> currentDistribution() {
 		return currDist;
 	}
+	
+	//Daniel
+	public void openManageConfigGUI() {
+    	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
+    	
+    	Scene scene = new Scene(configBuilder.build(), 500, 350);
+    	Stage stage = new Stage();
+    	stage.setTitle("Manage Config");
+        stage.setScene(scene);
+        stage.show();
+    	
+	}
+	//Daniel
+	public void openManageDistributionGUI() {
+		ManageDistSchemaBuilder distBuilder = new ManageDistSchemaBuilder();
+    	
+    	Scene scene = new Scene(distBuilder.build(), 500, 350);
+    	Stage stage = new Stage();
+    	stage.setTitle("Manage Schema");
+        stage.setScene(scene);
+        stage.show();
+    	
+	}
+	//Daniel
+	public void openCohortGUI() {
+		CohortBuilder cohortBuilder = new CohortBuilder(this);
+    	
+    	Scene scene = new Scene(cohortBuilder.build(), 500, 350);
+    	Stage stage = new Stage();
+    	stage.setTitle("Manage Cohort");
+        stage.setScene(scene);
+        stage.show();
+	}
+	
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

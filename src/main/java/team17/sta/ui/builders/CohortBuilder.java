@@ -10,6 +10,7 @@ import javafx.util.Builder;
 import team17.sta.model.CohortData;
 import team17.sta.model.GetCorhortInfo;
 import team17.sta.model.TranscriptService;
+import team17.sta.ui.viewmodels.ViewModel;
 
 //Authors: Charlie Clayman
 public class CohortBuilder implements Builder<Region> {
@@ -23,8 +24,8 @@ public class CohortBuilder implements Builder<Region> {
 	private TranscriptService transcriptService;
 	
 	//Authors: Charlie Clayman
-	public CohortBuilder(TranscriptService ts) {
-		transcriptService = ts;
+	public CohortBuilder(ViewModel vm) {
+		transcriptService = vm.getTranscriptService();
 	}
 	
 	//Authors: Charlie Clayman
@@ -54,6 +55,8 @@ public class CohortBuilder implements Builder<Region> {
 			yearSelector.getItems().add(year);
 		}
 		yearSelector.setPromptText("Select year");
+		//Daniel-I added this so there is no error message when the value is null at start
+		yearSelector.setValue("2019");
 		
 		Runnable updateDataType = () -> {
 			boolean isAll = false;
