@@ -187,7 +187,7 @@ public class ViewModel {
     public void printAreaDist() {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
-		HashMap<String, int[]> areaDistribution = AreaCalculator.calculateAreaDistribution(transcriptService, schemaService);
+		HashMap<String, int[]> areaDistribution = AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
 		ArrayList<String> formattedDist = formatDist(areaDistribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
