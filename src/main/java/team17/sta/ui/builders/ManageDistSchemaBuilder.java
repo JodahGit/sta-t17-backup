@@ -107,6 +107,14 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
     }
 	
 	//Contributing Authors: Judah Dairo
+	public Node row(int rowNo, ArrayList<String> values){
+		Label l = new Label();
+		String formatted = String.join(", " , values);
+		l.setText(rowNo + ". " + formatted);
+		return l;
+	}
+	
+	//Contributing Authors: Judah Dairo
 	private Node currentSchemaLabel() {
         return new Label("Current Schema:");
     }
