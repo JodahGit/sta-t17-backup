@@ -46,6 +46,7 @@ public class ViewModel {
     private boolean configSelected = false;
     private boolean schemaSelected = false;
 
+    //Author - Daniel Ogunrinde, 
     public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService, DistWriter dw) {
         this.transcriptService = transcriptService;
 		this.configService = configService;
@@ -81,6 +82,7 @@ public class ViewModel {
         
     }
     
+    //Author - Daniel Ogunrinde, 
     //builder will call this method on each button click
     public void setConfigFiles(List<File> files) {
 
@@ -103,6 +105,7 @@ public class ViewModel {
         }
     }
     /*
+     *     //Author - Daniel Ogunrinde, 
     public void saveRawDist() {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
@@ -116,6 +119,7 @@ public class ViewModel {
     	
     }*/
     
+    //Author - Daniel Ogunrinde, 
     public Workbook saveRawDist() {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");

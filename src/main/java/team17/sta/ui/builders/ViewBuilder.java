@@ -149,7 +149,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Authors: Daniel
+	//Authors: Daniel Ogunrinde
 	public Node schemaConfigLabel() {
 	    return new Label("Schema File :");
 	}
@@ -180,7 +180,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return new Label("Cohort / Year");
 	}
 	
-	//Authors: Daniel
+	//Authors: Daniel Ogunrinde
 	public Node cohortComboBox() {
 	    ComboBox<String> result = new ComboBox<>();
 	    for(int i = 2025; i >= 1785; i--) {
