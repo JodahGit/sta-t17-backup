@@ -42,4 +42,18 @@ public class ConfigService {
 			System.out.println("");	
 			
 	}
+
+	public boolean hasArea(String currentCourseNum) {
+		if (configData.getArea(currentCourseNum) != null) {
+			return true;
+		}
+		return false;
+	}
+	
+	public String getArea(String currentCourseNum) {
+		if (hasArea(currentCourseNum)) {
+			return configData.getArea(currentCourseNum);
+		}
+		return null;
+	}
 }
