@@ -103,14 +103,16 @@ public class ViewModel {
     	
     }*/
     
-    //Author - Daniel Ogunrinde, 
-    public Workbook saveRawDist() {
+    //Author - Daniel Ogunrinde, Alex Benton
+    public Workbook saveRawDist(HashMap<String, int[]> dist, String file) {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
     	
-		HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
-    	return distWriter.writeRawDist(out);
-    	
+		if (saveNewDist.getValue()) {
+			return distWriter.writeRawDist(dist);
+		} else {
+			return distWriter.addRawDist(dist, file);
+		} 
     }
     
     public StringProperty transcriptFileNameProperty() {
@@ -161,6 +163,7 @@ public class ViewModel {
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
 				transcriptService, schemaService);
+		saveRawDist(distribution, "temp");
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
@@ -168,6 +171,7 @@ public class ViewModel {
 		dataLabel.set("Raw Distribution:");
 	}
 	
+	//Authors: Alex Benton
 	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
 		ArrayList<String> dist = new ArrayList<String>();
 		distribution.forEach((k, v) -> {
