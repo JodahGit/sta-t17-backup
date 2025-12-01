@@ -54,6 +54,7 @@ public class CalculateRawDistribution {
 		return distributions;
 	}
 
+	//Authors: Alex Benton
 	private static void addCoreFails(HashMap<String, int[]> failedCourses, HashMap<String, int[]> distribution,
 			DistributionSchema ds) {
 		failedCourses.forEach((k, v) -> {
@@ -66,6 +67,7 @@ public class CalculateRawDistribution {
 		});
 	}
 
+	//Authors: Alex Benton
 	private static boolean handleFails(HashMap<String, int[]> failedList, String courseNum,
 			String courseGrade) {
 		boolean failed = false;
