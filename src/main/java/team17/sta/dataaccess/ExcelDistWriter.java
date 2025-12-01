@@ -71,5 +71,15 @@ public class ExcelDistWriter implements DistWriter{
 	    header.createCell(3).setCellValue("Marginal");
 	    header.createCell(4).setCellValue("Fails");
 	    header.createCell(5).setCellValue("N");
+	    
+	    int curRow = 1;
+	    for(String key:areaDist.keySet()) {
+	    	Row r = sheet.createRow(curRow);
+	        r.createCell(0).setCellValue(key);
+	        for(int i = 0; i < areaDist.get(key).length; i++ ) {
+	            r.createCell(i + 1).setCellValue(areaDist.get(key)[i]);
+	        }
+			curRow++;
+	    }
 	}
 }
