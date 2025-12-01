@@ -15,15 +15,13 @@ public class AreaCalculator {
 		ConfigurationData cd = cs.getConfig();
 		
 		HashMap<String, int[]> courseAreas = new HashMap<String, int[]>();
-		HashMap<String, ArrayList<Double>> gradePointMap = new HashMap<String, ArrayList<Double>>();
-		HashMap<String, ArrayList<Double>> creditHourMap = new HashMap<String, ArrayList<Double>>();
-		
-		ArrayList<Double> gradePointSums = new ArrayList<Double>();
-		ArrayList<Double> finalSums = new ArrayList<Double>();
-		Double gradePointSum = 0.0;
+		HashMap<String, Double> gradePointMap;
+		HashMap<String, Double> creditHourMap;
 		
 		for(int i = 0; i < transcriptList.size(); i++) {
 			Transcript t = transcriptList.get(i);
+			gradePointMap = new HashMap<String, Double>();
+			creditHourMap = new HashMap<String, Double>();
 			
 			for(int j = 0; j < t.getCourses().size(); j++) {
 				Course course = t.getCourses().get(j);
@@ -34,7 +32,7 @@ public class AreaCalculator {
 					areaKey = cd.getToBeReplaced(currentCourse);
 					areaKey = cs.getArea(areaKey);
 					if (areaKey == null) {
-						areaKey = "Other";
+						areaKey = "OTHER";
 					}
 				}
 				if(!courseAreas.containsKey(areaKey)) {
@@ -42,42 +40,68 @@ public class AreaCalculator {
 				}
 				
 				if (!gradePointMap.containsKey(areaKey)) {
-					gradePointMap.put(areaKey, new ArrayList<Double>());
+					gradePointMap.put(areaKey, (Double) 0.0);
 				}
-				gradePointMap.get(areaKey).add(getGradePoints(course.getGradeLetter()));
+				double currSum = gradePointMap.get(areaKey).doubleValue();
+				gradePointMap.put(areaKey, currSum + getGradePoints(course.getGradeLetter()) * course.getCreditHour());
 				
 				if (!creditHourMap.containsKey(areaKey)) {
-					creditHourMap.put(areaKey, new ArrayList<Double>());
+					creditHourMap.put(areaKey, (Double) 0.0);
 				}
-				creditHourMap.get(areaKey).add(course.getCreditHour());	
-				
-				int [] counts = courseAreas.get(areaKey);
-				
-				int bin = ds.findBin(course.getGradeLetter());
+				double currCrHr = creditHourMap.get(areaKey);
+				creditHourMap.put(areaKey,(Double) currCrHr + course.getCreditHour());	
+			}
+			for (String key : gradePointMap.keySet()) {
+				double gpa = gradePointMap.get(key).doubleValue()/creditHourMap.get(key).doubleValue();
+				String letter = getGradeLetter(gpa);
+				int bin = ds.findBin(letter);
 				if (bin != -1) {
-					counts[bin] += 1;
-					counts[ds.getNumBins()] = 0;
-					for(int k = 0; k < ds.getNumBins(); k++) {
-						counts[ds.getNumBins()] += counts[k];
+					if(!courseAreas.containsKey(key)) {
+						courseAreas.put(key, new int[ds.getNumBins()+1]);
 					}
-				} else {
+					courseAreas.get(key)[bin] += 1;
 				}
 			}
-		}
-
-		for (ArrayList<Double> i : gradePointMap.values()) {
-			for (int j = 0; j < i.size(); j++) {
-				gradePointSum += i.get(j);
-			}
-			gradePointSums.add(gradePointSum * creditHourMap.get().get(j));
-		}
-		for (Double d : gradePointSums) {
-			finalSums.add(d);
 		}
 		
 		return courseAreas;
 	}
 	
+	private static String getGradeLetter(double gpa) {
+		String letter = "";
+		if (gpa >= 4.3) {
+			letter = "A+";
+		}
+		if (gpa >= 4 && gpa < 4.3) {
+			letter = "A";
+		}
+		if (gpa >= 3.7 && gpa < 4) {
+			letter = "A-";
+		}
+		if (gpa >= 3.3 && gpa < 3.7) {
+			letter = "B+";
+		}
+		if (gpa >= 3.0 && gpa < 3.3) {
+			letter = "B";
+		}
+		if (gpa >= 2.7 && gpa < 3.0) {
+			letter = "B-";
+		}
+		if (gpa >= 2.3 && gpa < 2.7) {
+			letter = "C+";
+		}
+		if (gpa >= 2.0 && gpa < 2.3) {
+			letter = "C";
+		}
+		if (gpa >= 1.0 && gpa < 2.0) {
+			letter = "D";
+		}
+		if (letter == "") {
+			letter = "F";
+		}
+		return letter;
+	}
+
 	// Author: Charlie Clayman
 	private static double getGradePoints(String grade) {
 		double result;
