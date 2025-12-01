@@ -209,7 +209,7 @@ public class ViewModel {
 	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
 		ArrayList<String> dist = new ArrayList<String>();
 		distribution.forEach((k, v) -> {
-			String oneLine = String.format("%-10s", k);
+			String oneLine = String.format("%-15s", k);
 			for (int val : v) {
 				oneLine += String.format("%15d", val);
 			}
