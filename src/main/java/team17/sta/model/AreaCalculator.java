@@ -15,7 +15,9 @@ public class AreaCalculator {
 		ConfigurationData cd = cs.getConfig();
 		
 		HashMap<String, int[]> courseAreas = new HashMap<String, int[]>();
-		HashMap<String, int[]> areaDistributions = new HashMap<>();
+
+		HashMap<String, ArrayList<Double>> gradePointMap = new HashMap<String, ArrayList<Double>>();
+		HashMap<String, ArrayList<Double>> creditHourMap = new HashMap<String, ArrayList<Double>>();
 		
 		ArrayList<String> currentReplacements;
 		for(int i = 0; i < transcriptList.size(); i++) {
@@ -39,7 +41,10 @@ public class AreaCalculator {
 				} else {
 					//courseAreas.get(cs.getArea(currentCourse)).add(currentCourse);
 				}
-				
+				if (!gradePointMap.containsKey(areaKey)) {
+					gradePointMap.put(areaKey, new ArrayList<Double>());
+					gradePointMap.put(areaKey, );
+				}
 				/*if(!areaDistributions.containsKey(areaKey)) {
 					areaDistributions.put(areaKey, new int[ds.getNumBins() + 1]);
 					
@@ -60,5 +65,43 @@ public class AreaCalculator {
 			}
 		}
 		return courseAreas;
+	}
+	
+	// Author: Charlie Clayman
+	private double getGradePoints(String grade) {
+		double result;
+		switch (grade) {
+		case "A+":
+			result = 4.3;
+			break;
+		case "A":
+			result = 4.0;
+			break;
+		case "A-":
+			result = 3.7;
+			break;
+		case "B+":
+			result = 3.3;
+			break;
+		case "B":
+			result = 3.0;
+			break;
+		case "B-":
+			result = 2.7;
+			break;
+		case "C+":
+			result = 2.3;
+			break;
+		case "C":
+			result = 2.0;
+			break;
+		case "D":
+			result = 1.0;
+			break;
+		default:
+			result = 0;
+			break;
+		}
+		return result;
 	}
 }
