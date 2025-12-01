@@ -18,6 +18,10 @@ public class AreaCalculator {
 		HashMap<String, ArrayList<Double>> gradePointMap = new HashMap<String, ArrayList<Double>>();
 		HashMap<String, ArrayList<Double>> creditHourMap = new HashMap<String, ArrayList<Double>>();
 		
+		ArrayList<Double> gradePointSums = new ArrayList<Double>();
+		ArrayList<Double> finalSums = new ArrayList<Double>();
+		Double gradePointSum = 0.0;
+		
 		for(int i = 0; i < transcriptList.size(); i++) {
 			Transcript t = transcriptList.get(i);
 			
@@ -60,6 +64,17 @@ public class AreaCalculator {
 				}
 			}
 		}
+
+		for (ArrayList<Double> i : gradePointMap.values()) {
+			for (int j = 0; j < i.size(); j++) {
+				gradePointSum += i.get(j);
+			}
+			gradePointSums.add(gradePointSum * creditHourMap.get().get(j));
+		}
+		for (Double d : gradePointSums) {
+			finalSums.add(d);
+		}
+		
 		return courseAreas;
 	}
 	
