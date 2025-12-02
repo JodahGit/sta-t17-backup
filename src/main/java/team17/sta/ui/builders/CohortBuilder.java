@@ -87,6 +87,7 @@ public class CohortBuilder implements Builder<Region> {
 		
 		radioGroup.selectedToggleProperty().addListener((a, b, c) -> updateDataType.run());
 		yearSelector.setOnAction(e -> updateDataType.run());
+		updateDataType.run();
 		
 		GridPane grid = new GridPane();
 		grid.setHgap(10);
