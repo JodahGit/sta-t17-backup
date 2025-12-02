@@ -56,8 +56,8 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         TextField replacementField   = new TextField();
         */
         
-        GridPane.setHgrow(indexValue, Priority.ALWAYS);
-        GridPane.setHgrow(infoValue,   Priority.ALWAYS);
+        GridPane.setHgrow(indexValue(), Priority.ALWAYS);
+        GridPane.setHgrow(infoValue(),   Priority.ALWAYS);
         
         grid.add(indexLabel(), 0, 2);
         grid.add(indexValue(),   1, 2);
