@@ -52,8 +52,10 @@ class AreaCalculatorTest {
         SchemaReader fakeSchRead = new FakeSchemaReader(fakeSchema);
         
         
-        File fakeXlsx = new File("test.xlsx");
+        
         SchemaService schSer = new SchemaService(fakeSchRead);
+        File dummySchemaFile = new File("test.xlsx");
+        schSer.updateSchemaFile(dummySchemaFile);
         
         HashMap<String, int[]> result = AreaCalculator.calculateAreaDistribution(ts, schSer);
       
@@ -109,6 +111,10 @@ class AreaCalculatorTest {
 	    public DistributionSchema readSchema(File filePath){
 	    	return schema;
 	    }
+	    @Override
+        public HashMap<Integer, ArrayList<String>> getSchemaHash() {
+            return new HashMap<>();
+        }
 	}
 
 }
