@@ -50,32 +50,25 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         GridPane.setColumnSpan(configList, 4);
         grid.add(configList, 0, 1);
         
-        /**
-        TextField courseField = new TextField();
-        TextField areaField   = new TextField();
-        TextField replacementField   = new TextField();
-        */
         
-        GridPane.setHgrow(indexValue, Priority.ALWAYS);
-        GridPane.setHgrow(infoValue,   Priority.ALWAYS);
+        GridPane.setHgrow(indexValue(), Priority.ALWAYS);
+        GridPane.setHgrow(infoValue(),   Priority.ALWAYS);
         
         grid.add(indexLabel(), 0, 2);
-        grid.add(indexValue(),   1, 2);
+        grid.add(indexValue(), 1, 2);
 
-        grid.add(infoLabel(),   2, 2);
-        grid.add(infoValue(),     3, 2);
+        grid.add(infoLabel(), 2, 2);
+        grid.add(infoValue(), 3, 2);
 
         
         HBox buttonsRow = new HBox(10,
-                addButton(),
-                removeButton(),
+                updateButton(),
                 saveButton(),
                 saveAsButton()
         );
         buttonsRow.setAlignment(Pos.CENTER);
         
         VBox root = new VBox(20,
-                titleLabel(),
                 currentConfigRow,
                 grid,
                 buttonsRow
@@ -84,11 +77,6 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         return root;
         
 	}
-	
-	//Contributing Authors: Judah Dairo
-	private Node titleLabel() {
-        return new Label("Manage Program Configuration");
-    }
 	
 	//Contributing Authors: Judah Dairo
 	private Node currentConfigLabel() {
@@ -100,7 +88,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         TextField text = new TextField();
         text.setEditable(false);
         text.setPrefColumnCount(25);
-        text.setText("No config selected");
+        text.textProperty().bind(viewModel.schemaFileNameProperty());
         return text;
     }
 	
@@ -146,18 +134,21 @@ public class ManageProgConfigBuilder implements Builder<Region>{
    
     
     //Contributing Authors: Judah Dairo
-    private Node addButton() {
-        Button b = new Button("Add");
-        // ...
+    private Node updateButton() {
+        Button b = new Button("Update");
+        
+        b.setOnAction(e -> {
+            int idx = viewModel.selectedIndexSchema().get();
+            String newText = viewModel.selectedItemSchema().get();
+
+            if (idx >= 0 && idx < viewModel.currSchemaList().size()) {
+                viewModel.currSchemaList().set(idx, newText);
+            }
+        });
+        
         return b;
     }
     
-    //Contributing Authors: Judah Dairo
-    private Node removeButton() {
-        Button b = new Button("Remove");
-        // ...
-        return b;
-    }
     
   //Contributing Authors: Judah Dairo
     private Node saveButton() {
