@@ -1,5 +1,7 @@
 package team17.sta.ui.builders;
 
+import java.util.ArrayList;
+
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
@@ -39,6 +41,7 @@ public class CohortBuilder implements Builder<Region> {
 		Label totalSweLabel = new Label(SWE_DEFAULT_TEXT);
 		Label totalEngLabel = new Label(ENG_DEFAULT_TEXT);
 		Label title = new Label(TITLE);
+		ArrayList<Integer> years = new ArrayList<Integer>();
 		
 		RadioButton optionAll = new RadioButton("ALL");
 		RadioButton optionYear = new RadioButton("Started in:");
@@ -58,6 +61,7 @@ public class CohortBuilder implements Builder<Region> {
 		yearSelector.setPromptText("Select year");
 		//Daniel-I added this so there is no error message when the value is null at start
 		yearSelector.setValue("2019");
+		yearSelector.getItems();
 		
 		Runnable updateDataType = () -> {
 			boolean isAll = false;
@@ -104,5 +108,18 @@ public class CohortBuilder implements Builder<Region> {
 		grid.add(totalEngLabel, 2, 4);
 		
         return grid;
+	}
+	
+	// Author: Charlie Clayman
+	private int findLargestYear(ArrayList<Integer> years) {
+		int largest = years.get(0);
+		int temp;
+		for (int i = 1; i < years.size(); i++) {
+			temp = years.get(i);
+			if (temp > largest) {
+				largest = temp;
+			}
+		}
+		return largest;
 	}
 }
