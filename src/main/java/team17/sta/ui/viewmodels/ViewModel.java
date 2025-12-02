@@ -125,36 +125,6 @@ public class ViewModel {
     	
     }*/
     
-    //Author - Daniel Ogunrinde, Alex Benton
-    public Workbook saveRawDist(HashMap<String, int[]> dist) {
-		System.out.println("#########################################################");
-		System.out.println("Called Save Dist");
-    	return distWriter.writeRawDist(dist);	
-    }
-    
-    //Author - Daniel Ogunrinde, Alex Benton
-    public void saveRawDist(HashMap<String, int[]> dist, File file) {
-		System.out.println("#########################################################");
-		System.out.println("Called Save Dist");
-		Workbook newFile = null;
-		if(file != null) {
-    		try(FileOutputStream out = new FileOutputStream(file)){
-    			newFile = distWriter.writeRawDist(dist);
-    			newFile.write(out);
-    		} catch (FileNotFoundException e) {
-				e.printStackTrace();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}finally {
-				try {
-					newFile.close();
-				}catch(IOException e) {
-					e.printStackTrace();
-				}
-			}
-		}
-    }
-    
     public StringProperty transcriptFileNameProperty() {
         return transcriptFileName;
     }
@@ -231,32 +201,11 @@ public class ViewModel {
 		HashMap<String, int[]> areaDistribution = 
 				AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
 		ArrayList<String> formattedDist = formatDist(areaDistribution);
-		saveAreaDist(areaDistribution, file);
+		distWriter.writeAreaDist(areaDistribution, file);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
 		distributionVisibility.set(true);
 		dataLabel.set("Area Distribution:");
-    }
-    
-    //Authors: Alex Benton, Daniel Ogunrinde
-    public void saveAreaDist(HashMap<String, int[]> areaDist, File file) {
-    	Workbook newFile = null;
-		if(file != null) {
-    		try(FileOutputStream out = new FileOutputStream(file)){
-    			newFile = distWriter.writeAreaDist(areaDist);
-    			newFile.write(out);
-    		} catch (FileNotFoundException e) {
-				e.printStackTrace();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}finally {
-				try {
-					newFile.close();
-				}catch(IOException e) {
-					e.printStackTrace();
-				}
-			}
-		}
     }
 
 	//Authors: Alex Benton
@@ -270,10 +219,11 @@ public class ViewModel {
 		dataLabel.set("Raw Distribution:");
 	}
 	
+	//Authors: Alex Benton
 	public void displayDistribution(File file) {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
 				transcriptService, schemaService, configService);
-		saveRawDist(distribution, file);
+		distWriter.writeRawDist(distribution, file);
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);

@@ -1,5 +1,9 @@
 package team17.sta.dataaccess;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.HashMap;
 
 import org.apache.poi.ss.usermodel.Row;
@@ -14,7 +18,7 @@ public class ExcelDistWriter implements DistWriter{
 
 	@Override
 	//Daniel Ogunrinde
-	public Workbook writeRawDist(HashMap<String, int[]> rawDist) {
+	public void writeRawDist(HashMap<String, int[]> rawDist, File file) {
         Workbook wb = new XSSFWorkbook();
         Sheet sheet = wb.createSheet("RawDistribution");
 		
@@ -39,28 +43,25 @@ public class ExcelDistWriter implements DistWriter{
         for (int c = 0; c < 3; c++){ 
             sheet.autoSizeColumn(c); 
         }
-        /*
-        // this is temporarily disabled because the wb is being closed in the model
-        try (FileOutputStream fos = new FileOutputStream("RawDist.xlsx")){
-            wb.write(fos);
-        }
-        catch (IOException e){
-            e.printStackTrace();
-        }
-        
-        try{ 
-            wb.close();
-        } 
-        catch (IOException e){ 
-            e.printStackTrace();
-        }*/
-        
-        System.out.println("Wrote to RawDist.xlsx");
-        return wb;
+        if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			wb.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					wb.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
 	}
 	
 	//Judah Dairo
-	public Workbook writeAreaDist(HashMap<String, int[]> areaDist) {
+	public void writeAreaDist(HashMap<String, int[]> areaDist, File file) {
 		Workbook wb = new XSSFWorkbook();
 		Sheet sheet = wb.createSheet("Area Distribution");
 		 
@@ -87,6 +88,20 @@ public class ExcelDistWriter implements DistWriter{
 	    }
 	    
 	    System.out.println("Wrote to AreaDist.xlsx");
-	    return wb;
+		if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			wb.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					wb.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
 	}
 }
