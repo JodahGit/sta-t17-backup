@@ -44,5 +44,10 @@ public class SchemaService {
 			System.out.println("Bin for F: " + schema.findBin("F"));
 
 	}
+	
+	//Authors: Alex Benton
+	public String getTitles() {
+		return schema.getTitles();
+	}
 
 }

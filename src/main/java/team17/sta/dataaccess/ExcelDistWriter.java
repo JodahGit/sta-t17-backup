@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import org.apache.poi.ss.usermodel.Row;
@@ -17,18 +18,15 @@ import team17.sta.model.DistWriter;
 public class ExcelDistWriter implements DistWriter{
 
 	@Override
-	//Daniel Ogunrinde
-	public void writeRawDist(HashMap<String, int[]> rawDist, File file) {
+	//Daniel Ogunrinde, Alex Benton
+	public void writeRawDist(HashMap<String, int[]> rawDist, File file, ArrayList<String> titles) {
         Workbook wb = new XSSFWorkbook();
         Sheet sheet = wb.createSheet("RawDistribution");
 		
         Row header = sheet.createRow(0);
-        header.createCell(0).setCellValue("Course");
-        header.createCell(1).setCellValue("Excced");
-        header.createCell(2).setCellValue("Meets");
-        header.createCell(3).setCellValue("Marginal");
-        header.createCell(4).setCellValue("Fails");
-        header.createCell(5).setCellValue("N");
+        for (int i = 0; i < titles.size(); ++i) {
+			header.createCell(i).setCellValue(titles.get(i));
+		}
       
         int curRow = 1;
     	for(String key:rawDist.keySet()) {
@@ -60,18 +58,15 @@ public class ExcelDistWriter implements DistWriter{
 		}
 	}
 	
-	//Judah Dairo
-	public void writeAreaDist(HashMap<String, int[]> areaDist, File file) {
+	//Judah Dairo, Alex Benton
+	public void writeAreaDist(HashMap<String, int[]> areaDist, File file, ArrayList<String> titles) {
 		Workbook wb = new XSSFWorkbook();
 		Sheet sheet = wb.createSheet("Area Distribution");
 		 
 		Row header = sheet.createRow(0);
-		header.createCell(0).setCellValue("Area");
-		header.createCell(1).setCellValue("Excced");
-	    header.createCell(2).setCellValue("Meets");
-	    header.createCell(3).setCellValue("Marginal");
-	    header.createCell(4).setCellValue("Fails");
-	    header.createCell(5).setCellValue("N");
+		for (int i = 0; i < titles.size(); ++i) {
+			header.createCell(i).setCellValue(titles.get(i));
+		}
 	    
 	    int curRow = 1;
 	    for(String key:areaDist.keySet()) {
