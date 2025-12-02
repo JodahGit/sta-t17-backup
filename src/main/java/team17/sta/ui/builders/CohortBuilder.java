@@ -59,9 +59,7 @@ public class CohortBuilder implements Builder<Region> {
 			yearSelector.getItems().add(year);
 			years.add(Integer.parseInt(year));
 		}
-		yearSelector.setPromptText("Select year");
-		//Daniel-I added this so there is no error message when the value is null at start
-		yearSelector.setValue("2019");
+		yearSelector.setValue(String.valueOf(findLargestYear(years)));
 		
 		Runnable updateDataType = () -> {
 			boolean isAll = false;
