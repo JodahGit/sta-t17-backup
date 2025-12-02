@@ -43,6 +43,7 @@ public class ViewModel {
     private final ConfigService configService;
     private final ObservableList<Course> currTranscript;
     private final ObservableList<String> currSchemaList;
+    private final ObservableList<String> currConfigList;
     private final ObservableList<String> currDist;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
     private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
@@ -56,7 +57,8 @@ public class ViewModel {
     
     private final IntegerProperty selectedIndexSchema =  new SimpleIntegerProperty(-1);
     private final StringProperty selectedItemSchema = new SimpleStringProperty();
-    
+    private final IntegerProperty selectedIndexConfig = new SimpleIntegerProperty(-1);
+    private final StringProperty selectedItemConfig = new SimpleStringProperty();
     
 
     
@@ -67,6 +69,7 @@ public class ViewModel {
 		currTranscript = FXCollections.observableArrayList();
 		currDist = FXCollections.observableArrayList();
 		currSchemaList = FXCollections.observableArrayList();
+		currConfigList = FXCollections.observableArrayList();
 		this.schemaService = schemaService;
 		this.distWriter = dw;
     }
@@ -107,6 +110,9 @@ public class ViewModel {
             configService.updateConfigFile(files.get(0));
             configSelected = true;
             setCanProceedProperty();
+            
+            loadConfigHash();
+            printHashMap(configService.getConfigHash());
         }
     }
     
@@ -174,6 +180,14 @@ public class ViewModel {
 
     public StringProperty selectedItemSchema() {
         return selectedItemSchema;
+    }
+    
+    public IntegerProperty selectedIndexConfig() {                
+        return selectedIndexConfig;                               
+    }
+    
+    public StringProperty selectedItemConfig() {                 
+        return selectedItemConfig;                                
     }
     
     public StringProperty transcriptFileNameProperty() {

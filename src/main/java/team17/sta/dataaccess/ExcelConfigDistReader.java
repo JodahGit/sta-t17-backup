@@ -25,11 +25,14 @@ import team17.sta.model.SchemaReader;
 public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 
 	private HashMap<Integer, ArrayList<String>> schemaHash;
+	private HashMap<Integer, ArrayList<String>> configHash;
 	//Contributing Authors: Charlie Clayman
 	public ConfigurationData readConfig(File filePath) {
 		ConfigurationData data = null;
 		HashMap<String, ArrayList<String>> replacementsMap = new HashMap<String, ArrayList<String>>();
 		HashMap<String, String> areaMap = new HashMap<String, String>();
+		
+		configHash = new HashMap<Integer, ArrayList<String>>();
 		try {
 			FileInputStream f = new FileInputStream(filePath);
 			Workbook workbook = new XSSFWorkbook(f);
@@ -58,6 +61,12 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 					areaMap.put(courseNum, area);
 					System.out.println(replacementsMap.get(courseNum) + " after");
 					data = new ConfigurationData(replacementsMap, areaMap);
+					                       
+                    ArrayList<String> rowData = new ArrayList<>();    
+                    rowData.add(courseNum);                           
+                    rowData.add(area);                               
+                    rowData.addAll(replacements);                    
+                    configHash.put(curr.getRowNum(), rowData);       
 				} catch (IllegalArgumentException e) {
 					System.out.println("Error parsing configuration at this line: "+ e.getMessage());
 				}
@@ -126,9 +135,14 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 	}
 	
 	
-	//Daniel, Judah
+	//Authors: Daniel, Judah Dairo
 	@Override
 	public HashMap<Integer, ArrayList<String>> getSchemaHash() {
 		return schemaHash;
 	}
+	
+	@Override
+    public HashMap<Integer, ArrayList<String>> getConfigHash() {  
+        return configHash;                                        
+    }
 }

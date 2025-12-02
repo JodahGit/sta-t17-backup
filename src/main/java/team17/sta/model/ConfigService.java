@@ -1,6 +1,8 @@
 package team17.sta.model;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 //Authors: Alex Benton, Daniel Ogunrinde, Judah Dairo, Charlie Clayman
 public class ConfigService {
@@ -35,6 +37,11 @@ public class ConfigService {
 	public ConfigurationData getConfig() {
 		return configData;
 	}
+	
+	//Author Judah Dairo
+	public HashMap<Integer, ArrayList<String>> getConfigHash() {  
+        return cReader.getConfigHash();                          
+    }
 	
 	//Author Daniel - temp method to quick check if config reader works properly
 	public void tempTestConfigReader() {
