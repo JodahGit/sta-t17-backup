@@ -202,7 +202,17 @@ public class ViewBuilder implements Builder<Region>{
 	    result.setMaxWidth(Double.MAX_VALUE);
 	    HBox.setHgrow(result, Priority.ALWAYS);
 	    result.disableProperty().bind(viewModel.canProceedProperty().not());
-	    result.setOnAction(evt -> viewModel.printAreaDist());
+	    result.setOnAction(evt -> {
+	    	if (viewModel.saveNewDistributionProperty().getValue()) {
+	    		FileChooser fileChooser = new FileChooser();
+	    		fileChooser.setTitle("Save Area Distribution");
+	    		fileChooser.setInitialFileName("AreaDistribution.xlsx");
+	    		fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Excel Files (*.xlsx)", "*.xlsx"));
+	    	 	File file = fileChooser.showSaveDialog(result.getScene().getWindow());
+	    	 	viewModel.displayAreaDist(file);
+	    	} else {
+	    		viewModel.displayAreaDist();
+	    	}});
 	    return result;
 	}
 		
