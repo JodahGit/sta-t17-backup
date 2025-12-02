@@ -57,9 +57,40 @@ public class ExcelDistWriter implements DistWriter{
 			}
 		}
 	}
+
+
+	//Daniel
+	@Override
+	public Workbook writeSchema(ArrayList<String> schema) {
+		
+		Workbook wb = new XSSFWorkbook();
+        Sheet sheet = wb.createSheet("Schema");
+		
+
+      
+        int curRow = 0;
+        for(String s: schema) {
+        	Row r = sheet.createRow(curRow);
+        	String[] stringArray = s.split(",");
+        	
+        	for(int i = 0; i < stringArray.length; i++ ) {
+        		r.createCell(i).setCellValue(stringArray[i]);
+        	}
+        	curRow++;
+            
+        }
+
+        
+        System.out.println("Wrote to Schema.xlsx");
+        return wb;
+	}
+
+
 	
 	//Judah Dairo, Alex Benton
+	@Override
 	public void writeAreaDist(HashMap<String, int[]> areaDist, File file, ArrayList<String> titles) {
+
 		Workbook wb = new XSSFWorkbook();
 		Sheet sheet = wb.createSheet("Area Distribution");
 		 
@@ -99,4 +130,5 @@ public class ExcelDistWriter implements DistWriter{
 			}
 		}
 	}
+
 }

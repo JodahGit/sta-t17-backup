@@ -32,4 +32,6 @@ public class Bin {
 	public String getBinTitle() {
 		return title;
 	}
+	
+
 }

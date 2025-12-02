@@ -8,9 +8,9 @@ import java.util.HashMap;
 
 import org.junit.jupiter.api.Test;
 
-import team17.sta.dataaccess.ExcelConfigDistReader;
 import team17.sta.model.CalculateRawDistribution;
 import team17.sta.model.ConfigService;
+import team17.sta.model.ConfigurationData;
 import team17.sta.model.ConfigurationReader;
 import team17.sta.model.Course;
 import team17.sta.model.DistributionSchema;
@@ -52,12 +52,15 @@ class CalculateRawDistributionTest {
         
         DistributionSchema fakeSchema = new FakeDistributionSchema(); 
         SchemaReader fakeSchRead      = new FakeSchemaReader(fakeSchema);
-      
-        File fakeXlsx    = new File("test.xlsx"); 
         SchemaService ss = new SchemaService(fakeSchRead);
         
-        ConfigurationReader cr = new ExcelConfigDistReader();
+        File dummySchemaFile = new File("test.xlsx");
+        ss.updateSchemaFile(dummySchemaFile);
+        
+        ConfigurationReader cr = new FakeConfigurationReader();
         ConfigService cs = new ConfigService(cr);
+        File dummyConfigFile = new File("test2.xlsx");
+        cs.updateConfigFile(dummyConfigFile);
         
         HashMap<String, int[]> result = CalculateRawDistribution.calculateRawDistribution(ts, ss, cs);
 
@@ -114,5 +117,17 @@ class CalculateRawDistributionTest {
 	    public DistributionSchema readSchema(File filePath){
 	    	return schema;
 	    }
+	    @Override
+        public HashMap<Integer, ArrayList<String>> getSchemaHash() {
+            return new HashMap<>();
+        }
+	}
+	
+	private static class FakeConfigurationReader implements ConfigurationReader{
+		@Override
+        public ConfigurationData readConfig(File filePath) {
+			return new ConfigurationData(new HashMap<String, ArrayList<String>>(),
+					new HashMap<String, String>());
+		}
 	}
 }

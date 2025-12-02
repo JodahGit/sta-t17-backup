@@ -1,6 +1,8 @@
 package team17.sta.model;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
 //Authors: Alex B., Judah D., Charlie C., Daniel O.
 public class SchemaService {
 	private File filepath;
@@ -33,6 +35,11 @@ public class SchemaService {
 	public DistributionSchema getSchema() {
 		return schema;
 	}
+	
+	public HashMap<Integer, ArrayList<String>> getSchemaHash(){
+		return sReader.getSchemaHash();
+	}
+	
 	
 	//Author Daniel - temp method to quick check if config reader works properly
 	public void tempTestSchemaReader() {
