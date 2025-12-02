@@ -9,6 +9,10 @@ import org.apache.poi.ss.usermodel.Workbook;
 public interface DistWriter {
 	public Workbook writeRawDist(HashMap<String, int[]> rawDist);
 
+
 	
 	public Workbook writeSchema(ArrayList<String> schema);
+
+	public Workbook writeAreaDist(HashMap<String, int[]> areaDist);
+
 }

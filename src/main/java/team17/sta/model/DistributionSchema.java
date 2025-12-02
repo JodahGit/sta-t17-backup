@@ -32,7 +32,7 @@ public class DistributionSchema {
 	}
 
 	public String getTitles() {
-		String titles = String.format("%10s", "");
+		String titles = String.format("%15s", "");
 		for (Bin bin : bins) {
 			titles += String.format(" %14s", bin.getBinTitle());
 		}

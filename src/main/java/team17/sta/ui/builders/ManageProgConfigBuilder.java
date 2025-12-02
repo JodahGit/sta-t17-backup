@@ -13,10 +13,18 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.util.Builder;
+import team17.sta.ui.viewmodels.ViewModel;
 import javafx.scene.control.TextField;
 
 //Contributing Authors: Judah Dairo
 public class ManageProgConfigBuilder implements Builder<Region>{
+	
+	private ViewModel viewModel;
+	
+	public ManageProgConfigBuilder(ViewModel viewModel) {
+		this.viewModel = viewModel;
+	}
+	
 	//Contributing Authors: Judah Dairo
 	@Override
 	public Region build() {
