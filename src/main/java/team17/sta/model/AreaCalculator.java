@@ -60,6 +60,7 @@ public class AreaCalculator {
 						courseAreas.put(key, new int[ds.getNumBins()+1]);
 					}
 					courseAreas.get(key)[bin] += 1;
+					courseAreas.get(key)[ds.getNumBins()] += 1;
 				}
 			}
 		}
