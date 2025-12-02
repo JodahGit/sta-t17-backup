@@ -278,7 +278,7 @@ public class ViewModel {
 	
 	//Daniel
 	public void openManageConfigGUI() {
-    	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
+    	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder(this);
     	
     	Scene scene = new Scene(configBuilder.build(), 600, 350);
     	Stage stage = new Stage();

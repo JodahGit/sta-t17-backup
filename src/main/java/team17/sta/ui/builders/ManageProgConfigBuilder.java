@@ -88,7 +88,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         TextField text = new TextField();
         text.setEditable(false);
         text.setPrefColumnCount(25);
-        text.textProperty().bind(viewModel.schemaFileNameProperty());
+        text.textProperty().bind(viewModel.configFileNameProperty());
         return text;
     }
 	
@@ -101,7 +101,20 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 	private Node configListView() {
         ListView<String> list = new ListView<>();
         list.setStyle("-fx-font-family: 'Courier New';");
-        list.setPrefHeight(200);
+
+        list.setItems(viewModel.currSchemaList());
+
+        list.getSelectionModel().selectedIndexProperty().addListener(
+	            (obs, oldIdx, newIdx) -> {
+	                int idx = (newIdx == null) ? -1 : newIdx.intValue();
+
+	                viewModel.selectedIndexSchema().set(idx);
+	                viewModel.selectedItemSchema().set(list.getSelectionModel().getSelectedItem());
+	            }
+	    );
+        
+        list.setPrefHeight(120);
+        list.setPrefWidth(400);
         return list;
     }
 	
