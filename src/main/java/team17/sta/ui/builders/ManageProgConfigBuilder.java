@@ -154,8 +154,8 @@ public class ManageProgConfigBuilder implements Builder<Region>{
             int idx = viewModel.selectedIndexSchema().get();
             String newText = viewModel.selectedItemSchema().get();
 
-            if (idx >= 0 && idx < viewModel.currSchemaList().size()) {
-                viewModel.currSchemaList().set(idx, newText);
+            if (idx >= 0 && idx < viewModel.currConfigList().size()) {
+                viewModel.currConfigList().set(idx, newText);
             }
         });
         
