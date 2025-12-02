@@ -46,6 +46,7 @@ public class CohortBuilder implements Builder<Region> {
 		ToggleGroup radioGroup = new ToggleGroup();
 		optionAll.setToggleGroup(radioGroup);
 		optionYear.setToggleGroup(radioGroup);
+		optionAll.setSelected(true);
 		
 		ComboBox<String> yearSelector = new ComboBox<String>();
 		
