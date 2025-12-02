@@ -57,11 +57,11 @@ public class CohortBuilder implements Builder<Region> {
     	CohortData cohortData = cohortInfoGetter.getCohortData(transcriptService); 
 		for (String year : cohortData.getYears()) {
 			yearSelector.getItems().add(year);
+			years.add(Integer.parseInt(year));
 		}
 		yearSelector.setPromptText("Select year");
 		//Daniel-I added this so there is no error message when the value is null at start
 		yearSelector.setValue("2019");
-		yearSelector.getItems();
 		
 		Runnable updateDataType = () -> {
 			boolean isAll = false;
