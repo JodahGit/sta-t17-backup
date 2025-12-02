@@ -222,6 +222,10 @@ public class ViewModel {
 		return currSchemaList;
 	}
 	
+	public ObservableList<String> currConfigList() {             
+        return currConfigList;                                   
+    }
+	
 	public StringProperty dataLabelProperty() {
 		return dataLabel;
 	}
