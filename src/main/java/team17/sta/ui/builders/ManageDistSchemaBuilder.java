@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -55,10 +57,8 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		//CHANGING TO SHOW LIST INSTEAD
 		Node schemaList= schemaListView();
 		GridPane.setColumnSpan(schemaList, 4);
-		//grid.add(schemaList, 0, 1);
-		grid.add(schemaDisplay(), 0, 1);
-		
-		
+		grid.add(schemaList, 0, 1);
+				
 		
 		TextField nameField   = new TextField();
         TextField gradesField = new TextField();
@@ -86,19 +86,21 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         return result;
 				
 	}
-	//Daniel
-	private Node schemaDisplay() {
-		VBox result = new VBox(8);
-		HashMap<Integer, ArrayList<String>> out= viewModel.displaySchema();
-		
-		for(Integer key: out.keySet()) {
-			System.out.println(key);
-			result.getChildren().add(row(key, out.get(key)));
-		}
-		
-		return result;
-	}
+
 	
+	//Daniel
+	public Node schemaListView() {
+        ListView<String> listView = new ListView<>();
+
+        listView.setItems(viewModel.currSchemaList());
+
+        listView.setPrefHeight(120);
+        listView.setPrefWidth(400);
+
+        return listView;
+    }
+	
+
 
 	
 	//Contributing Authors: Judah Dairo
@@ -106,13 +108,6 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         return new Label("Manage Distribution Schema");
     }
 	
-	//Contributing Authors: Judah Dairo
-	public Node row(int rowNo, ArrayList<String> values){
-		Label l = new Label();
-		String formatted = String.join(", " , values);
-		l.setText(rowNo + ". " + formatted);
-		return l;
-	}
 	
 	//Contributing Authors: Judah Dairo
 	private Node currentSchemaLabel() {
@@ -124,7 +119,6 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		TextField textF = new TextField();
 		textF.setEditable(false);
 		textF.setPrefColumnCount(25);
-		//textF.setText("No schema selected");
 		textF.textProperty().bind(viewModel.schemaFileNameProperty());
 		return textF; 
 	}
@@ -144,7 +138,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         return new Label("Grades");
     }
     
-    private Node schemaListView() {
+    private Node oldSchemaListView() {
     	ListView<String> list = new ListView<>();
     	list.setStyle("-fx-font-family: 'Courier New';");
         list.setPrefHeight(180);

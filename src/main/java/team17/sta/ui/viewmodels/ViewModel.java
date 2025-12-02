@@ -7,8 +7,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -110,11 +108,14 @@ public class ViewModel {
             schemaService.updateSchemaFile(files.get(0));
             schemaSelected  = true;
             setCanProceedProperty();
+            loadSchemaHash();
             printHashMap(schemaService.getSchemaHash());
         }
     }
     /*
-     *     //Author - Daniel Ogunrinde, 
+     *     
+     *     
+    //Author - Daniel Ogunrinde, 
     public void saveRawDist() {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
@@ -298,11 +299,20 @@ public class ViewModel {
 				
 		return result;
 	}
+	public void loadSchemaHash() {
+		HashMap<Integer, ArrayList<String>> result = schemaService.getSchemaHash();
+
+		for(Integer key: result.keySet()) {
+			String line = key + ". " + String.join(", ", result.get(key));
+            currSchemaList.add(line);
+		}
+    }
 	
 	public ArrayList<String> schemaArray(){
 		return schemaService.getSchemaHash().get(0);
 	}
 	
+	//helper method
 	public static void printHashMap(HashMap<Integer, ArrayList<String>> map) {
 		for(Integer key: map.keySet()) {
 			ArrayList<String> values = map.get(key);
