@@ -1,5 +1,6 @@
 package team17.sta.ui.builders;
 
+import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -49,23 +50,21 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         GridPane.setColumnSpan(configList, 4);
         grid.add(configList, 0, 1);
         
+        /**
         TextField courseField = new TextField();
         TextField areaField   = new TextField();
         TextField replacementField   = new TextField();
+        */
         
-        GridPane.setHgrow(courseField, Priority.ALWAYS);
-        GridPane.setHgrow(areaField,   Priority.ALWAYS);
-        GridPane.setHgrow(replacementField,   Priority.ALWAYS);
+        GridPane.setHgrow(indexValue(), Priority.ALWAYS);
+        GridPane.setHgrow(infoValue(),   Priority.ALWAYS);
         
-        grid.add(courseLabel(), 0, 2);
-        grid.add(courseField,   1, 2);
+        grid.add(indexLabel(), 0, 2);
+        grid.add(indexValue(),   1, 2);
 
-        grid.add(areaLabel(),   2, 2);
-        grid.add(areaField,     3, 2);
+        grid.add(infoLabel(),   2, 2);
+        grid.add(infoValue(),     3, 2);
 
-        grid.add(replacementLabel(), 0, 3);
-        GridPane.setColumnSpan(replacementField, 3);
-        grid.add(replacementField, 1, 3);
         
         HBox buttonsRow = new HBox(10,
                 addButton(),
@@ -119,19 +118,32 @@ public class ManageProgConfigBuilder implements Builder<Region>{
     }
 	
 	//Contributing Authors: Judah Dairo
-	private Node courseLabel() {
-        return new Label("Course Number");
+	private Node indexLabel() {
+		return new Label("Row NO: ");
     }
 	
 	//Contributing Authors: Judah Dairo
-    private Node areaLabel() {
-        return new Label("Area");
-    }
+	private Node indexValue() {
+		Label l = new  Label("Empty");
+		l.textProperty().bind(viewModel.selectedIndexSchema().asString("Selected level: %d"));
+		return l;
+	}
 
-    //Contributing Authors: Judah Dairo
-    private Node replacementLabel() {
-        return new Label("Replacement (If Any)");
+	//Contributing Authors: Judah Dairo
+    private Node infoLabel() {
+        return new Label("Info");
     }
+    
+    private Node infoValue() {
+        TextField result = new TextField();
+        Bindings.bindBidirectional(
+        		result.textProperty(),
+                viewModel.selectedItemSchema()
+        );
+        
+        return result;
+    }
+   
     
     //Contributing Authors: Judah Dairo
     private Node addButton() {

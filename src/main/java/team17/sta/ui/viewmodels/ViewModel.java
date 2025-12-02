@@ -271,6 +271,29 @@ public class ViewModel {
 		dataLabel.set("Raw Distribution:");
 	}
 	
+	//Daniel
+	public void saveSchema(File file) {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Schema");
+		Workbook newFile = null;
+		if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			newFile = distWriter.writeSchema(new ArrayList<>(currSchemaList));
+    			newFile.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					newFile.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+	}
+	
 	//Authors: Alex Benton
 	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
 		ArrayList<String> dist = new ArrayList<String>();
@@ -293,7 +316,7 @@ public class ViewModel {
 	
 	//Daniel
 	public void openManageConfigGUI() {
-    	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
+    	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder(this);
     	
     	Scene scene = new Scene(configBuilder.build(), 600, 350);
     	Stage stage = new Stage();

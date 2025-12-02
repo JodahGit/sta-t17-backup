@@ -1,5 +1,6 @@
 package team17.sta.dataaccess;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import org.apache.poi.ss.usermodel.Row;
@@ -58,6 +59,35 @@ public class ExcelDistWriter implements DistWriter{
         System.out.println("Wrote to RawDist.xlsx");
         return wb;
 	}
+
+
+	//Daniel
+	@Override
+	public Workbook writeSchema(ArrayList<String> schema) {
+		
+		Workbook wb = new XSSFWorkbook();
+        Sheet sheet = wb.createSheet("Schema");
+		
+
+      
+        int curRow = 0;
+        for(String s: schema) {
+        	Row r = sheet.createRow(curRow);
+        	String[] stringArray = s.split(",");
+        	
+        	for(int i = 0; i < stringArray.length; i++ ) {
+        		r.createCell(i).setCellValue(stringArray[i]);
+        	}
+        	curRow++;
+            
+        }
+
+        
+        System.out.println("Wrote to Schema.xlsx");
+        return wb;
+	}
+
+
 	
 	
 	@Override
@@ -91,4 +121,5 @@ public class ExcelDistWriter implements DistWriter{
 	    System.out.println("Wrote to AreaDist.xlsx");
 	    return wb;
 	}
+
 }
