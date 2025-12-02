@@ -42,6 +42,7 @@ public class ViewModel {
     private final TranscriptService transcriptService;
     private final ConfigService configService;
     private final ObservableList<Course> currTranscript;
+    private final ObservableList<String> currSchemaList;
     private final ObservableList<String> currDist;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
     private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
@@ -52,12 +53,20 @@ public class ViewModel {
     private boolean configSelected = false;
     private boolean schemaSelected = false;
 
+    
+    private final IntegerProperty selectedIndexSchema =  new SimpleIntegerProperty(-1);
+    private final StringProperty selectedItemSchema = new SimpleStringProperty();
+    
+    
+
+    
     //Author - Daniel Ogunrinde, 
     public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService, DistWriter dw) {
         this.transcriptService = transcriptService;
 		this.configService = configService;
 		currTranscript = FXCollections.observableArrayList();
 		currDist = FXCollections.observableArrayList();
+		currSchemaList = FXCollections.observableArrayList();
 		this.schemaService = schemaService;
 		this.distWriter = dw;
     }
@@ -108,10 +117,14 @@ public class ViewModel {
             schemaService.updateSchemaFile(files.get(0));
             schemaSelected  = true;
             setCanProceedProperty();
+            loadSchemaHash();
+            printHashMap(schemaService.getSchemaHash());
         }
     }
     /*
-     *     //Author - Daniel Ogunrinde, 
+     *     
+     *     
+    //Author - Daniel Ogunrinde, 
     public void saveRawDist() {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
@@ -155,6 +168,14 @@ public class ViewModel {
 		}
     }
     
+    public IntegerProperty selectedIndexSchema() {
+        return selectedIndexSchema;
+    }
+
+    public StringProperty selectedItemSchema() {
+        return selectedItemSchema;
+    }
+    
     public StringProperty transcriptFileNameProperty() {
         return transcriptFileName;
     }
@@ -181,6 +202,10 @@ public class ViewModel {
 	
 	public ObservableList<Course> currentTranscript() {
 		return currTranscript;
+	}
+	
+	public ObservableList<String> currSchemaList() {
+		return currSchemaList;
 	}
 	
 	public StringProperty dataLabelProperty() {
@@ -270,7 +295,7 @@ public class ViewModel {
 	public void openManageConfigGUI() {
     	ManageProgConfigBuilder configBuilder = new ManageProgConfigBuilder();
     	
-    	Scene scene = new Scene(configBuilder.build(), 500, 350);
+    	Scene scene = new Scene(configBuilder.build(), 600, 350);
     	Stage stage = new Stage();
     	stage.setTitle("Manage Config");
         stage.setScene(scene);
@@ -279,9 +304,9 @@ public class ViewModel {
 	}
 	//Daniel
 	public void openManageDistributionGUI() {
-		ManageDistSchemaBuilder distBuilder = new ManageDistSchemaBuilder();
+		ManageDistSchemaBuilder distBuilder = new ManageDistSchemaBuilder(this);
     	
-    	Scene scene = new Scene(distBuilder.build(), 500, 350);
+    	Scene scene = new Scene(distBuilder.build(), 600, 350);
     	Stage stage = new Stage();
     	stage.setTitle("Manage Schema");
         stage.setScene(scene);
@@ -292,14 +317,43 @@ public class ViewModel {
 	public void openCohortGUI() {
 		CohortBuilder cohortBuilder = new CohortBuilder(this);
     	
-    	Scene scene = new Scene(cohortBuilder.build(), 500, 350);
+    	Scene scene = new Scene(cohortBuilder.build(), 600, 350);
     	Stage stage = new Stage();
     	stage.setTitle("Manage Cohort");
         stage.setScene(scene);
         stage.show();
 	}
 	
+	public HashMap<Integer, ArrayList<String>> displaySchema(){
+		HashMap<Integer, ArrayList<String>> result = schemaService.getSchemaHash();
+				
+		return result;
+	}
+	public void loadSchemaHash() {
+		HashMap<Integer, ArrayList<String>> result = schemaService.getSchemaHash();
 
+		for(Integer key: result.keySet()) {
+			String line = String.join(", ", result.get(key));
+            currSchemaList.add(line);
+		}
+    }
+	
+	public ArrayList<String> schemaArray(){
+		return schemaService.getSchemaHash().get(0);
+	}
+	
+	//helper method
+	public static void printHashMap(HashMap<Integer, ArrayList<String>> map) {
+		for(Integer key: map.keySet()) {
+			ArrayList<String> values = map.get(key);
+			
+			System.out.println("Key: " + key);
+			System.out.println("Values: " + values);
+			System.out.println("-----------------------");
+		}
+	}
+	
+	
 
 }
 

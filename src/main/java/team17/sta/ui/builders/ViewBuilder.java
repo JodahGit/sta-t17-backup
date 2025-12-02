@@ -75,8 +75,8 @@ public class ViewBuilder implements Builder<Region>{
 		dataView.setAlignment(Pos.CENTER);
 		dataView.visibleProperty().bindBidirectional(viewModel.dataVisibilityProperty());
 		
-		VBox result = new VBox(20, 
-		    titleLabel(), 
+		VBox result = new VBox(20,
+		    titleLabel(),
 		    inputGrid, 
 		    viewButtons, 
 		    manageButtons,
