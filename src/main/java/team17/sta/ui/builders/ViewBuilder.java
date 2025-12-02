@@ -60,8 +60,8 @@ public class ViewBuilder implements Builder<Region>{
 		inputGrid.add(browseSchemaButton(), 2, 2);
 		
 		//Cohortt Row
-		inputGrid.add(cohortLabel(), 0, 3);
-		inputGrid.add(cohortComboBox(), 1, 3);
+		/*inputGrid.add(cohortLabel(), 0, 3);
+		inputGrid.add(cohortComboBox(), 1, 3);*/
 		
 		//Middle Section
 		HBox viewButtons = new HBox(20, viewAreaDistButton(), viewRawDistButton(), distCheckBox());
@@ -181,7 +181,7 @@ public class ViewBuilder implements Builder<Region>{
 	}
 	
 	//Cohort Row
-	public Node cohortLabel() {
+	/*public Node cohortLabel() {
 	    return new Label("Cohort / Year");
 	}
 	
@@ -194,7 +194,7 @@ public class ViewBuilder implements Builder<Region>{
 	    result.getSelectionModel().select("2025");
 	    result.setMaxWidth(Double.MAX_VALUE);
 	    return result;
-	}
+	}*/
 	
 	//Authors: Daniel Ogunrinde
 	public Node viewAreaDistButton() {
@@ -202,6 +202,7 @@ public class ViewBuilder implements Builder<Region>{
 	    result.setMaxWidth(Double.MAX_VALUE);
 	    HBox.setHgrow(result, Priority.ALWAYS);
 	    result.disableProperty().bind(viewModel.canProceedProperty().not());
+	    result.setOnAction(evt -> viewModel.printAreaDist());
 	    return result;
 	}
 		

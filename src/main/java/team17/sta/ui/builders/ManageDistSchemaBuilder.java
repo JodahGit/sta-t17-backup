@@ -1,6 +1,8 @@
 package team17.sta.ui.builders;
 
 
+import java.io.File;
+
 import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,6 +16,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.util.Builder;
 import team17.sta.ui.viewmodels.ViewModel;
 import javafx.scene.control.TextField;
@@ -66,7 +70,7 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         grid.add(infoValue(), 3, 2);
         
         
-        HBox buttonsRow = new HBox(10, updateButton(), saveButton(), saveAsButton());
+        HBox buttonsRow = new HBox(10, updateButton(), saveButton());
         buttonsRow.setAlignment(Pos.CENTER);
         
         VBox result = new VBox(20,
@@ -172,6 +176,16 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
     //Contributing Authors: Judah Dairo
     private Node saveButton() {
         Button b = new Button("Save");
+        b.setOnAction(evt -> { 
+    		FileChooser fileChooser = new FileChooser();
+    		fileChooser.setTitle("Save Schema File");
+    		fileChooser.setInitialFileName("Schema.xlsx");
+    		fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Excel Files (*.xlsx)", "*.xlsx"));
+    	 	File file = fileChooser.showSaveDialog(b.getScene().getWindow());
+    	 	viewModel.saveSchema(file);
+
+	    });
+        
         return b;
     }
     

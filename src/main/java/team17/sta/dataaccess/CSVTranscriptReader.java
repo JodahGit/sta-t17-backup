@@ -16,7 +16,7 @@ import java.io.Reader;
 
 //Authors: Alex Benton, Charlie Clayman, Daniel Ogunrinde
 public class CSVTranscriptReader implements TranscriptReader{	
-		
+		private final int TRANSCRIPT_ROW_LENGTH = 6;
 	
 	//Authors: Charlie Clayman, Alex Benton
 	public ArrayList<Transcript> readTranscriptsOld(File[] filePaths) {
@@ -36,7 +36,7 @@ public class CSVTranscriptReader implements TranscriptReader{
 						splitData = line.split(",");
 						course = new Course(splitData[2], splitData[0], splitData[1], splitData[3], Double.parseDouble(splitData[5]), splitData[4]);
 						
-						if (splitData.length > 6) {
+						if (splitData.length > TRANSCRIPT_ROW_LENGTH) {
 							flags = new ArrayList<String>();
 							for (int j = 5; j < splitData.length; j++) {
 								flags.add(splitData[j]);

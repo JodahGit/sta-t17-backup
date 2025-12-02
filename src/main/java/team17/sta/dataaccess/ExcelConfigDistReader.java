@@ -41,9 +41,10 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 			
 			String courseNum;
 			String area;
-			ArrayList<String> replacements = new ArrayList<String>();
+			ArrayList<String> replacements;
 			Row curr;
 			while (row.hasNext()) {
+				replacements = new ArrayList<String>();
 				curr = row.next();
 				Iterator<Cell> cells = curr.iterator();
 				try {
@@ -55,8 +56,7 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 					
 					replacementsMap.put(courseNum, replacements);
 					areaMap.put(courseNum, area);
-					replacements.clear();
-					
+					System.out.println(replacementsMap.get(courseNum) + " after");
 					data = new ConfigurationData(replacementsMap, areaMap);
 				} catch (IllegalArgumentException e) {
 					System.out.println("Error parsing configuration at this line: "+ e.getMessage());
