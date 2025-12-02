@@ -1,12 +1,7 @@
 package team17.sta.ui.builders;
 
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
+import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -60,24 +55,21 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 		grid.add(schemaList, 0, 1);
 				
 		
-		TextField nameField   = new TextField();
-        TextField gradesField = new TextField();
-		
+
         
-		GridPane.setHgrow(nameField,   Priority.ALWAYS);
-        GridPane.setHgrow(gradesField, Priority.ALWAYS);
+		GridPane.setHgrow(indexValue(),   Priority.ALWAYS);
+        GridPane.setHgrow(infoValue(), Priority.ALWAYS);
         
-        grid.add(nameHeaderLabel(), 0, 2);
-        grid.add(nameField, 1, 2);
-        grid.add(gradesHeaderLabel(), 2, 2);
-        grid.add(gradesField, 3, 2);
+        grid.add(indexLabel(), 0, 2);
+        grid.add(indexValue(), 1, 2);
+        grid.add(infoLabel(), 2, 2);
+        grid.add(infoValue(), 3, 2);
         
         
-        HBox buttonsRow = new HBox(10, addButton(), removeButton(), saveButton(), saveAsButton());
+        HBox buttonsRow = new HBox(10, updateButton(), saveButton(), saveAsButton());
         buttonsRow.setAlignment(Pos.CENTER);
         
         VBox result = new VBox(20,
-                titleLabel(),
                 currentSchemaRow,
                 grid,
                 buttonsRow
@@ -88,33 +80,34 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
 	}
 
 	
-	//Daniel
+	//Judah Dairo, Daniel Ogunrinde
 	public Node schemaListView() {
         ListView<String> listView = new ListView<>();
 
         listView.setItems(viewModel.currSchemaList());
 
+        listView.getSelectionModel().selectedIndexProperty().addListener(
+	            (obs, oldIdx, newIdx) -> {
+	                int idx = (newIdx == null) ? -1 : newIdx.intValue();
+
+	                viewModel.selectedIndexSchema().set(idx);
+	                viewModel.selectedItemSchema().set(listView.getSelectionModel().getSelectedItem());
+	            }
+	    );
+        
         listView.setPrefHeight(120);
         listView.setPrefWidth(400);
 
         return listView;
     }
-	
 
-
-	
-	//Contributing Authors: Judah Dairo
-	private Node titleLabel() {
-        return new Label("Manage Distribution Schema");
-    }
-	
 	
 	//Contributing Authors: Judah Dairo
 	private Node currentSchemaLabel() {
         return new Label("Current Schema:");
     }
 	
-	//Contributing Authors: Judah Dairo
+	//Contributing Authors: Judah Dairo, Daniel O
 	private Node currentSchemaField() {
 		TextField textF = new TextField();
 		textF.setEditable(false);
@@ -128,49 +121,63 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         return new Label("Level");
     }
 	
-	//Contributing Authors: Judah Dairo
-	private Node nameHeaderLabel() {
-        return new Label("Name");
+	//Contributing Authors: Daniel
+	private Node indexLabel() {
+        return new Label("Row NO: ");
     }
 	
+	//author Daniel
+	private Node indexValue() {
+		Label l = new  Label("Empty");
+		l.textProperty().bind(viewModel.selectedIndexSchema().asString("Selected level: %d"));
+		return l;
+	}
+	
 	//Contributing Authors: Judah Dairo
-    private Node gradesHeaderLabel() {
-        return new Label("Grades");
+    private Node infoLabel() {
+        return new Label("Info");
     }
     
-    private Node oldSchemaListView() {
-    	ListView<String> list = new ListView<>();
-    	list.setStyle("-fx-font-family: 'Courier New';");
-        list.setPrefHeight(180);
+    private Node infoValue() {
+        TextField result = new TextField();
+        Bindings.bindBidirectional(
+        		result.textProperty(),
+                viewModel.selectedItemSchema()
+        );
+        
+        return result;
+    }
+    
+    //Contributing Authors: Judah Dairo
+    private Node updateButton() {
+        Button b = new Button("Update");
+        
+        b.setOnAction(e -> {
+            int idx = viewModel.selectedIndexSchema().get();
+            String newText = viewModel.selectedItemSchema().get();
 
-        return list;
-    }
-    
-    //Contributing Authors: Judah Dairo
-    private Node addButton() {
-        Button b = new Button("Add");
-        // ...
+            //if a row is selected
+            if (idx >= 0 && idx < viewModel.currSchemaList().size()) {
+                viewModel.currSchemaList().set(idx, newText);
+            }//logic to create a new row-I will update this if we have time at the end of project
+            //else if (newText != null && !newText.isBlank()) {
+            	//viewModel.currSchemaList().add(newText);
+                //viewModel.selectedIndexSchema().set(viewModel.currSchemaList().size() - 1);
+            //}
+        });
+        
         return b;
     }
-    
-    //Contributing Authors: Judah Dairo
-    private Node removeButton() {
-        Button b = new Button("Remove");
-        // ...
-        return b;
-    }
-    
+
     //Contributing Authors: Judah Dairo
     private Node saveButton() {
         Button b = new Button("Save");
-        // ...
         return b;
     }
     
     //Contributing Authors: Judah Dairo
     private Node saveAsButton() {
         Button b = new Button("Save As");
-        // ...
         return b;
     }
 }

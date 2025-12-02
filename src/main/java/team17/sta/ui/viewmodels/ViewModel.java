@@ -51,6 +51,13 @@ public class ViewModel {
     private boolean configSelected = false;
     private boolean schemaSelected = false;
 
+    
+    private final IntegerProperty selectedIndexSchema =  new SimpleIntegerProperty(-1);
+    private final StringProperty selectedItemSchema = new SimpleStringProperty();
+    
+    
+
+    
     //Author - Daniel Ogunrinde, 
     public ViewModel(TranscriptService transcriptService, ConfigService configService, SchemaService schemaService, DistWriter dw) {
         this.transcriptService = transcriptService;
@@ -157,6 +164,14 @@ public class ViewModel {
 				}
 			}
 		}
+    }
+    
+    public IntegerProperty selectedIndexSchema() {
+        return selectedIndexSchema;
+    }
+
+    public StringProperty selectedItemSchema() {
+        return selectedItemSchema;
     }
     
     public StringProperty transcriptFileNameProperty() {
@@ -303,7 +318,7 @@ public class ViewModel {
 		HashMap<Integer, ArrayList<String>> result = schemaService.getSchemaHash();
 
 		for(Integer key: result.keySet()) {
-			String line = key + ". " + String.join(", ", result.get(key));
+			String line = String.join(", ", result.get(key));
             currSchemaList.add(line);
 		}
     }
