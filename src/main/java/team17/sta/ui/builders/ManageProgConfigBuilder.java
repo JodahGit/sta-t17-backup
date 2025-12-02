@@ -94,7 +94,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 	
 	//Contributing Authors: Judah Dairo
 	private Node configHeaderLabel() {
-        return new Label("Program");
+        return new Label("Configuration");
     }
 	
 	//Contributing Authors: Judah Dairo
@@ -102,14 +102,14 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         ListView<String> list = new ListView<>();
         list.setStyle("-fx-font-family: 'Courier New';");
 
-        list.setItems(viewModel.currSchemaList());
+        list.setItems(viewModel.currConfigList());
 
         list.getSelectionModel().selectedIndexProperty().addListener(
 	            (obs, oldIdx, newIdx) -> {
 	                int idx = (newIdx == null) ? -1 : newIdx.intValue();
 
-	                viewModel.selectedIndexSchema().set(idx);
-	                viewModel.selectedItemSchema().set(list.getSelectionModel().getSelectedItem());
+	                viewModel.selectedIndexConfig().set(idx);
+	                viewModel.selectedItemConfig().set(list.getSelectionModel().getSelectedItem());
 	            }
 	    );
         
@@ -126,7 +126,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 	//Contributing Authors: Judah Dairo
 	private Node indexValue() {
 		Label l = new  Label("Empty");
-		l.textProperty().bind(viewModel.selectedIndexSchema().asString("Selected level: %d"));
+		l.textProperty().bind(viewModel.selectedIndexConfig().asString("Selected level: %d"));
 		return l;
 	}
 

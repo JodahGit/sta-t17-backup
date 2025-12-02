@@ -379,6 +379,16 @@ public class ViewModel {
 		}
     }
 	
+	public void loadConfigHash() {
+		HashMap<Integer, ArrayList<String>> result = configService.getConfigHash();                   
+
+        currConfigList.clear();                                  
+        for (Integer key : result.keySet()) {                    
+            String line = String.join(", ", result.get(key));    
+            currConfigList.add(line);                            
+        }
+	}
+	
 	public ArrayList<String> schemaArray(){
 		return schemaService.getSchemaHash().get(0);
 	}
