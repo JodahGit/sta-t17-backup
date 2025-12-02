@@ -212,10 +212,11 @@ public class ViewModel {
     }
     
     // Authors: Charlie Clayman
-    public void printAreaDist() {
+    public void displayAreaDist() {
 		System.out.println("#########################################################");
 		System.out.println("Called Save Dist");
-		HashMap<String, int[]> areaDistribution = AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
+		HashMap<String, int[]> areaDistribution = 
+				AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
 		ArrayList<String> formattedDist = formatDist(areaDistribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
@@ -223,11 +224,45 @@ public class ViewModel {
 		dataLabel.set("Area Distribution:");
     }
     
-    //Authors: Alex Benton
+ // Authors: Charlie Clayman, Alex Benton
+    public void displayAreaDist(File file) {
+		System.out.println("#########################################################");
+		System.out.println("Called Save Dist");
+		HashMap<String, int[]> areaDistribution = 
+				AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
+		ArrayList<String> formattedDist = formatDist(areaDistribution);
+		saveAreaDist(areaDistribution, file);
+		currDist.setAll(formattedDist);
+		transcriptVisibility.set(false);
+		distributionVisibility.set(true);
+		dataLabel.set("Area Distribution:");
+    }
+    
+    //Authors: Alex Benton, Daniel Ogunrinde
+    public void saveAreaDist(HashMap<String, int[]> areaDist, File file) {
+    	Workbook newFile = null;
+		if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			newFile = distWriter.writeAreaDist(areaDist);
+    			newFile.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					newFile.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
+    }
+
+	//Authors: Alex Benton
 	public void displayDistribution() {
 		HashMap<String, int[]> distribution = CalculateRawDistribution.calculateRawDistribution(
 					transcriptService, schemaService, configService);
-		saveRawDist(distribution);
 		ArrayList<String> formattedDist = formatDist(distribution);
 		currDist.setAll(formattedDist);
 		transcriptVisibility.set(false);
