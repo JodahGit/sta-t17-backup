@@ -84,6 +84,31 @@ public class ExcelDistWriter implements DistWriter{
         System.out.println("Wrote to Schema.xlsx");
         return wb;
 	}
+	
+	//Judah Dairo
+	@Override
+	public Workbook writeConfig(ArrayList<String> config) {
+
+	    Workbook wb = new XSSFWorkbook();
+	    Sheet sheet = wb.createSheet("Config");
+
+	    int curRow = 0;
+	    for (String line : config) {
+	        Row r = sheet.createRow(curRow);
+	        String[] parts = line.split(",");
+	        for (int i = 0; i < parts.length; i++) {
+	            r.createCell(i).setCellValue(parts[i].trim());
+	        }
+	        curRow++;
+	    }
+
+	    for (int c = 0; c < 6; c++) {
+	        sheet.autoSizeColumn(c);
+	    }
+
+	    System.out.println("Wrote to Config.xlsx");
+	    return wb;
+	}
 
 
 	

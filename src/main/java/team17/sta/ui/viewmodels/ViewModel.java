@@ -299,8 +299,27 @@ public class ViewModel {
 	
 	//Authors: Judah Dairo
 	public void saveConfig(File file) {
-	    System.out.println("Save Config called with: " + file);
-	    
+		System.out.println("#########################################################");
+	    System.out.println("Called Save Config");
+	    Workbook newFile = null;
+	    if (file != null) {
+	        try (FileOutputStream out = new FileOutputStream(file)) {
+	            newFile = distWriter.writeConfig(new ArrayList<>(currConfigList));
+	            newFile.write(out);
+	        } catch (FileNotFoundException e) {
+	            e.printStackTrace();
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        } finally {
+	            if (newFile != null) {
+	                try {
+	                    newFile.close();
+	                } catch (IOException e) {
+	                    e.printStackTrace();
+	                }
+	            }
+	        }
+	    }
 	}
 	
 	//Authors: Alex Benton
@@ -321,15 +340,15 @@ public class ViewModel {
 	//Authors: Alex Benton
 	private void saveAreaDist(HashMap<String, int[]> dist, File file) {
 		ArrayList<String> headers = getHeaders();
-		headers.addFirst("Area");
+		headers.add(0, "Area");
 		distWriter.writeAreaDist(dist, file, headers);
 	}
 	
 	//Authors: Alex Benton
 		private void saveRawDist(HashMap<String, int[]> dist, File file) {
 			ArrayList<String> headers = getHeaders();
-			headers.addFirst("Course");
-			distWriter.writeAreaDist(dist, file, headers);
+			headers.add(0, "Course");
+			distWriter.writeRawDist(dist, file, headers);
 		}
 	
 	//Authors: Alex Benton
