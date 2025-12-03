@@ -1,8 +1,7 @@
-package main.java.team17.sta.model;
+package team17.sta.model;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
-import team17.sta.model.Course; 
+import org.junit.jupiter.api.Test; 
 
 //Authors: Judah Dairo
 class CourseTest {
