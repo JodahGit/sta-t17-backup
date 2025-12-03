@@ -30,7 +30,7 @@ import team17.sta.ui.builders.CohortBuilder;
 import team17.sta.ui.builders.ManageDistSchemaBuilder;
 import team17.sta.ui.builders.ManageProgConfigBuilder;
 
-//Author - Daniel Ogunrinde, Alex Benton
+//Author - Daniel Ogunrinde, Alex Benton, Judah Dairo
 public class ViewModel {
     private final StringProperty transcriptFileName = new SimpleStringProperty("No file selected");
     private final StringProperty configFileName = new SimpleStringProperty("No file selected");
@@ -43,6 +43,7 @@ public class ViewModel {
     private final ConfigService configService;
     private final ObservableList<Course> currTranscript;
     private final ObservableList<String> currSchemaList;
+    private final ObservableList<String> currConfigList;
     private final ObservableList<String> currDist;
     private final StringProperty dataLabel = new SimpleStringProperty("Transcripts:");
     private final IntegerProperty numTranscripts = new SimpleIntegerProperty(1);
@@ -56,7 +57,8 @@ public class ViewModel {
     
     private final IntegerProperty selectedIndexSchema =  new SimpleIntegerProperty(-1);
     private final StringProperty selectedItemSchema = new SimpleStringProperty();
-    
+    private final IntegerProperty selectedIndexConfig = new SimpleIntegerProperty(-1);
+    private final StringProperty selectedItemConfig = new SimpleStringProperty();
     
 
     
@@ -67,6 +69,7 @@ public class ViewModel {
 		currTranscript = FXCollections.observableArrayList();
 		currDist = FXCollections.observableArrayList();
 		currSchemaList = FXCollections.observableArrayList();
+		currConfigList = FXCollections.observableArrayList();
 		this.schemaService = schemaService;
 		this.distWriter = dw;
     }
@@ -107,6 +110,9 @@ public class ViewModel {
             configService.updateConfigFile(files.get(0));
             configSelected = true;
             setCanProceedProperty();
+            
+            loadConfigHash();
+            printHashMap(configService.getConfigHash());
         }
     }
     
@@ -146,6 +152,14 @@ public class ViewModel {
         return selectedItemSchema;
     }
     
+    public IntegerProperty selectedIndexConfig() {                
+        return selectedIndexConfig;                               
+    }
+    
+    public StringProperty selectedItemConfig() {                 
+        return selectedItemConfig;                                
+    }
+    
     public StringProperty transcriptFileNameProperty() {
         return transcriptFileName;
     }
@@ -177,6 +191,10 @@ public class ViewModel {
 	public ObservableList<String> currSchemaList() {
 		return currSchemaList;
 	}
+	
+	public ObservableList<String> currConfigList() {             
+        return currConfigList;                                   
+    }
 	
 	public StringProperty dataLabelProperty() {
 		return dataLabel;
@@ -279,6 +297,31 @@ public class ViewModel {
 		}
 	}
 	
+	//Authors: Judah Dairo
+	public void saveConfig(File file) {
+		System.out.println("#########################################################");
+	    System.out.println("Called Save Config");
+	    Workbook newFile = null;
+	    if (file != null) {
+	        try (FileOutputStream out = new FileOutputStream(file)) {
+	            newFile = distWriter.writeConfig(new ArrayList<>(currConfigList));
+	            newFile.write(out);
+	        } catch (FileNotFoundException e) {
+	            e.printStackTrace();
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        } finally {
+	            if (newFile != null) {
+	                try {
+	                    newFile.close();
+	                } catch (IOException e) {
+	                    e.printStackTrace();
+	                }
+	            }
+	        }
+	    }
+	}
+	
 	//Authors: Alex Benton
 	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
 		ArrayList<String> dist = new ArrayList<String>();
@@ -297,15 +340,15 @@ public class ViewModel {
 	//Authors: Alex Benton
 	private void saveAreaDist(HashMap<String, int[]> dist, File file) {
 		ArrayList<String> headers = getHeaders();
-		headers.addFirst("Area");
+		headers.add(0, "Area");
 		distWriter.writeAreaDist(dist, file, headers);
 	}
 	
 	//Authors: Alex Benton
 		private void saveRawDist(HashMap<String, int[]> dist, File file) {
 			ArrayList<String> headers = getHeaders();
-			headers.addFirst("Course");
-			distWriter.writeAreaDist(dist, file, headers);
+			headers.add(0, "Course");
+			distWriter.writeRawDist(dist, file, headers);
 		}
 	
 	//Authors: Alex Benton
@@ -371,6 +414,17 @@ public class ViewModel {
             currSchemaList.add(line);
 		}
     }
+	
+	// Judah Dairo
+	public void loadConfigHash() {
+		HashMap<Integer, ArrayList<String>> result = configService.getConfigHash();                   
+
+        currConfigList.clear();                                  
+        for (Integer key : result.keySet()) {                    
+            String line = String.join(", ", result.get(key));    
+            currConfigList.add(line);                            
+        }
+	}
 	
 	public ArrayList<String> schemaArray(){
 		return schemaService.getSchemaHash().get(0);

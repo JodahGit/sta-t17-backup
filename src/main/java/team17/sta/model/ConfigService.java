@@ -1,6 +1,8 @@
 package team17.sta.model;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 //Authors: Alex Benton, Daniel Ogunrinde, Judah Dairo, Charlie Clayman
 public class ConfigService {
@@ -36,6 +38,11 @@ public class ConfigService {
 		return configData;
 	}
 	
+	//Author Judah Dairo
+	public HashMap<Integer, ArrayList<String>> getConfigHash() {  
+        return cReader.getConfigHash();                          
+    }
+	
 	//Author Daniel - temp method to quick check if config reader works properly
 	public void tempTestConfigReader() {
 			System.out.println("Config===========================================");
@@ -44,6 +51,10 @@ public class ConfigService {
 	}
 
 	public boolean hasArea(String currentCourseNum) {
+		if (configData == null) {
+	        return false;
+	    }
+		
 		if (configData.getArea(currentCourseNum) != null) {
 			return true;
 		}
@@ -51,6 +62,10 @@ public class ConfigService {
 	}
 	
 	public String getArea(String currentCourseNum) {
+		if (configData == null) {
+	        return null;
+	    }
+		
 		if (hasArea(currentCourseNum)) {
 			return configData.getArea(currentCourseNum);
 		}
