@@ -1,5 +1,9 @@
 package team17.sta.ui.builders;
 
+import java.io.File;                      
+import javafx.stage.FileChooser;          
+import javafx.stage.FileChooser.ExtensionFilter;
+
 import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -63,8 +67,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         
         HBox buttonsRow = new HBox(10,
                 updateButton(),
-                saveButton(),
-                saveAsButton()
+                saveButton()
         );
         buttonsRow.setAlignment(Pos.CENTER);
         
@@ -126,7 +129,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
 	//Contributing Authors: Judah Dairo
 	private Node indexValue() {
 		Label l = new  Label("Empty");
-		l.textProperty().bind(viewModel.selectedIndexConfig().asString("Selected level: %d"));
+		l.textProperty().bind(viewModel.selectedIndexConfig().asString("Selected row: %d"));
 		return l;
 	}
 
@@ -139,7 +142,7 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         TextField result = new TextField();
         Bindings.bindBidirectional(
         		result.textProperty(),
-                viewModel.selectedItemSchema()
+                viewModel.selectedItemConfig()
         );
         
         return result;
@@ -151,8 +154,8 @@ public class ManageProgConfigBuilder implements Builder<Region>{
         Button b = new Button("Update");
         
         b.setOnAction(e -> {
-            int idx = viewModel.selectedIndexSchema().get();
-            String newText = viewModel.selectedItemSchema().get();
+            int idx = viewModel.selectedIndexConfig().get();
+            String newText = viewModel.selectedItemConfig().get();
 
             if (idx >= 0 && idx < viewModel.currConfigList().size()) {
                 viewModel.currConfigList().set(idx, newText);
@@ -165,15 +168,19 @@ public class ManageProgConfigBuilder implements Builder<Region>{
     
   //Contributing Authors: Judah Dairo
     private Node saveButton() {
-        Button b = new Button("Save");
-        // ...
-        return b;
-    }
-    
-    //Contributing Authors: Judah Dairo
-    private Node saveAsButton() {
-        Button b = new Button("Save As");
-        // ...
+    	Button b = new Button("Save");
+        b.setOnAction(evt -> {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Save Config File");                     
+            fileChooser.setInitialFileName("Config.xlsx");             
+            fileChooser.getExtensionFilters().addAll(new ExtensionFilter("Excel Files (*.xlsx)", "*.xlsx"));
+            File file = fileChooser.showSaveDialog(b.getScene().getWindow());
+            
+            if (file != null) {                                            
+                viewModel.saveConfig(file);                              
+            }
+        });
+        
         return b;
     }
 }

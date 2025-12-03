@@ -129,5 +129,10 @@ class CalculateRawDistributionTest {
 			return new ConfigurationData(new HashMap<String, ArrayList<String>>(),
 					new HashMap<String, String>());
 		}
+		@Override                                      
+	    public HashMap<Integer, ArrayList<String>>   
+	    getConfigHash() {                             
+	        return new HashMap<>();                   
+	    }
 	}
 }

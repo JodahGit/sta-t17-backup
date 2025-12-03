@@ -51,6 +51,10 @@ public class ConfigService {
 	}
 
 	public boolean hasArea(String currentCourseNum) {
+		if (configData == null) {
+	        return false;
+	    }
+		
 		if (configData.getArea(currentCourseNum) != null) {
 			return true;
 		}
@@ -58,6 +62,10 @@ public class ConfigService {
 	}
 	
 	public String getArea(String currentCourseNum) {
+		if (configData == null) {
+	        return null;
+	    }
+		
 		if (hasArea(currentCourseNum)) {
 			return configData.getArea(currentCourseNum);
 		}

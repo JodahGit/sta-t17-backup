@@ -30,7 +30,7 @@ import team17.sta.ui.builders.CohortBuilder;
 import team17.sta.ui.builders.ManageDistSchemaBuilder;
 import team17.sta.ui.builders.ManageProgConfigBuilder;
 
-//Author - Daniel Ogunrinde, Alex Benton
+//Author - Daniel Ogunrinde, Alex Benton, Judah Dairo
 public class ViewModel {
     private final StringProperty transcriptFileName = new SimpleStringProperty("No file selected");
     private final StringProperty configFileName = new SimpleStringProperty("No file selected");
@@ -297,6 +297,12 @@ public class ViewModel {
 		}
 	}
 	
+	//Authors: Judah Dairo
+	public void saveConfig(File file) {
+	    System.out.println("Save Config called with: " + file);
+	    
+	}
+	
 	//Authors: Alex Benton
 	private ArrayList<String> formatDist(HashMap<String, int[]> distribution) {
 		ArrayList<String> dist = new ArrayList<String>();
@@ -390,6 +396,7 @@ public class ViewModel {
 		}
     }
 	
+	// Judah Dairo
 	public void loadConfigHash() {
 		HashMap<Integer, ArrayList<String>> result = configService.getConfigHash();                   
 
