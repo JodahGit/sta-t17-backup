@@ -1,5 +1,9 @@
 package team17.sta.dataaccess;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -14,18 +18,15 @@ import team17.sta.model.DistWriter;
 public class ExcelDistWriter implements DistWriter{
 
 	@Override
-	//Daniel Ogunrinde
-	public Workbook writeRawDist(HashMap<String, int[]> rawDist) {
+	//Daniel Ogunrinde, Alex Benton
+	public void writeRawDist(HashMap<String, int[]> rawDist, File file, ArrayList<String> titles) {
         Workbook wb = new XSSFWorkbook();
         Sheet sheet = wb.createSheet("RawDistribution");
 		
         Row header = sheet.createRow(0);
-        header.createCell(0).setCellValue("Course");
-        header.createCell(1).setCellValue("Excced");
-        header.createCell(2).setCellValue("Meets");
-        header.createCell(3).setCellValue("Marginal");
-        header.createCell(4).setCellValue("Fails");
-        header.createCell(5).setCellValue("N");
+        for (int i = 0; i < titles.size(); ++i) {
+			header.createCell(i).setCellValue(titles.get(i));
+		}
       
         int curRow = 1;
     	for(String key:rawDist.keySet()) {
@@ -40,24 +41,21 @@ public class ExcelDistWriter implements DistWriter{
         for (int c = 0; c < 3; c++){ 
             sheet.autoSizeColumn(c); 
         }
-        /*
-        // this is temporarily disabled because the wb is being closed in the model
-        try (FileOutputStream fos = new FileOutputStream("RawDist.xlsx")){
-            wb.write(fos);
-        }
-        catch (IOException e){
-            e.printStackTrace();
-        }
-        
-        try{ 
-            wb.close();
-        } 
-        catch (IOException e){ 
-            e.printStackTrace();
-        }*/
-        
-        System.out.println("Wrote to RawDist.xlsx");
-        return wb;
+        if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			wb.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					wb.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
 	}
 
 
@@ -89,20 +87,17 @@ public class ExcelDistWriter implements DistWriter{
 
 
 	
-	
+	//Judah Dairo, Alex Benton
 	@Override
-	//Judah Dairo
-	public Workbook writeAreaDist(HashMap<String, int[]> areaDist) {
+	public void writeAreaDist(HashMap<String, int[]> areaDist, File file, ArrayList<String> titles) {
+
 		Workbook wb = new XSSFWorkbook();
 		Sheet sheet = wb.createSheet("Area Distribution");
 		 
 		Row header = sheet.createRow(0);
-		header.createCell(0).setCellValue("Area");
-		header.createCell(1).setCellValue("Excced");
-	    header.createCell(2).setCellValue("Meets");
-	    header.createCell(3).setCellValue("Marginal");
-	    header.createCell(4).setCellValue("Fails");
-	    header.createCell(5).setCellValue("N");
+		for (int i = 0; i < titles.size(); ++i) {
+			header.createCell(i).setCellValue(titles.get(i));
+		}
 	    
 	    int curRow = 1;
 	    for(String key:areaDist.keySet()) {
@@ -119,7 +114,21 @@ public class ExcelDistWriter implements DistWriter{
 	    }
 	    
 	    System.out.println("Wrote to AreaDist.xlsx");
-	    return wb;
+		if(file != null) {
+    		try(FileOutputStream out = new FileOutputStream(file)){
+    			wb.write(out);
+    		} catch (FileNotFoundException e) {
+				e.printStackTrace();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}finally {
+				try {
+					wb.close();
+				}catch(IOException e) {
+					e.printStackTrace();
+				}
+			}
+		}
 	}
 
 }

@@ -8,7 +8,10 @@ import java.util.HashMap;
 	
 import org.junit.jupiter.api.Test;
 
-import team17.sta.model.AreaCalculator; 
+import team17.sta.dataaccess.ExcelConfigDistReader;
+import team17.sta.model.AreaCalculator;
+import team17.sta.model.ConfigService;
+import team17.sta.model.ConfigurationReader;
 import team17.sta.model.Course; 
 import team17.sta.model.DistributionSchema; 
 import team17.sta.model.SchemaReader; 
@@ -57,7 +60,10 @@ class AreaCalculatorTest {
         File dummySchemaFile = new File("test.xlsx");
         schSer.updateSchemaFile(dummySchemaFile);
         
-        HashMap<String, int[]> result = AreaCalculator.calculateAreaDistribution(ts, schSer);
+        ConfigurationReader cr = new ExcelConfigDistReader();
+        ConfigService cs = new ConfigService(cr);
+        
+        HashMap<String, int[]> result = AreaCalculator.calculateAreaDistribution(ts, schSer, cs);
       
         
         int[] csCount = result.get("CS*");
