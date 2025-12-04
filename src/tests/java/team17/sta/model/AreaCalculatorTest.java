@@ -1,4 +1,4 @@
-package main.java.team17.sta.model;
+package team17.sta.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,20 +6,7 @@ import java.io.File;
 import java.util.ArrayList; 
 import java.util.HashMap; 
 	
-import org.junit.jupiter.api.Test;
-
-import team17.sta.dataaccess.ExcelConfigDistReader;
-import team17.sta.model.AreaCalculator;
-import team17.sta.model.ConfigService;
-import team17.sta.model.ConfigurationData;
-import team17.sta.model.ConfigurationReader;
-import team17.sta.model.Course; 
-import team17.sta.model.DistributionSchema; 
-import team17.sta.model.SchemaReader; 
-import team17.sta.model.SchemaService; 
-import team17.sta.model.Transcript; 
-import team17.sta.model.TranscriptReader; 
-import team17.sta.model.TranscriptService; 
+import org.junit.jupiter.api.Test; 
 
   
 //Authors: Judah Dairo
