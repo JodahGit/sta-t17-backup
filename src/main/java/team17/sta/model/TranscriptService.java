@@ -26,11 +26,8 @@ public class TranscriptService {
 	//this method updates any time the user clicks on browse and select files.
 	public void updateTranscriptFiles(File[] filepaths) {
 		if(filepaths != null && filepaths.length > 0) {
-			this.filepaths = filepaths;
-			
-			//the 2 lines below are only for quick debugging
+			this.filepaths = filepaths;			
 			syncTranscriptList();
-			tempTestTranscriptReader();
 		}
 	}
 	
@@ -41,16 +38,7 @@ public class TranscriptService {
 		return transcriptList;
 	}
 	
-	//Author Daniel - temp method to quick check if trancript reader works properly
-	public void tempTestTranscriptReader() {
-		for(Transcript t: transcriptList) {
-			System.out.println("===========================================");
-			for (int i = 0; i < t.getCourses().size(); i++) {
-				System.out.println(t.getCourses().get(i).toString());
-			}
-		}
-		
-	}
+
 	
 	//Authors: Alex Benton
 	public ArrayList<Course> getTranscriptAt(int i) {

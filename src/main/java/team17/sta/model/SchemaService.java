@@ -21,7 +21,6 @@ public class SchemaService {
 			this.filepath = filepath;
 			//the 2 lines below are only for quick debugging
 			syncSchemaData();
-			tempTestSchemaReader();
 		}
 	}
 	
@@ -39,19 +38,7 @@ public class SchemaService {
 	public HashMap<Integer, ArrayList<String>> getSchemaHash(){
 		return sReader.getSchemaHash();
 	}
-	
-	
-	//Author Daniel - temp method to quick check if config reader works properly
-	public void tempTestSchemaReader() {
-			System.out.println("Schema===========================================");
-			System.out.println("Bins Size: " + schema.getNumBins());
-			System.out.println("Bin for A: " + schema.findBin("A"));
-			System.out.println("Bin for B: " + schema.findBin("B"));
-			System.out.println("Bin for C: " + schema.findBin("C"));
-			System.out.println("Bin for F: " + schema.findBin("F"));
-
-	}
-	
+		
 	//Authors: Alex Benton
 	public String getTitles() {
 		return schema.getTitles();

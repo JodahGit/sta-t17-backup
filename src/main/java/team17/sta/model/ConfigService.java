@@ -23,7 +23,6 @@ public class ConfigService {
 			this.filepath = filepath;
 			//the 2 lines below are only for quick debugging
 			syncConfigData();
-			tempTestConfigReader();
 		}
 	}
 	
@@ -42,13 +41,6 @@ public class ConfigService {
 	public HashMap<Integer, ArrayList<String>> getConfigHash() {  
         return cReader.getConfigHash();                          
     }
-	
-	//Author Daniel - temp method to quick check if config reader works properly
-	public void tempTestConfigReader() {
-			System.out.println("Config===========================================");
-			System.out.println("");	
-			
-	}
 
 	public boolean hasArea(String currentCourseNum) {
 		if (configData == null) {
