@@ -1,9 +1,6 @@
 package team17.sta.ui.builders;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.List;
 
 import javafx.beans.value.ChangeListener;
@@ -13,7 +10,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Slider;
@@ -59,9 +55,6 @@ public class ViewBuilder implements Builder<Region>{
 		inputGrid.add(schemaConfigValue(), 1, 2);
 		inputGrid.add(browseSchemaButton(), 2, 2);
 		
-		//Cohortt Row
-		/*inputGrid.add(cohortLabel(), 0, 3);
-		inputGrid.add(cohortComboBox(), 1, 3);*/
 		
 		//Middle Section
 		HBox viewButtons = new HBox(20, viewAreaDistButton(), viewRawDistButton(), distCheckBox());
@@ -112,7 +105,6 @@ public class ViewBuilder implements Builder<Region>{
 	public Node browseTranscriptButton() {
 	    Button result = new Button("Browse");
 	    result.setOnAction(evt-> {
-	    	System.out.print("here");
 	    	FileChooser fileChooser = new FileChooser();
 	    	fileChooser.setTitle("Select Transcript Files");
 
@@ -180,22 +172,7 @@ public class ViewBuilder implements Builder<Region>{
 	    return result;
 	}
 	
-	//Cohort Row
-	/*public Node cohortLabel() {
-	    return new Label("Cohort / Year");
-	}
-	
-	//Authors: Daniel Ogunrinde
-	public Node cohortComboBox() {
-	    ComboBox<String> result = new ComboBox<>();
-	    for(int i = 2025; i >= 1785; i--) {
-	    	result.getItems().add(String.valueOf(i));	    	
-	    }
-	    result.getSelectionModel().select("2025");
-	    result.setMaxWidth(Double.MAX_VALUE);
-	    return result;
-	}*/
-	
+
 	//Authors: Daniel Ogunrinde
 	public Node viewAreaDistButton() {
 	    Button result = new Button("View Area Distribution");

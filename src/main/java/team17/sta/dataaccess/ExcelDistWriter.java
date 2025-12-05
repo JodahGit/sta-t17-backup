@@ -65,9 +65,7 @@ public class ExcelDistWriter implements DistWriter{
 		
 		Workbook wb = new XSSFWorkbook();
         Sheet sheet = wb.createSheet("Schema");
-		
-
-      
+		      
         int curRow = 0;
         for(String s: schema) {
         	Row r = sheet.createRow(curRow);
@@ -77,11 +75,8 @@ public class ExcelDistWriter implements DistWriter{
         		r.createCell(i).setCellValue(stringArray[i]);
         	}
         	curRow++;
-            
         }
 
-        
-        System.out.println("Wrote to Schema.xlsx");
         return wb;
 	}
 	
@@ -106,7 +101,6 @@ public class ExcelDistWriter implements DistWriter{
 	        sheet.autoSizeColumn(c);
 	    }
 
-	    System.out.println("Wrote to Config.xlsx");
 	    return wb;
 	}
 
@@ -138,7 +132,6 @@ public class ExcelDistWriter implements DistWriter{
 	    	sheet.autoSizeColumn(c); 
 	    }
 	    
-	    System.out.println("Wrote to AreaDist.xlsx");
 		if(file != null) {
     		try(FileOutputStream out = new FileOutputStream(file)){
     			wb.write(out);

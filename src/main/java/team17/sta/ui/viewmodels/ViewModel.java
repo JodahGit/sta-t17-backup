@@ -112,7 +112,6 @@ public class ViewModel {
             setCanProceedProperty();
             
             loadConfigHash();
-            printHashMap(configService.getConfigHash());
         }
     }
     
@@ -124,25 +123,9 @@ public class ViewModel {
             schemaSelected  = true;
             setCanProceedProperty();
             loadSchemaHash();
-            printHashMap(schemaService.getSchemaHash());
         }
     }
-    /*
-     *     
-     *     
-    //Author - Daniel Ogunrinde, 
-    public void saveRawDist() {
-		System.out.println("#########################################################");
-		System.out.println("Called Save Dist");
-
-    	HashMap<String, int[]> out =  CalculateRawDistribution.calculateRawDistribution(transcriptService, schemaService);
-    	for(String key:out.keySet()) {
-    		System.out.println(key + " =   \t" + Arrays.toString(out.get(key)));
-    	}
-    	
-    	distWriter.writeRawDist(out);
-    	
-    }*/     
+  
     
     public IntegerProperty selectedIndexSchema() {
         return selectedIndexSchema;
@@ -226,8 +209,7 @@ public class ViewModel {
     
     // Authors: Charlie Clayman
     public void displayAreaDist() {
-		System.out.println("#########################################################");
-		System.out.println("Called Save Dist");
+
 		HashMap<String, int[]> areaDistribution = 
 				AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
 		ArrayList<String> formattedDist = formatDist(areaDistribution);
@@ -239,8 +221,7 @@ public class ViewModel {
     
  // Authors: Charlie Clayman, Alex Benton
     public void displayAreaDist(File file) {
-		System.out.println("#########################################################");
-		System.out.println("Called Save Dist");
+
 		HashMap<String, int[]> areaDistribution = 
 				AreaCalculator.calculateAreaDistribution(transcriptService, schemaService, configService);
 		ArrayList<String> formattedDist = formatDist(areaDistribution);
@@ -276,8 +257,7 @@ public class ViewModel {
 	
 	//Daniel
 	public void saveSchema(File file) {
-		System.out.println("#########################################################");
-		System.out.println("Called Save Schema");
+
 		Workbook newFile = null;
 		if(file != null) {
     		try(FileOutputStream out = new FileOutputStream(file)){
@@ -299,8 +279,7 @@ public class ViewModel {
 	
 	//Authors: Judah Dairo
 	public void saveConfig(File file) {
-		System.out.println("#########################################################");
-	    System.out.println("Called Save Config");
+
 	    Workbook newFile = null;
 	    if (file != null) {
 	        try (FileOutputStream out = new FileOutputStream(file)) {
@@ -430,17 +409,7 @@ public class ViewModel {
 		return schemaService.getSchemaHash().get(0);
 	}
 	
-	//helper method
-	public static void printHashMap(HashMap<Integer, ArrayList<String>> map) {
-		for(Integer key: map.keySet()) {
-			ArrayList<String> values = map.get(key);
-			
-			System.out.println("Key: " + key);
-			System.out.println("Values: " + values);
-			System.out.println("-----------------------");
-		}
-	}
-	
+
 	
 
 }

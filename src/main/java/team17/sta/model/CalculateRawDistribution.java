@@ -38,16 +38,9 @@ public class CalculateRawDistribution {
 					if (bin != -1) {
 						distributions.get(currentCourseNum)[bin] += 1;
 						distributions.get(currentCourseNum)[ds.getNumBins()] += 1;
-					} else {
-						System.out.print("Non Grade Course Detected ->");
-						System.out.println(currentCourseGrade);
-		
 					}
 				}
-				/*
-				for (int k = 0; k < ds.getNumBins(); k++) {
-					distributions.get(currentCourseNo)[ds.getNumBins()] += distributions.get(currentCourseNo)[k];
-				}*/
+
 			}
 			addCoreFails(failedCoreCourses, distributions, ds);
 		}

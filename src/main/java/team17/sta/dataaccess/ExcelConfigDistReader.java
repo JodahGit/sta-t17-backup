@@ -59,7 +59,6 @@ public class ExcelConfigDistReader implements ConfigurationReader, SchemaReader{
 					
 					replacementsMap.put(courseNum, replacements);
 					areaMap.put(courseNum, area);
-					System.out.println(replacementsMap.get(courseNum) + " after");
 					data = new ConfigurationData(replacementsMap, areaMap);
 					                       
                     ArrayList<String> rowData = new ArrayList<>();    

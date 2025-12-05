@@ -16,47 +16,8 @@ import java.io.Reader;
 
 //Authors: Alex Benton, Charlie Clayman, Daniel Ogunrinde
 public class CSVTranscriptReader implements TranscriptReader{	
-		private final int TRANSCRIPT_ROW_LENGTH = 6;
-	
-	//Authors: Charlie Clayman, Alex Benton
-	public ArrayList<Transcript> readTranscriptsOld(File[] filePaths) {
-		ArrayList<Transcript> transcriptList = new ArrayList<>();
-		ArrayList<Course> courseList = new ArrayList<Course>();
-		boolean first = true;
-		String[] splitData;
-		String line;
-		Course course;
-		ArrayList<String> flags;
+	private final int TRANSCRIPT_ROW_LENGTH = 6;
 		
-		for (int i = 0; i < filePaths.length; i++) {
-			try (Scanner scanner = new Scanner(filePaths[i])) {
-				while (scanner.hasNextLine()) {
-					if (!first) {
-						line = scanner.nextLine();
-						splitData = line.split(",");
-						course = new Course(splitData[2], splitData[0], splitData[1], splitData[3], Double.parseDouble(splitData[5]), splitData[4]);
-						
-						if (splitData.length > TRANSCRIPT_ROW_LENGTH) {
-							flags = new ArrayList<String>();
-							for (int j = 5; j < splitData.length; j++) {
-								flags.add(splitData[j]);
-							}
-							course.setAdditionalTags(flags);
-						}
-						
-						courseList.add(course);
-					}
-				}
-			} catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-			first = false;
-			Transcript transcript = new Transcript(courseList);
-			transcriptList.add(transcript);
-		} 
-		return transcriptList;
-	}
-	
 	//Author: Daniel Ogunrinde
 	//created an updated file reader based on previous version
 	//this method fixes the infinite loop issue in the the previous method
@@ -106,8 +67,6 @@ public class CSVTranscriptReader implements TranscriptReader{
                         
                         courseList.add(course);                        
                     } catch (NumberFormatException e) {
-                    	System.out.println("=======>" + record.get(5) + ": No " + record.getRecordNumber());
-                        e.printStackTrace();
                     }
                 }
             } catch (FileNotFoundException e) {
@@ -121,4 +80,43 @@ public class CSVTranscriptReader implements TranscriptReader{
         }
         return transcriptList;
     }
+    
+  //Authors: Charlie Clayman, Alex Benton
+  	public ArrayList<Transcript> readTranscriptsOld(File[] filePaths) {
+  		ArrayList<Transcript> transcriptList = new ArrayList<>();
+  		ArrayList<Course> courseList = new ArrayList<Course>();
+  		boolean first = true;
+  		String[] splitData;
+  		String line;
+  		Course course;
+  		ArrayList<String> flags;
+  		
+  		for (int i = 0; i < filePaths.length; i++) {
+  			try (Scanner scanner = new Scanner(filePaths[i])) {
+  				while (scanner.hasNextLine()) {
+  					if (!first) {
+  						line = scanner.nextLine();
+  						splitData = line.split(",");
+  						course = new Course(splitData[2], splitData[0], splitData[1], splitData[3], Double.parseDouble(splitData[5]), splitData[4]);
+  						
+  						if (splitData.length > TRANSCRIPT_ROW_LENGTH) {
+  							flags = new ArrayList<String>();
+  							for (int j = 5; j < splitData.length; j++) {
+  								flags.add(splitData[j]);
+  							}
+  							course.setAdditionalTags(flags);
+  						}
+  						
+  						courseList.add(course);
+  					}
+  				}
+  			} catch (FileNotFoundException e) {
+                  e.printStackTrace();
+              }
+  			first = false;
+  			Transcript transcript = new Transcript(courseList);
+  			transcriptList.add(transcript);
+  		} 
+  		return transcriptList;
+  	}
 }

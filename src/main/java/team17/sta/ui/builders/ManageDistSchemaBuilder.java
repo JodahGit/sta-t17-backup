@@ -188,10 +188,5 @@ public class ManageDistSchemaBuilder implements Builder<Region>{
         
         return b;
     }
-    
-    //Contributing Authors: Judah Dairo
-    private Node saveAsButton() {
-        Button b = new Button("Save As");
-        return b;
-    }
+
 }
